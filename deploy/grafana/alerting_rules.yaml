@@ -1,0 +1,168 @@
+groups:
+- name: vibe-trading.rules
+  interval: 30s
+  rules:
+  # 系统健康
+  - alert: VibeTradingCoreDown
+    expr: up{job="vibe-trading-core"} == 0
+    for: 1m
+    labels:
+      severity: critical
+      team: quant
+    annotations:
+      summary: "Vibe Trading Core 服务不可用"
+      description: "Core 服务已下线超过 1 分钟"
+
+  - alert: VibeTradingCoreHighCPU
+    expr: rate(container_cpu_usage_seconds_total{pod=~"vibe-trading-core-.*"}[5m]) > 0.9
+    for: 5m
+    labels:
+      severity: warning
+      team: quant
+    annotations:
+      summary: "Core 服务 CPU 使用率过高"
+      description: "CPU 使用率超过 90% 持续 5 分钟"
+
+  - alert: VibeTradingCoreHighMemory
+    expr: (container_memory_usage_bytes{pod=~"vibe-trading-core-.*"} / container_spec_memory_limit_bytes{pod=~"vibe-trading-core-.*"}) > 0.9
+    for: 5m
+    labels:
+      severity: warning
+      team: quant
+    annotations:
+      summary: "Core 服务内存使用率过高"
+      description: "内存使用率超过 90%"
+
+  # 交易指标
+  - alert: VibeTradingHighDrift
+    expr: vibe_trading_drift_bps > 10
+    for: 1m
+    labels:
+      severity: critical
+      team: quant
+    annotations:
+      summary: "纸交易漂移超标"
+      description: "NAV 漂移超过 10 bps，当前 {{ $value }} bps"
+
+  - alert: VibeTradingDriftWarning
+    expr: vibe_trading_drift_bps > 5
+    for: 5m
+    labels:
+      severity: warning
+      team: quant
+    annotations:
+      summary: "纸交易漂移预警"
+      description: "NAV 漂移超过 5 bps，当前 {{ $value }} bps"
+
+  - alert: VibeTradingPositionDiscrepancy
+    expr: vibe_trading_position_discrepancies > 0
+    for: 1m
+    labels:
+      severity: critical
+      team: quant
+    annotations:
+      summary: "持仓硬性差异"
+      description: "发现 {{ $value }} 个持仓不一致"
+
+  - alert: VibeTradingCashDiscrepancy
+    expr: vibe_trading_cash_discrepancy_pct > 0.001
+    for: 1m
+    labels:
+      severity: critical
+      team: quant
+    annotations:
+      summary: "现金差异超标"
+      description: "现金差异 {{ $value | humanizePercentage }}"
+
+  - alert: VibeTradingFactorDecay
+    expr: vibe_trading_factor_half_life < 5
+    for: 1h
+    labels:
+      severity: warning
+      team: quant
+    annotations:
+      summary: "因子半衰期过短"
+      description: "因子 {{ $labels.factor }} 半衰期仅 {{ $value }} 天"
+
+  - alert: VibeTradingFactorRetired
+    expr: vibe_trading_factor_retired == 1
+    for: 1m
+    labels:
+      severity: info
+      team: quant
+    annotations:
+      summary: "因子自动退役"
+      description: "因子 {{ $labels.factor }} 已自动退役，原因: {{ $labels.reason }}"
+
+  # 告警引擎
+  - alert: AlertEngineHighFailureRate
+    expr: rate(alert_notifications_failed_total[5m]) / rate(alert_notifications_sent_total[5m]) > 0.1
+    for: 5m
+    labels:
+      severity: warning
+      team: ops
+    annotations:
+      summary: "告警发送失败率过高"
+      description: "失败率超过 10%"
+
+  - alert: AlertEngineQueueBacklog
+    expr: alert_engine_queue_size > 100
+    for: 5m
+    labels:
+      severity: warning
+      team: ops
+    annotations:
+      summary: "告警队列积压"
+      description: "待发送通知超过 100 条"
+
+  - alert: AlertEngineHighLatency
+    expr: histogram_quantile(0.95, rate(alert_notification_latency_seconds_bucket[5m])) > 30
+    for: 5m
+    labels:
+      severity: warning
+      team: ops
+    annotations:
+      summary: "告警发送延迟过高"
+      description: "P95 延迟超过 30 秒"
+
+  # 数据质量
+  - alert: DataFreshnessStale
+    expr: data_freshness_seconds > 300
+    for: 5m
+    labels:
+      severity: warning
+      team: data
+    annotations:
+      summary: "数据源时效性异常"
+      description: "数据集 {{ $labels.dataset }} 超过 5 分钟无更新"
+
+  - alert: DataQualityIssues
+    expr: increase(data_quality_issues_total[5m]) > 10
+    for: 1m
+    labels:
+      severity: warning
+      team: data
+    annotations:
+      summary: "数据质量问题激增"
+      description: "数据集 {{ $labels.dataset }} 近 5 分钟出现 {{ $value }} 个质量问题"
+
+  # 基础设施
+  - alert: PodCrashLooping
+    expr: rate(container_restart_count{namespace="vibe-trading"}[15m]) > 0.1
+    for: 2m
+    labels:
+      severity: critical
+      team: ops
+    annotations:
+      summary: "Pod 频繁重启"
+      description: "Pod {{ $labels.pod }} 频繁重启"
+
+  - alert: PVCNearFull
+    expr: (kubelet_volume_stats_used_bytes / kubelet_volume_stats_capacity_bytes) > 0.85
+    for: 5m
+    labels:
+      severity: warning
+      team: ops
+    annotations:
+      summary: "PVC 存储即将耗尽"
+      description: "PVC {{ $labels.persistentvolumeclaim }} 使用率超过 85%"

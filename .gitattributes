@@ -1,0 +1,17 @@
+# 统一换行，避免跨平台（CRLF/LF）导致的内容哈希漂移（golden verify 误报）
+* text=auto
+
+# 黄金数据集：强制 LF 检出，保证 sha256 与清单一致
+tests/golden/dataset/*.csv text eol=lf
+
+# 二进制/生成物：不做换行转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.xlsx binary
+*.db binary
+*.sqlite binary
+*.pkl binary

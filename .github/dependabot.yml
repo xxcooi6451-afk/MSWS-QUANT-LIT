@@ -1,0 +1,105 @@
+version: 2
+updates:
+  # Python 依赖（根目录 requirements.txt + requirements-ci.txt）
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+      timezone: "Asia/Shanghai"
+    labels:
+      - "dependencies"
+      - "python"
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
+    open-pull-requests-limit: 10
+    groups:
+      dev-tools:
+        patterns:
+          - "pytest*"
+          - "hypothesis"
+          - "flake8"
+          - "pyflakes"
+        update-types:
+          - "patch"
+          - "minor"
+      data-science:
+        patterns:
+          - "numpy"
+          - "pandas"
+          - "scipy"
+          - "matplotlib"
+        update-types:
+          - "patch"
+          - "minor"
+      http-clients:
+        patterns:
+          - "requests"
+          - "websockets"
+        update-types:
+          - "patch"
+          - "minor"
+      llm:
+        patterns:
+          - "openai"
+          - "tushare"
+        update-types:
+          - "patch"
+          - "minor"
+      reporting:
+        patterns:
+          - "weasyprint"
+          - "reportlab"
+          - "markdown"
+          - "jinja2"
+        update-types:
+          - "patch"
+          - "minor"
+
+  # GitHub Actions 依赖（.github/workflows/*.yml 中的 uses:）
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:30"
+      timezone: "Asia/Shanghai"
+    labels:
+      - "dependencies"
+      - "github-actions"
+    commit-message:
+      prefix: "chore(deps)"
+    open-pull-requests-limit: 5
+
+  # Docker 基础镜像
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:00"
+      timezone: "Asia/Shanghai"
+    labels:
+      - "dependencies"
+      - "docker"
+    commit-message:
+      prefix: "chore(deps)"
+    open-pull-requests-limit: 5
+
+  # 前端依赖
+  - package-ecosystem: "npm"
+    directory: "TradingAgents-CN-main/frontend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:30"
+      timezone: "Asia/Shanghai"
+    labels:
+      - "dependencies"
+      - "frontend"
+    commit-message:
+      prefix: "chore(deps)"
+    open-pull-requests-limit: 10
+    registry: "https://registry.npmjs.org"

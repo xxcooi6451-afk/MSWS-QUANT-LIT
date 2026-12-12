@@ -1,0 +1,72 @@
+# 不需要打进镜像的文件（减小体积、保护隐私）
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 虚拟环境
+.venv/
+venv/
+env/
+SETS-main/
+
+# 测试 / 调试产物
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# 数据卷内容（容器运行时挂载）
+deploy/data/
+deploy/runs/
+deploy/dashboard/
+deploy/attribution/
+home/data/
+logs/
+
+# 运行期密钥配置（含 LLM API Key，运行时挂载/注入，不进镜像）
+deploy/settings.json
+
+# 临时 / 调试脚本（仓库根的 _*.py）
+/_pw_*.py
+/_verify_*.py
+/_ls_*.py
+/deploy/_radar_*.py
+/deploy/radar_dbg_*.py
+/deploy/radar_verify_*.py
+/radar_verify_*.py
+
+# 文档 / Wiki（按需 COPY，本镜像不打包）
+docs/
+k8s/
+helm/
+
+# CI / IDE / 版本控制
+.github/
+.git/
+.gitignore
+.cursorignore
+.cursor/
+.vscode/
+.idea/
+
+# 大文件 / 数据集
+*.duckdb
+*.db
+*.sqlite
+*.sqlite3
+
+# OS 噪音
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# CHANGELOG / 日志
+CHANGELOG.md
+*.log
+
+# 依赖锁（保留 requirements.txt；锁定文件视需要）
+# requirements.lock

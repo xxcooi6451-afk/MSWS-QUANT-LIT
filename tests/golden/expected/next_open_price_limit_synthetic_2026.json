@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "golden_id": "next_open_price_limit_synthetic_2026",
+    "engine_version": "next_open",
+    "execution_semantics": "next_open",
+    "validation_status": "CORRECTNESS_BASELINE",
+    "dataset_id": "price_limit_synthetic_2026",
+    "dataset_sha256": "0d047a835a52ba5fd9535a360cebd590059006c2c910463fb48380ccfec45773",
+    "parameter_hash": "35b687554e384fcf4257e0c6c2da7a8d0eafb6b1267a18dbed6fe7331ca43ab3",
+    "field_sources": {
+      "signals": "native_generator",
+      "trades": "native_engine",
+      "equity_curve": "native_engine",
+      "metrics": "native_engine"
+    },
+    "reconstructed_fields": [],
+    "tolerance": {
+      "exact": [
+        "signals",
+        "trade.date",
+        "trade.side",
+        "trade.shares",
+        "trade.signal_time",
+        "trade.fill_time"
+      ],
+      "abs": 1e-06
+    },
+    "timing_invariant": "all fills satisfy fill_time > signal_time"
+  },
+  "scenario": {
+    "strategy_type": "ma",
+    "params": {
+      "short": 1,
+      "long": 2
+    },
+    "cash": 100000.0,
+    "fee_rate": 0.0003,
+    "slippage_rate": 0.001,
+    "price_limit_policy": {
+      "enabled": true,
+      "upper_limit_pct": 0.1,
+      "lower_limit_pct": 0.1
+    }
+  },
+  "signals": [
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "trades": [
+    {
+      "date": "2026-09-05",
+      "side": "buy",
+      "price": 10.611,
+      "shares": 9400,
+      "fee": 29.92,
+      "signal_time": "2026-09-03T15:00:00",
+      "submitted_time": "2026-09-03T15:00:00",
+      "fill_time": "2026-09-05T09:30:00"
+    }
+  ],
+  "equity_curve": [
+    {
+      "date": "2026-09-01",
+      "value": 100000.0
+    },
+    {
+      "date": "2026-09-02",
+      "value": 100000.0
+    },
+    {
+      "date": "2026-09-03",
+      "value": 100000.0
+    },
+    {
+      "date": "2026-09-04",
+      "value": 100000.0
+    },
+    {
+      "date": "2026-09-05",
+      "value": 98930.43810800002
+    }
+  ],
+  "metrics": {
+    "total_return": -1.07,
+    "annual_return": -40.83,
+    "max_drawdown": 1.07,
+    "sharpe": -9.29,
+    "win_rate": 0.0,
+    "days": 5,
+    "final_value": 98930.44
+  }
+}

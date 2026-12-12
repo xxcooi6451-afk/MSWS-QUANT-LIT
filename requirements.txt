@@ -1,0 +1,65 @@
+# Vibe-Trading 运行时依赖（生产镜像用）
+# 核心 stdlib（http.server 等）Python 3.12 自带，无需列出
+
+# 数据源
+akshare>=1.17.86      # akshare 抓取（daily_inspection / data_consistency）
+
+# 数值计算
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10           # walk_forward 因子相关过滤（spearmanr）；缺失时过滤静默失效（R7 审计）
+matplotlib>=3.7       # report.py / kline_similarity_report.py / mfa_visualizer 图表渲染；守卫导入，缺失时 SVG/PDF 降级（R7 DEP-H-02）
+
+# HTTP 客户端（provider 直连取数；此前靠 akshare 传递依赖侥幸可用）
+requests>=2.28.0
+
+# LLM（agent / chat）
+openai>=1.0.0,<2.0.0
+
+# 测试与运行时都用到
+duckdb>=1.5
+
+# 进度条 / 时间处理
+tqdm>=4.65.0
+pytz>=2023.3
+pyyaml>=6.0           # 模板 YAML 读写：mining/dsl/templates/engine.py、
+                      # gp_v2/templates/registry.py（gp_v2/dsl 已于 Round 13 删除）
+
+# 报告生成 / PDF / Web（守卫导入，缺失时降级）
+weasyprint>=60.0        # report.py PDF 渲染
+reportlab>=4.0          # report.py PDF 备选
+pypdf==6.21.2           # 证据 PDF 独立进程安全解析（与 pyproject 一致）
+markdown>=3.5           # report.py Markdown 解析
+jinja2>=3.1             # report.py 模板渲染
+websockets>=12.0        # SSE / 实时推送
+
+# 业务监控指标（缺失时 quant.common.monitoring 静默降级为占位输出，
+# K8s canary 分析与 Prometheus 业务告警会整体失效）
+prometheus-client>=0.19
+psutil>=6.0             # 运行时物理内存检测、资源监控与本机预算治理
+
+# 第三方数据源（可选，tushare 官方 SDK）
+tushare>=1.4
+
+# 通达信本地 vipdoc 读取（可选；缺失时 TdxLocalProvider.is_available()=False）
+# pip install 'vibe-trading[tdx]' 或: pip install tdxlocal>=0.1.0
+# tdxlocal>=0.1.0
+
+
+# 机器学习模型层（可选；缺失时 quant/ml/models.py 只注册 sklearn/torch 模型，
+# LightGBM / XGBoost 路径在运行时会 ImportError，ML 策略退回 ridge）
+lightgbm>=4.5
+xgboost>=2.0
+optuna>=3.0           # smart_search.BayesianOptimizationSearch / 超参搜索
+scikit-learn>=1.4    # PCA / 协方差 / 聚类；应用服务启动路径存在直接导入
+
+# 分布式评估（可选；默认 VectorizedConfig.use_ray=False，装上方可用）
+# 实测：300日×100标的×60因子，稳态 3.5-3.7x 提速（见 docs/audit/FACTOR_PERF_BENCHMARK.md）
+# ray>=2.9
+
+# 单机极致化 CPU 加速 / 统计 / 优化栈（阶段一 M1，见
+# docs/upgrade/UPGRADE_PLAN_LOCAL_2026.md）。均为可选依赖，缺失时对应路径降级。
+numba>=0.60           # gp_v2/distributed/gpu_eval.py 向量化评估 JIT
+statsmodels>=0.14     # 统计校正与回归诊断
+cvxpy>=1.4            # 组合优化（风险平价 / 约束优化）
+pyarrow>=15.0         # duckdb / 列式 IO 互操作

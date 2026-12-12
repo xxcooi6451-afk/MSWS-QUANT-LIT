@@ -1,0 +1,45 @@
+"""Kakushadze Alpha #26.
+
+Formula (paper appendix): -1 * ts_max(correlation(ts_rank(volume,5),ts_rank(high,5),5),3)
+Source: Kakushadze (2015), "101 Formulaic Alphas", arXiv:1601.00991, eq. 26.
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from quant.factors_zoo.base import (
+    ts_corr,
+    ts_max,
+    ts_rank,
+)
+
+if TYPE_CHECKING:
+    import pandas as pd
+
+ALPHA_ID = "alpha101_026"
+
+__alpha_meta__ = {
+    'id': 'alpha101_026',
+    'nickname': 'Kakushadze Alpha #26',
+    'theme': ['volume'],
+    'formula_latex': '-1 * ts_max(correlation(ts_rank(volume,5),ts_rank(high,5),5),3)',
+    'columns_required': ['high', 'volume', 'close'],
+    'extras_required': [],
+    'requires_sector': False,
+    'universe': ['equity_us'],
+    'frequency': ['1D'],
+    'decay_horizon': 5,
+    'min_warmup_bars': 13,
+    'notes': '',
+}
+
+
+def compute(panel: dict) -> pd.DataFrame:
+    """Compute the alpha on the OHLCV+ panel and return a wide DataFrame."""
+    high = panel["high"]
+    volume = panel["volume"]
+
+
+    # Helper aliases (local closures keep the file standalone & purity-safe).
+    return -1.0 * ts_max(ts_corr(ts_rank(volume, 5), ts_rank(high, 5), 5), 3)

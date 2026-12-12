@@ -1,0 +1,268 @@
+version: "3.9"
+
+services:
+  # =============================================================================
+  # Core Application
+  # =============================================================================
+  vibe-trading:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    image: vibe-trading:latest
+    container_name: vibe-trading
+    ports:
+      - "8899:8899"
+    environment:
+      - PORT=8899
+      - BIND_ADDR=0.0.0.0
+      - VIBE_PROFILE=production
+      - TZ=Asia/Shanghai
+      - VIBE_AUTH_DISABLED=0
+      - VIBE_DISABLE_CSRF=0
+      # Empty = no IP restriction; token authentication remains mandatory.
+      - VIBE_AUTH_ALLOW_IPS=
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+    volumes:
+      - vibe-data:/app/deploy/data
+      - vibe-runs:/app/deploy/runs
+      - vibe-logs:/app/logs
+      - vibe-dashboard:/app/deploy/dashboard
+      - vibe-attribution:/app/deploy/attribution
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8899/api/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"
+    networks:
+      - vibe-network
+
+  # =============================================================================
+  # Monitoring Stack
+  # =============================================================================
+  prometheus:
+    image: prom/prometheus:v2.48.0
+    container_name: vibe-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=30d"
+      - "--web.enable-lifecycle"
+      - "--web.enable-admin-api"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:9090/-/healthy"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+    networks:
+      - vibe-network
+
+  alertmanager:
+    image: prom/alertmanager:v0.26.0
+    container_name: vibe-alertmanager
+    ports:
+      - "9093:9093"
+    volumes:
+      - ./monitoring/alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml
+      - alertmanager-data:/alertmanager
+    command:
+      - "--config.file=/etc/alertmanager/alertmanager.yml"
+      - "--storage.path=/alertmanager"
+      - "--web.external-url=http://localhost:9093"
+    restart: unless-stopped
+    networks:
+      - vibe-network
+
+  grafana:
+    image: grafana/grafana:10.2.2
+    container_name: vibe-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD_FILE=/run/secrets/grafana-password
+      - GF_INSTALL_PLUGINS=grafana-piechart-panel
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_SERVER_ROOT_URL=http://localhost:3000
+      - GF_DATABASE_TYPE=sqlite3
+    volumes:
+      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
+      - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources
+      - grafana-data:/var/lib/grafana
+    secrets:
+      - grafana-password
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+    networks:
+      - vibe-network
+
+  # =============================================================================
+  # Log Aggregation (Loki + Promtail)
+  # =============================================================================
+  loki:
+    image: grafana/loki:2.9.2
+    container_name: vibe-loki
+    ports:
+      - "3100:3100"
+    volumes:
+      - ./monitoring/loki/loki-config.yml:/etc/loki/local-config.yaml
+      - loki-data:/loki
+    command:
+      - "-config.file=/etc/loki/local-config.yaml"
+    restart: unless-stopped
+    networks:
+      - vibe-network
+
+  promtail:
+    image: grafana/promtail:2.9.2
+    container_name: vibe-promtail
+    volumes:
+      - ./monitoring/promtail/promtail-config.yml:/etc/promtail/promtail.yml
+      - /app/logs:/app/logs:ro
+      - /var/log:/var/log:ro
+    command:
+      - "-config.file=/etc/promtail/promtail.yml"
+    restart: unless-stopped
+    networks:
+      - vibe-network
+
+  # =============================================================================
+  # Redis (Caching + Session Store)
+  # =============================================================================
+  redis:
+    image: redis:7.2-alpine
+    container_name: vibe-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command:
+      - redis-server
+      - "--appendonly"
+      - "yes"
+      - "--maxmemory"
+      - "256mb"
+      - "--maxmemory-policy"
+      - "allkeys-lru"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+    networks:
+      - vibe-network
+
+  # =============================================================================
+  # PostgreSQL (Multi-tenant Data Store)
+  # =============================================================================
+  postgres:
+    image: postgres:16-alpine
+    container_name: vibe-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=vibe_trading
+      - POSTGRES_USER_FILE=/run/secrets/postgres-user
+      - POSTGRES_PASSWORD_FILE=/run/secrets/postgres-password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./database/init-multi-tenant.sql:/docker-entrypoint-initdb.d/init.sql
+    secrets:
+      - postgres-user
+      - postgres-password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 256M
+    networks:
+      - vibe-network
+
+  # =============================================================================
+  # Nginx Reverse Proxy (SSL Termination + Rate Limiting)
+  # =============================================================================
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: vibe-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - ./nginx/www:/usr/share/nginx/html:ro
+    depends_on:
+      - vibe-trading
+      - grafana
+      - prometheus
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+    networks:
+      - vibe-network
+
+volumes:
+  vibe-data:
+  vibe-runs:
+  vibe-logs:
+  vibe-dashboard:
+  vibe-attribution:
+  prometheus-data:
+  alertmanager-data:
+  grafana-data:
+  loki-data:
+  redis-data:
+  postgres-data:
+
+networks:
+  vibe-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+
+secrets:
+  grafana-password:
+    file: ./secrets/grafana-password.txt
+  postgres-user:
+    file: ./secrets/postgres-user.txt
+  postgres-password:
+    file: ./secrets/postgres-password.txt

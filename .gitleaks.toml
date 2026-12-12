@@ -1,0 +1,59 @@
+title = "vibe-trading gitleaks config"
+
+[allowlist]
+description = "允许列表：测试/文档/占位符中的假阳性"
+paths = [
+  "*.md",
+  "docs/**",
+  "tests/**",
+  "audit_round*.md",
+  "*.txt",
+]
+regexes = [
+  # 文档/测试中的占位符示例
+  "REPLACE_WITH_.*",
+  "YOUR_.*_KEY",
+  "YOUR_.*_SECRET",
+  "test_.*_key",
+  "dummy_.*_key",
+  "example_.*_key",
+  "placeholder_.*_key",
+  "fake_.*_key",
+  "mock_.*_key",
+]
+
+[[rules]]
+description = "通用 API Key 模式"
+regex = '''(?i)(api[_-]?key|apikey|access[_-]?token|secret[_-]?key|private[_-]?key)\s*[:=]\s*["']?[a-zA-Z0-9_\-]{20,}["']?'''
+tags = ["key", "api"]
+
+[[rules]]
+description = "AWS Access Key"
+regex = '''(?i)AKIA[0-9A-Z]{16}'''
+tags = ["key", "aws"]
+
+[[rules]]
+description = "GitHub Token"
+regex = '''(?i)gh[ps]_[a-zA-Z0-9]{36,}'''
+tags = ["key", "github"]
+
+[[rules]]
+description = "Slack Token"
+regex = '''(?i)xox[baprs]-[a-zA-Z0-9-]{10,}'''
+tags = ["key", "slack"]
+
+[[rules]]
+description = "Generic Secret (高熵值字符串)"
+regex = '''(?i)(secret|password|pwd|pass|token|key)\s*[:=]\s*["']?[a-zA-Z0-9_\-+/=]{30,}["']?'''
+tags = ["secret", "password"]
+entropy = 4.5
+
+[[rules]]
+description = "JWT Token"
+regex = '''eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+'''
+tags = ["jwt", "token"]
+
+[[rules]]
+description = "Private Key (PEM 格式)"
+regex = '''-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----'''
+tags = ["private-key", "pem"]

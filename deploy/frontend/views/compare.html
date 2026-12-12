@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- HIGH-5 同款 CSP（仅 meta 可生效部分）：禁内联脚本，资源仅限本源（compare.js 为独立外链文件）。
+     注：frame-ancestors 与 X-Frame-Options 经 <meta> 交付会被浏览器忽略（仅 HTTP 头有效，
+     且 app_server 尚未发送该类响应头），写入只会每次加载报控制台错误，故不在此声明。 -->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self';">
+<title>Run 对比 · Vibe Trading</title>
+<link rel="stylesheet" href="/common.css">
+<script src="/js/theme_boot.js"></script>
+<style>
+  /* 本页专用小样式（谱系链/根因徽标）；布局类复用 common.css */
+  .lg-chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .lg-node{padding:4px 10px;border-radius:8px;background:var(--bg2);border:1px solid var(--border);font-size:12px;word-break:break-all}
+  .lg-node.lg-cur{border-color:var(--green);color:var(--green)}
+  .lg-arrow{color:var(--muted)}
+  .rc-badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;border:1px solid;margin-right:6px}
+  .rc-ok{color:var(--green);border-color:var(--green)}
+  .rc-no{color:var(--red);border-color:var(--red)}
+  .rc-unknown{color:var(--muted);border-color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="topbar" style="display:flex;align-items:center;gap:10px">
+  <a class="btn" href="/">← 主界面</a>
+  <h1 style="margin:0;font-size:18px">Run 对比 · 谱系 · 版本</h1>
+  <button type="button" class="theme-toggle" id="btn-theme" title="切换亮/暗主题" aria-label="切换主题"><span class="ico-moon">☾</span><span class="ico-sun">☀</span></button>
+  <span class="hint" id="health">检测服务…</span>
+</div>
+<main style="max-width:1100px;margin:0 auto;padding:14px">
+
+  <div class="panel form-panel">
+    <h3>🔍 选择两次回测进行对比</h3>
+    <div class="form-grid">
+      <label>Run A<select id="cmp-a"></select></label>
+      <label>Run B<select id="cmp-b"></select></label>
+    </div>
+    <div class="form-actions">
+      <button class="btn primary" id="cmp-run">▶ 开始对比</button>
+      <button class="btn" id="cmp-lineage">🧬 查看 A 的谱系</button>
+      <span id="cmp-status" class="hint"></span>
+    </div>
+  </div>
+
+  <div id="cmp-result" class="hidden">
+    <div class="cards" id="cmp-summary"></div>
+
+    <div class="panel">
+      <h3>🧪 差异根因（三层指纹）</h3>
+      <div id="cmp-rootcause"></div>
+    </div>
+
+    <div class="panel">
+      <h3>📉 指标差异（超出容差的指标）</h3>
+      <div class="table-wrap"><table id="cmp-metrics"></table></div>
+    </div>
+
+    <div class="panel">
+      <h3>📈 净值对比</h3>
+      <div class="cards" id="cmp-navstats"></div>
+      <canvas id="cmp-nav" height="260" style="margin-top:12px"></canvas>
+    </div>
+
+    <div class="panel">
+      <h3>💱 交易差异</h3>
+      <div class="table-wrap"><table id="cmp-trades"></table></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>🧬 同配置谱系链</h3>
+    <div id="cmp-chain" class="lg-chain"><span class="hint">选择 Run A 后点击「查看 A 的谱系」</span></div>
+  </div>
+
+  <div class="panel">
+    <h3>🗂 策略版本列表</h3>
+    <div class="form-grid" style="margin-bottom:10px">
+      <label>strategy_type<input id="cmp-st" placeholder="如 dual_ma"></label>
+      <label style="align-self:end"><button class="btn" id="cmp-st-btn">🔍 查询版本</button></label>
+    </div>
+    <div class="table-wrap"><table id="cmp-versions"></table></div>
+  </div>
+
+</main>
+<div id="toast"></div>
+<script src="/js/utils.js"></script>
+<script src="/js/core.js"></script>
+<script src="/js/compare.js"></script>
+</body>
+</html>

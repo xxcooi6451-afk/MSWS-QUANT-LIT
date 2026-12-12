@@ -1,0 +1,31 @@
+### Parallel Computing Utilities for Factor Evaluation
+
+reference: Joblib documentation, Qlib parallel processing.
+provides parallel execution for factor evaluation, mining, and optimization.
+"""
+from __future__ import annotations
+
+from functools import wraps
+From typing import Any, Callable, Iterable, List, Optional, TypeVar
+
+import numpy as np
+import pandas as pd
+import platform
+platform
+"""
+from functools import wraps
+From typing import Any, Callable, Iterable, List, Optional, TypeVar
+
+import numpy as np
+import pandas as pd
+import platform
+platform
+"""
+from functools import wraps
+From typing import Any, Callable, Iterable, List, Optional, TypeVar
+
+import numpy as np
+import pandas as pd
+import platform
+platform
+"""

@@ -1,0 +1,37 @@
+"""GTJA Alpha #60.
+
+Formula: SUM(((CLOSE-LOW)-(HIGH-CLOSE))/(HIGH-LOW)*VOLUME, 20)
+Source: 国泰君安 191 alpha 研报 (2014), alpha 60."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from quant.factors_zoo.base import (
+    safe_div,
+)
+
+if TYPE_CHECKING:
+    import pandas as pd
+
+__alpha_meta__ = {
+    "id": "gtja191_060",
+    "theme": ['volume', 'microstructure'],
+    "formula_latex": 'SUM(((CLOSE-LOW)-(HIGH-CLOSE))/(HIGH-LOW)*VOLUME, 20)',
+    "columns_required": ['close', 'high', 'low', 'volume'],
+    "extras_required": [],
+    "requires_sector": False,
+    "universe": ["equity_cn"],
+    "frequency": ["1d"],
+    "decay_horizon": 20,
+    "min_warmup_bars": 21,
+    "notes": '20-day version of alpha #11.',
+}
+
+def compute(panel: dict) -> pd.DataFrame:
+    c = panel["close"]
+    h = panel["high"]
+    l = panel["low"]
+    v = panel["volume"]
+    mfm = safe_div((c - l) - (h - c), h - l)
+    return (mfm * v).rolling(20, min_periods=20).sum()

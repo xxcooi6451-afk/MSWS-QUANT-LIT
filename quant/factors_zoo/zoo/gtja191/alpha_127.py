@@ -1,0 +1,43 @@
+"""GTJA Alpha 127 (国泰君安 191 短周期交易型 alpha 因子, 2014).
+
+Formula (verbatim from the report):
+    (MEAN((100*(CLOSE-MAX(CLOSE,12))/MAX(CLOSE,12))^2,12))^(1/2)
+
+Notes:
+"""
+from __future__ import annotations
+
+from quant.factors_zoo.base import (
+    safe_div,
+    ts_max,
+    ts_mean,
+)
+
+ALPHA_ID = "gtja191_127"
+
+__alpha_meta__ = {
+    'id': 'gtja191_127',
+    'theme': ['volatility'],
+    'formula_latex': 'sqrt(mean((100*(c-tsmax(c,12))/tsmax(c,12))^2,12))',
+    'columns_required': ['close'],
+    'extras_required': [],
+    'universe': ['equity_cn'],
+    'frequency': ['1d'],
+    'decay_horizon': 12,
+    'min_warmup_bars': 24,
+    'notes': '',
+}
+
+
+def compute(panel):
+    """Compute gtja191_127.
+
+    Args:
+        panel: dict[str, pd.DataFrame] with at least the required columns.
+
+    Returns:
+        pd.DataFrame with index = panel["close"].index, columns = panel["close"].columns.
+    """
+    c = panel["close"]
+    ratio = safe_div(c - ts_max(c, 12), ts_max(c, 12)) * 100.0
+    return ts_mean(ratio ** 2, 12) ** 0.5

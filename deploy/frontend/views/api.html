@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self';">
+<meta name="format-detection" content="telephone=no">
+<title>API 控制台 · Vibe Trading</title>
+<link rel="stylesheet" href="/common.css">
+<script src="/js/theme_boot.js"></script>
+<style>
+  #api-main{max-width:1100px;margin:0 auto;padding:0 14px 48px}
+  .fact-row{display:flex;flex-wrap:wrap}
+  .fact{flex:1;min-width:150px;padding:2px 18px;border-left:1px solid var(--border)}
+  .fact:first-child{border-left:none;padding-left:0}
+  .fact .label{color:var(--muted);font-size:12px}
+  .fact .value{font-size:15px;font-weight:600;margin-top:4px}
+  .req-line{display:flex;gap:10px;flex-wrap:wrap}
+  .req-line select{width:112px;flex-shrink:0}
+  .req-line input{flex:1;min-width:200px;font-family:Consolas,"Courier New",monospace}
+  #req-body{width:100%;margin-top:10px;font-family:Consolas,"Courier New",monospace;font-size:13px;min-height:110px;resize:vertical}
+  #req-response{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-family:Consolas,"Courier New",monospace;font-size:12px;line-height:1.65;overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-word;margin-top:12px;animation:fadeUp .25s ease}
+  .ep-count{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
+  .method{display:inline-block;font-family:Consolas,"Courier New",monospace;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;border:1px solid var(--border);color:var(--muted);letter-spacing:.5px}
+  .method.get{color:var(--green);border-color:rgba(46,189,110,.35)}
+  .method.post{color:var(--primary);border-color:rgba(79,124,255,.4)}
+  tr.ep-row{cursor:pointer}
+  td.ep-desc{white-space:normal;color:var(--muted)}
+  td code{font-family:Consolas,"Courier New",monospace;font-size:12px}
+  .auth-tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;border:1px solid;white-space:nowrap}
+  .auth-tag.yes{color:var(--muted);border-color:var(--border)}
+  .auth-tag.no{color:var(--green);border-color:rgba(46,189,110,.35)}
+  .reveal{animation:fadeUp .3s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  @media(prefers-reduced-motion:reduce){.reveal,#req-response{animation:none}}
+</style>
+</head>
+<body>
+<div class="topbar" style="display:flex;align-items:center;gap:10px">
+  <a class="btn" href="/">← 主界面</a>
+  <button type="button" class="theme-toggle" id="btn-theme" title="切换亮/暗主题" aria-label="切换主题"><span class="ico-moon">☾</span><span class="ico-sun">☀</span></button>
+  <h1 style="margin:0;font-size:18px">🔌 API 控制台</h1>
+  <span class="hint" id="health">检测服务…</span>
+</div>
+<main id="api-main">
+
+  <section class="panel reveal">
+    <h3>鉴权状态</h3>
+    <div class="fact-row">
+      <div class="fact"><span class="label">鉴权模式</span><div class="value" id="as-mode">…</div></div>
+      <div class="fact"><span class="label">Token</span><div class="value" id="as-token">…</div></div>
+      <div class="fact"><span class="label">CSRF Cookie</span><div class="value" id="as-csrf">…</div></div>
+      <div class="fact"><span class="label">凭证注入</span><div class="value" id="as-inject">…</div></div>
+    </div>
+    <p class="hint" style="margin-top:14px;line-height:1.7">
+      Bearer 鉴权下所有业务接口需带令牌；本机首次访问自动注入，跨机访问请从服务端
+      <code>deploy/data/auth_token.txt</code> 复制 Token，或由环境变量
+      <code>VIBE_AUTH_TOKEN</code> 定义。在主界面「解锁」后即可在本页直接调试。
+    </p>
+  </section>
+
+  <section class="panel reveal" style="animation-delay:.06s">
+    <h3>请求测试</h3>
+    <div class="req-line">
+      <select id="req-method">
+        <option>GET</option>
+        <option>POST</option>
+      </select>
+      <input id="req-path" list="ep-list" value="/api/health" placeholder="/api/health">
+      <button class="btn primary" id="req-send">▶ 发送</button>
+    </div>
+    <datalist id="ep-list"></datalist>
+    <textarea id="req-body" class="hidden" placeholder='{"key": "value"}'></textarea>
+    <div id="req-meta" class="hint" style="margin-top:10px"></div>
+    <pre id="req-response" class="hidden"></pre>
+  </section>
+
+  <section class="reveal" style="animation-delay:.12s">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 0 12px">
+      <h2 style="font-size:16px">端点目录</h2>
+      <span class="hint" id="cat-meta"></span>
+    </div>
+    <div id="catalog"><span class="hint">加载中…</span></div>
+  </section>
+
+</main>
+<div id="toast"></div>
+<script src="/js/utils.js"></script>
+<script src="/js/core.js"></script>
+<script src="/js/api_console.js"></script>
+</body>
+</html>

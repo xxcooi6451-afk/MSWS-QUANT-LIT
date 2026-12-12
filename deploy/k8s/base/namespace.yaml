@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: vibe-trading
+  labels:
+    app.kubernetes.io/name: vibe-trading
+    app.kubernetes.io/instance: production
