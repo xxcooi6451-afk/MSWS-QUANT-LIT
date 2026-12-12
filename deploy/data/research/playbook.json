@@ -1,0 +1,51 @@
+{
+  "_comment": "策略剧本阈值：改这里即可，代码只读配置。可用 VIBE_RESEARCH_DATA 覆盖目录。",
+  "lifecycle_ok": ["ferment", "ignite", "reclaim", "启动", "发酵", "反核"],
+  "lifecycle_bad": ["fade", "diverge", "退潮", "分歧", "恐慌"],
+  "role_size": {
+    "leader": 1.0,
+    "core": 0.75,
+    "follower": 0.35,
+    "standalone": 0.6
+  },
+  "open_gap": {
+    "leader": {"soft": 0.05, "hard": 0.07},
+    "core": {"soft": 0.06, "hard": 0.08},
+    "follower": {"soft": 0.04, "hard": 0.06},
+    "standalone": {"soft": 0.05, "hard": 0.07}
+  },
+  "auction_band": {
+    "sweet_lo": -0.01,
+    "sweet_hi": 0.04,
+    "strong_hi": 0.07,
+    "_note": "弱开<-1%跳过；强开/极端勿市价追（开盘买路径近一年胜率约37%/16%，见 dailyboard_hold_horizon.md）"
+  },
+  "fund_outflow_hard": -300000000,
+  "tier_size": {"A": 1.0, "B": 0.6, "C": 0.3},
+  "take_profit": 0.05,
+  "stop_mae": -0.06,
+  "half_day": {
+    "close_giveback_ratio": 0.3,
+    "failed_breakout_extra": 0.02
+  },
+  "conflict_max_position_pct": 0.05,
+  "follower_max_position_pct": 0.08,
+  "risk_off_max_position_pct": 0.05,
+  "envelope_min_tradeable_pct": 0.02,
+  "short_horizon_max_days": 2,
+  "_hold_note": "t1_v6：A股T+1，买入当日不可卖；连3∩甜区优先T+1开盘卖；一般甜区T+1收盘卖；最多T+2收（见 dailyboard_t1_hold.md）",
+  "conflict_binds_to": "watch",
+  "dq_scale": {
+    "bars": 0.0,
+    "fundamentals": 0.85,
+    "news": 0.9,
+    "macro": 0.92,
+    "factors": 0.95
+  },
+  "short_breakout_params": {
+    "lookback_high": 5,
+    "lookback_low": 3,
+    "volume_mult": 1.2,
+    "cash": 100000
+  }
+}

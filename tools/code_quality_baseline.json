@@ -1,0 +1,836 @@
+{
+  "thresholds": {
+    "max_function_lines": 80,
+    "max_complexity": 20
+  },
+  "exceptions": {
+    "deploy/http_factor_post_routes.py::FactorPostRouteMixin._submit_gp_v2_async": {
+      "length": 110,
+      "complexity": 2
+    },
+    "deploy/http_factor_post_routes.py::FactorPostRouteMixin._submit_gp_v2_async._worker": {
+      "length": 86,
+      "complexity": 12
+    },
+    "deploy/http_factor_post_routes.py::FactorPostRouteMixin._validate_factor_mining_request": {
+      "length": 121,
+      "complexity": 36
+    },
+    "deploy/http_factor_routes.py::FactorRouteMixin._handle_extended_metrics": {
+      "length": 79,
+      "complexity": 23
+    },
+    "deploy/http_factor_routes.py::FactorRouteMixin._handle_factor_orthogonalize": {
+      "length": 92,
+      "complexity": 25
+    },
+    "deploy/http_factor_routes.py::FactorRouteMixin._handle_risk_dashboard": {
+      "length": 112,
+      "complexity": 16
+    },
+    "deploy/http_factor_routes.py::FactorRouteMixin._handle_task_stream": {
+      "length": 91,
+      "complexity": 12
+    },
+    "deploy/http_post_routes.py::PostRouteMixin.save_settings": {
+      "length": 46,
+      "complexity": 21
+    },
+    "deploy/http_risk_routes.py::RiskSSEMixin._handle_risk_stream": {
+      "length": 96,
+      "complexity": 4
+    },
+    "deploy/http_ws_routes.py::WebSocketMixin._handle_risk_ws": {
+      "length": 85,
+      "complexity": 7
+    },
+    "deploy/sector_radar.py::_theme_cross_for_boards": {
+      "length": 111,
+      "complexity": 53
+    },
+    "deploy/sector_radar.py::get_sector_discovery": {
+      "length": 83,
+      "complexity": 30
+    },
+    "deploy/theme_radar.py::_attach_fund_hist_to_themes": {
+      "length": 172,
+      "complexity": 38
+    },
+    "deploy/theme_radar.py::_attach_fund_to_persistence": {
+      "length": 89,
+      "complexity": 24
+    },
+    "deploy/theme_radar.py::_backfill_fund_display_from_hist": {
+      "length": 34,
+      "complexity": 24
+    },
+    "deploy/theme_radar.py::_backfill_theme_ladder_fields": {
+      "length": 60,
+      "complexity": 50
+    },
+    "deploy/theme_radar.py::_batch_zt_overlap_codes": {
+      "length": 53,
+      "complexity": 22
+    },
+    "deploy/theme_radar.py::_fund_window_gap_note": {
+      "length": 57,
+      "complexity": 21
+    },
+    "deploy/theme_radar.py::_load_tdx_float_shares": {
+      "length": 50,
+      "complexity": 21
+    },
+    "deploy/theme_radar.py::_theme_aux_signals": {
+      "length": 58,
+      "complexity": 39
+    },
+    "deploy/theme_radar.py::build_concept_ladder_from_stocks": {
+      "length": 79,
+      "complexity": 23
+    },
+    "deploy/theme_radar.py::build_hybk_code_industry_map": {
+      "length": 44,
+      "complexity": 35
+    },
+    "deploy/theme_radar.py::build_industry_board_from_code_map": {
+      "length": 76,
+      "complexity": 21
+    },
+    "deploy/theme_radar.py::build_industry_board_from_local": {
+      "length": 72,
+      "complexity": 30
+    },
+    "deploy/theme_radar.py::create_theme_verify": {
+      "length": 72,
+      "complexity": 52
+    },
+    "deploy/theme_radar.py::enrich_ladder_turnover_local": {
+      "length": 53,
+      "complexity": 33
+    },
+    "deploy/theme_radar.py::get_path_vote": {
+      "length": 87,
+      "complexity": 34
+    },
+    "deploy/theme_radar.py::get_theme_persistence": {
+      "length": 293,
+      "complexity": 102
+    },
+    "deploy/theme_radar.py::get_theme_radar": {
+      "length": 323,
+      "complexity": 73
+    },
+    "deploy/theme_radar.py::load_stock_ladder": {
+      "length": 56,
+      "complexity": 28
+    },
+    "deploy/theme_radar.py::refresh_lianban_ladder": {
+      "length": 110,
+      "complexity": 27
+    },
+    "quant/analysis/stockdb_fund_flow.py::aggregate_tdx_concepts": {
+      "length": 78,
+      "complexity": 24
+    },
+    "quant/analysis/stockdb_fund_flow.py::compare_with_em": {
+      "length": 208,
+      "complexity": 83
+    },
+    "quant/analysis/stockdb_fund_flow.py::summarize_reconcile_reports": {
+      "length": 65,
+      "complexity": 23
+    },
+    "quant/analysis/tdx_fund_proxy.py::calibrate_em_vs_tdx": {
+      "length": 68,
+      "complexity": 28
+    },
+    "quant/analysis/tdx_fund_proxy.py::collect_theme_codes_by_date": {
+      "length": 31,
+      "complexity": 26
+    },
+    "quant/analysis/tdx_fund_proxy.py::fill_theme_fund_hist_with_tdx": {
+      "length": 198,
+      "complexity": 79
+    },
+    "quant/analysis/theme_alias.py::normalize_daily_items": {
+      "length": 64,
+      "complexity": 41
+    },
+    "quant/analysis/theme_event_tree.py::build_event_tree": {
+      "length": 106,
+      "complexity": 38
+    },
+    "quant/analysis/theme_fund_reconcile.py::reconcile_theme_moneyflow": {
+      "length": 83,
+      "complexity": 25
+    },
+    "quant/analysis/theme_fund_shadow.py::_window_stability": {
+      "length": 62,
+      "complexity": 22
+    },
+    "quant/analysis/theme_fund_shadow.py::evaluate_shadow": {
+      "length": 244,
+      "complexity": 98
+    },
+    "quant/analysis/theme_index_panel.py::build_theme_panel": {
+      "length": 88,
+      "complexity": 36
+    },
+    "quant/analysis/theme_index_panel.py::fractal_score": {
+      "length": 30,
+      "complexity": 24
+    },
+    "quant/analysis/theme_mine.py::build_evidence_catalog": {
+      "length": 90,
+      "complexity": 40
+    },
+    "quant/analysis/theme_path_series.py::bars_to_return_path": {
+      "length": 57,
+      "complexity": 25
+    },
+    "quant/analysis/theme_path_series.py::path_similarity": {
+      "length": 25,
+      "complexity": 22
+    },
+    "quant/analysis/theme_path_vote.py::resolve_theme_universe": {
+      "length": 50,
+      "complexity": 22
+    },
+    "quant/analysis/theme_path_vote.py::run_path_vote": {
+      "length": 121,
+      "complexity": 37
+    },
+    "quant/analysis/theme_rotation.py::build_asof_theme_rank_matrix": {
+      "length": 97,
+      "complexity": 41
+    },
+    "quant/analysis/theme_rotation.py::build_persistence": {
+      "length": 94,
+      "complexity": 41
+    },
+    "quant/analysis/theme_rotation.py::build_rotation": {
+      "length": 135,
+      "complexity": 38
+    },
+    "quant/analysis/theme_rotation.py::build_rotation_stage": {
+      "length": 174,
+      "complexity": 63
+    },
+    "quant/analysis/theme_rotation.py::compute_fund_flow_metrics": {
+      "length": 196,
+      "complexity": 74
+    },
+    "quant/analysis/theme_rotation.py::compute_persistence_metrics": {
+      "length": 193,
+      "complexity": 60
+    },
+    "quant/analysis/theme_rotation.py::daily_items_from_event_nodes": {
+      "length": 57,
+      "complexity": 30
+    },
+    "quant/analysis/theme_structure.py::build_structure": {
+      "length": 73,
+      "complexity": 21
+    },
+    "quant/analysis/theme_structure.py::enrich_theme_row": {
+      "length": 72,
+      "complexity": 25
+    },
+    "quant/analysis/theme_structure.py::label_lifecycle": {
+      "length": 52,
+      "complexity": 27
+    },
+    "quant/analysis/theme_verify.py::run_hypothesis": {
+      "length": 106,
+      "complexity": 43
+    },
+    "quant/analysis/theme_verify.py::summarize_stats": {
+      "length": 86,
+      "complexity": 46
+    },
+    "quant/analysis/yijiner_promote.py::attach_payoff_from_bars": {
+      "length": 57,
+      "complexity": 31
+    },
+    "quant/analysis/yijiner_promote.py::build_promote_events": {
+      "length": 70,
+      "complexity": 22
+    },
+    "quant/analysis/yijiner_promote.py::build_theme_climate_by_date": {
+      "length": 75,
+      "complexity": 22
+    },
+    "quant/analysis/yijiner_promote.py::enrich_events_with_em": {
+      "length": 52,
+      "complexity": 23
+    },
+    "quant/analysis/yijiner_promote.py::enrich_events_with_theme_climate": {
+      "length": 49,
+      "complexity": 24
+    },
+    "quant/analysis/yijiner_promote.py::exclude_pass": {
+      "length": 88,
+      "complexity": 51
+    },
+    "quant/analysis/yijiner_promote.py::render_markdown_report": {
+      "length": 96,
+      "complexity": 18
+    },
+    "quant/analysis/yijiner_promote.py::summarize_baseline": {
+      "length": 172,
+      "complexity": 25
+    },
+    "quant/analysis/yijiner_promote.py::summarize_dual_objective": {
+      "length": 120,
+      "complexity": 61
+    },
+    "quant/backtest/dashboard/layout.py::_html_head": {
+      "length": 89,
+      "complexity": 1
+    },
+    "quant/backtest/strategies/derivatives/vol_arbitrage.py::signals": {
+      "length": 47,
+      "complexity": 23
+    },
+    "quant/backtest/strategies/event_driven/event_strategy.py::EventDrivenStrategy.generate_targets": {
+      "length": 59,
+      "complexity": 32
+    },
+    "quant/backtest/strategies/risk/trailing_take_profit.py::signals": {
+      "length": 82,
+      "complexity": 24
+    },
+    "quant/backtest/strategies/spec_codec.py::spec_from_dict": {
+      "length": 67,
+      "complexity": 22
+    },
+    "quant/chips/phase.py::classify_phase": {
+      "length": 149,
+      "complexity": 51
+    },
+    "quant/data/incremental_updater.py::DataQualityChecker.quarantine": {
+      "length": 86,
+      "complexity": 31
+    },
+    "quant/data/incremental_updater.py::IncrementalUpdater.run_incremental_update": {
+      "length": 97,
+      "complexity": 11
+    },
+    "quant/data/providers/akshare.py::AKShareProvider.get_bars": {
+      "length": 111,
+      "complexity": 17
+    },
+    "quant/data/providers/sina.py::SinaProvider.get_bars": {
+      "length": 97,
+      "complexity": 16
+    },
+    "quant/data/providers/tushare.py::TuShareProvider.get_bars": {
+      "length": 94,
+      "complexity": 13
+    },
+    "quant/data/research/macro.py::fetch_macro_indicators_detailed": {
+      "length": 88,
+      "complexity": 27
+    },
+    "quant/data/tdx_concept_store.py::TdxConceptStore.capture_current_snapshot": {
+      "length": 89,
+      "complexity": 11
+    },
+    "quant/data/tdx_concept_store.py::TdxConceptStore.rebuild_from_tdx": {
+      "length": 81,
+      "complexity": 11
+    },
+    "quant/data/tdx_concept_store.py::TdxConceptStore.zt_concept_overlap": {
+      "length": 90,
+      "complexity": 12
+    },
+    "quant/evidence/pipeline.py::validate_document": {
+      "length": 57,
+      "complexity": 29
+    },
+    "quant/factors/dsl/parser.py::FactorDSLParser.parse_factor": {
+      "length": 42,
+      "complexity": 22
+    },
+    "quant/factors/dsl/template_registry.py::create_builtin_templates": {
+      "length": 194,
+      "complexity": 1
+    },
+    "quant/factors/lifecycle.py::FactorLifecycleManager.replace_champion": {
+      "length": 101,
+      "complexity": 17
+    },
+    "quant/factors/mining/canonical.py::_gp_v2_to_node": {
+      "length": 86,
+      "complexity": 23
+    },
+    "quant/factors/mining/dsl/templates/engine.py::TemplateRegistry._load_builtin_templates": {
+      "length": 150,
+      "complexity": 2
+    },
+    "quant/factors/mining/extended_metrics.py::analyze_crowding_overlap": {
+      "length": 84,
+      "complexity": 11
+    },
+    "quant/factors/mining/extended_metrics.py::analyze_quantile_returns": {
+      "length": 120,
+      "complexity": 16
+    },
+    "quant/factors/mining/extended_metrics.py::analyze_stability_robustness": {
+      "length": 149,
+      "complexity": 24
+    },
+    "quant/factors/mining/extended_metrics.py::analyze_turnover_capacity": {
+      "length": 112,
+      "complexity": 8
+    },
+    "quant/factors/mining/factor_library/auto_mining.py::AutoMiningPipeline._apply_multiple_testing_correction": {
+      "length": 85,
+      "complexity": 16
+    },
+    "quant/factors/mining/factor_library/auto_mining.py::AutoMiningPipeline._compute_extended_metrics": {
+      "length": 123,
+      "complexity": 34
+    },
+    "quant/factors/mining/factor_library/auto_mining.py::AutoMiningPipeline._score_and_grade": {
+      "length": 125,
+      "complexity": 21
+    },
+    "quant/factors/mining/factor_library/auto_mining.py::AutoMiningPipeline._validate_factors": {
+      "length": 114,
+      "complexity": 24
+    },
+    "quant/factors/mining/factor_library/auto_mining.py::AutoMiningPipeline._validate_factors_panel": {
+      "length": 124,
+      "complexity": 24
+    },
+    "quant/factors/mining/factor_library/code_gen.py::FactorCodeGenerator._expr_code": {
+      "length": 61,
+      "complexity": 22
+    },
+    "quant/factors/mining/factor_library/code_gen.py::FactorCodeGenerator.generate_python_code": {
+      "length": 82,
+      "complexity": 3
+    },
+    "quant/factors/mining/factor_library/scheduler.py::FactorMaintenanceScheduler.revalidate_factor": {
+      "length": 88,
+      "complexity": 13
+    },
+    "quant/factors/mining/factor_library/scheduler.py::FactorMaintenanceScheduler.run_cycle": {
+      "length": 100,
+      "complexity": 18
+    },
+    "quant/factors/mining/factor_library/storage.py::FactorStorage._init_db": {
+      "length": 147,
+      "complexity": 5
+    },
+    "quant/factors/mining/gp_v2/extended_eval/crowding.py::analyze_crowding_overlap": {
+      "length": 88,
+      "complexity": 24
+    },
+    "quant/factors/mining/gp_v2/orthogonalization/clustering.py::select_representative_factors": {
+      "length": 92,
+      "complexity": 17
+    },
+    "quant/factors/mining/gp_v2/portfolio/evaluation.py::calculate_portfolio_metrics": {
+      "length": 82,
+      "complexity": 20
+    },
+    "quant/factors/mining/gp_v2/statistics/regime_stability.py::RegimeStabilityAnalyzer.analyze": {
+      "length": 83,
+      "complexity": 16
+    },
+    "quant/factors/mining/gp_v2/templates/registry.py::create_default_templates": {
+      "length": 136,
+      "complexity": 1
+    },
+    "quant/factors/mining/gp_v2/unified_search.py::GPv2UnifiedSearch.__init__": {
+      "length": 90,
+      "complexity": 5
+    },
+    "quant/factors/mining/lightgbm/benchmark.py::run_nested_optuna_benchmark": {
+      "length": 157,
+      "complexity": 9
+    },
+    "quant/factors/mining/lightgbm/benchmark.py::run_panel_benchmark": {
+      "length": 92,
+      "complexity": 16
+    },
+    "quant/factors/mining/portfolio.py::ICIRWeightOptimizer.optimize": {
+      "length": 105,
+      "complexity": 14
+    },
+    "quant/factors/mining/portfolio.py::RiskNeutralizer.neutralize": {
+      "length": 111,
+      "complexity": 33
+    },
+    "quant/factors/mining/research_runner.py::FactorResearchRunner.replay": {
+      "length": 87,
+      "complexity": 38
+    },
+    "quant/factors/mining/research_runner.py::FactorResearchRunner.run": {
+      "length": 676,
+      "complexity": 171
+    },
+    "quant/factors/mining/research_runner.py::_bind_candidate_trial": {
+      "length": 49,
+      "complexity": 21
+    },
+    "quant/factors/mining/research_runner.py::_global_ledger_payload": {
+      "length": 45,
+      "complexity": 23
+    },
+    "quant/factors/mining/research_runner.py::_sequential_receipt_verified": {
+      "length": 40,
+      "complexity": 23
+    },
+    "quant/factors/mining/research_runner.py::_validate_inputs": {
+      "length": 50,
+      "complexity": 26
+    },
+    "quant/factors/relations/graph.py::RelationEdge.__post_init__": {
+      "length": 49,
+      "complexity": 21
+    },
+    "quant/factors/relations/service.py::FactorRelationService.build_pair": {
+      "length": 127,
+      "complexity": 20
+    },
+    "quant/factors_zoo/evaluation/autocorrelation.py::compute_factor_autocorrelation": {
+      "length": 89,
+      "complexity": 20
+    },
+    "quant/factors_zoo/evaluation/optimization.py::optimize_factor_weights": {
+      "length": 100,
+      "complexity": 15
+    },
+    "quant/ml/attribution.py::explain_model": {
+      "length": 83,
+      "complexity": 14
+    },
+    "quant/research/benchmark.py::ResearchBenchmark.run": {
+      "length": 102,
+      "complexity": 18
+    },
+    "quant/research/benchmark.py::ResearchBenchmark.run_deduplication": {
+      "length": 92,
+      "complexity": 12
+    },
+    "quant/research/benchmark.py::ResearchBenchmark.run_historical_snapshot": {
+      "length": 144,
+      "complexity": 22
+    },
+    "quant/research/benchmark.py::ResearchBenchmark.run_null": {
+      "length": 118,
+      "complexity": 9
+    },
+    "quant/research/benchmark.py::ResearchBenchmark.run_search_baselines": {
+      "length": 134,
+      "complexity": 11
+    },
+    "quant/research/benchmark.py::ResearchBenchmark.run_signal_recovery": {
+      "length": 194,
+      "complexity": 16
+    },
+    "quant/research/benchmark.py::evaluate_pit_records": {
+      "length": 136,
+      "complexity": 27
+    },
+    "quant/research/global_ledger.py::GlobalResearchLedger._record_one": {
+      "length": 105,
+      "complexity": 23
+    },
+    "quant/research/global_ledger.py::GlobalResearchLedger.ingest_trial_ledger": {
+      "length": 78,
+      "complexity": 23
+    },
+    "quant/research/sequential.py::SequentialValidationGate.declare_family": {
+      "length": 95,
+      "complexity": 20
+    },
+    "quant/research/sequential.py::SequentialValidationGate.evaluate": {
+      "length": 112,
+      "complexity": 15
+    },
+    "quant/risk/correlation_monitor.py::CorrelationMonitor.get_correlation_dashboard": {
+      "length": 28,
+      "complexity": 21
+    },
+    "quant/risk/var_engine.py::VaREngine.backtest": {
+      "length": 137,
+      "complexity": 30
+    },
+    "quant/sector/hot_concept_scan.py::scan_hot_concepts": {
+      "length": 143,
+      "complexity": 45
+    },
+    "quant/services/advanced_mining/expression_evaluator.py::ExpressionEvaluator._build_function_map": {
+      "length": 87,
+      "complexity": 1
+    },
+    "quant/services/advanced_mining/gp_search.py::GPFactorMiner.evaluate_population": {
+      "length": 96,
+      "complexity": 24
+    },
+    "quant/services/advanced_mining/llm_proposer.py::name_factor_clusters": {
+      "length": 93,
+      "complexity": 13
+    },
+    "quant/services/advanced_mining/pipeline.py::_resolve_seed_expressions": {
+      "length": 134,
+      "complexity": 51
+    },
+    "quant/services/factor_catalog.py::_get_sort_value": {
+      "length": 29,
+      "complexity": 24
+    },
+    "quant/services/factor_catalog.py::factor_detail": {
+      "length": 97,
+      "complexity": 26
+    },
+    "quant/services/factor_catalog.py::list_factor_catalog": {
+      "length": 90,
+      "complexity": 21
+    },
+    "quant/services/factor_correlation.py::compute_clustered_correlation": {
+      "length": 90,
+      "complexity": 20
+    },
+    "quant/services/factor_integration.py::FactorIntegrationService.run_factor_mining_then_backtest": {
+      "length": 101,
+      "complexity": 7
+    },
+    "quant/services/factor_mining.py::MiningTaskManager.update_task": {
+      "length": 70,
+      "complexity": 26
+    },
+    "quant/services/factor_mining.py::_save_selected_factors": {
+      "length": 148,
+      "complexity": 26
+    },
+    "quant/services/factor_mining.py::mine_generated_factors": {
+      "length": 139,
+      "complexity": 10
+    },
+    "quant/services/factor_ranking.py::evaluate_factor_batch_extended": {
+      "length": 61,
+      "complexity": 26
+    },
+    "quant/services/factor_ranking.py::rank_factors": {
+      "length": 89,
+      "complexity": 21
+    },
+    "quant/valuation/dcf_formal.py::_compute_fcff0": {
+      "length": 28,
+      "complexity": 21
+    },
+    "quant/valuation/forecast.py::run_forecast": {
+      "length": 106,
+      "complexity": 22
+    },
+    "quant/valuation/pe_channel.py::build_pe_channel": {
+      "length": 98,
+      "complexity": 27
+    },
+    "quant/valuation/pe_channel.py::enrich_pe_with_channel": {
+      "length": 53,
+      "complexity": 30
+    },
+    "quant/valuation/process.py::build_process_checklist": {
+      "length": 342,
+      "complexity": 86
+    },
+    "quant/valuation/profile.py::_model_applicability": {
+      "length": 82,
+      "complexity": 9
+    },
+    "quant/valuation/quality.py::_quality_signals": {
+      "length": 82,
+      "complexity": 19
+    },
+    "quant/valuation/report.py::_cross_validation_lines": {
+      "length": 77,
+      "complexity": 31
+    },
+    "quant/valuation/report.py::_summary_lines": {
+      "length": 51,
+      "complexity": 25
+    },
+    "quant/valuation/schema.py::validate_inputs_against_dictionary": {
+      "length": 66,
+      "complexity": 26
+    },
+    "quant/valuation/sop.py::build_review_checklist": {
+      "length": 209,
+      "complexity": 78
+    },
+    "quant/valuation/store.py::list_runs": {
+      "length": 41,
+      "complexity": 23
+    },
+    "scripts/audit_dead_code.py::check_delegating_wrapper_before_use": {
+      "length": 61,
+      "complexity": 28
+    },
+    "scripts/build_research_benchmark_snapshot.py::main": {
+      "length": 107,
+      "complexity": 27
+    },
+    "scripts/build_theme_daily.py::main": {
+      "length": 81,
+      "complexity": 22
+    },
+    "scripts/erjinsan_identity_backtest.py::main": {
+      "length": 153,
+      "complexity": 40
+    },
+    "scripts/lianban_pipeline_v2_day.py::main": {
+      "length": 144,
+      "complexity": 31
+    },
+    "scripts/smoke_factor_maintenance_snapshot.py::main": {
+      "length": 97,
+      "complexity": 15
+    },
+    "scripts/smoke_factor_mining_snapshot.py::main": {
+      "length": 139,
+      "complexity": 15
+    },
+    "scripts/smoke_factor_research_runner.py::main": {
+      "length": 130,
+      "complexity": 27
+    },
+    "scripts/stockdb_theme_fund.py::main": {
+      "length": 148,
+      "complexity": 10
+    },
+    "scripts/stockdb_theme_fund_shadow.py::_write_markdown": {
+      "length": 117,
+      "complexity": 12
+    },
+    "scripts/stockdb_theme_fund_shadow.py::build_dataset": {
+      "length": 143,
+      "complexity": 36
+    },
+    "scripts/stockdb_theme_fund_shadow.py::main": {
+      "length": 94,
+      "complexity": 4
+    },
+    "scripts/tdx_build_concept_db.py::main": {
+      "length": 114,
+      "complexity": 16
+    },
+    "scripts/tdx_chip_analyze.py::main": {
+      "length": 83,
+      "complexity": 13
+    },
+    "scripts/tdx_chip_compare_em.py::main": {
+      "length": 185,
+      "complexity": 14
+    },
+    "scripts/tdx_export_csv.py::main": {
+      "length": 80,
+      "complexity": 21
+    },
+    "scripts/theme_close_acceptance.py::_audit_hotspot": {
+      "length": 118,
+      "complexity": 54
+    },
+    "scripts/theme_close_acceptance.py::audit_close": {
+      "length": 144,
+      "complexity": 52
+    },
+    "scripts/theme_close_acceptance.py::main": {
+      "length": 84,
+      "complexity": 9
+    },
+    "scripts/theme_close_daily.py::main": {
+      "length": 91,
+      "complexity": 14
+    },
+    "scripts/theme_close_pipeline.py::main": {
+      "length": 284,
+      "complexity": 41
+    },
+    "scripts/theme_month_backtest.py::collect_promote_hits": {
+      "length": 62,
+      "complexity": 21
+    },
+    "scripts/theme_month_backtest.py::main": {
+      "length": 115,
+      "complexity": 14
+    },
+    "scripts/theme_month_research_backtest.py::_gate_pass": {
+      "length": 43,
+      "complexity": 32
+    },
+    "scripts/theme_month_research_backtest.py::build_local_fund_persistence": {
+      "length": 138,
+      "complexity": 39
+    },
+    "scripts/theme_month_research_backtest.py::build_report": {
+      "length": 573,
+      "complexity": 143
+    },
+    "scripts/theme_month_research_backtest.py::enrich_path_and_exec": {
+      "length": 66,
+      "complexity": 21
+    },
+    "scripts/theme_month_research_backtest.py::main": {
+      "length": 281,
+      "complexity": 58
+    },
+    "scripts/theme_month_research_backtest.py::next_day_premium": {
+      "length": 68,
+      "complexity": 33
+    },
+    "scripts/theme_month_research_backtest.py::param_grid_appendix": {
+      "length": 100,
+      "complexity": 16
+    },
+    "scripts/theme_month_research_backtest.py::pick_daily_continuity": {
+      "length": 89,
+      "complexity": 28
+    },
+    "scripts/theme_path_vote_backtest.py::run_backtest": {
+      "length": 82,
+      "complexity": 26
+    },
+    "scripts/theme_path_vote_eval.py::_member_codes_for_theme": {
+      "length": 42,
+      "complexity": 22
+    },
+    "scripts/theme_path_vote_eval.py::evaluate": {
+      "length": 97,
+      "complexity": 28
+    },
+    "scripts/theme_path_vote_eval.py::next_day_theme_zt": {
+      "length": 45,
+      "complexity": 25
+    },
+    "scripts/theme_persistence_page.py::_build_payload": {
+      "length": 86,
+      "complexity": 29
+    },
+    "scripts/theme_persistence_page.py::_theme_to_page_row": {
+      "length": 141,
+      "complexity": 30
+    },
+    "scripts/theme_pipeline_smoke.py::main": {
+      "length": 109,
+      "complexity": 34
+    },
+    "scripts/yijiner_dual_objective.py::main": {
+      "length": 382,
+      "complexity": 52
+    },
+    "scripts/yijiner_tdx_baseline.py::main": {
+      "length": 220,
+      "complexity": 23
+    },
+    "scripts/yijiner_year_report.py::main": {
+      "length": 331,
+      "complexity": 54
+    }
+  }
+}

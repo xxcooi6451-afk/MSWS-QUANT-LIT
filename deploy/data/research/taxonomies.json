@@ -1,0 +1,72 @@
+{
+  "_comment": "新闻事件/情绪词与宏观行业β关键词。",
+  "positive_words": [
+    "surge", "rally", "gain", "profit", "growth", "upgrade", "beat", "record",
+    "strong", "bull", "上涨", "利好", "盈利", "增长", "突破"
+  ],
+  "negative_words": [
+    "fall", "drop", "loss", "decline", "downgrade", "miss", "weak", "bear",
+    "crash", "risk", "下跌", "利空", "亏损", "下滑", "风险"
+  ],
+  "event_taxonomy": {
+    "earnings": ["业绩", "净利", "营收", "预增", "预减", "年报", "季报", "中报", "earnings", "profit warning"],
+    "policy": ["政策", "监管", "央行", "部委", "国务院", "批复", "规划", "补贴"],
+    "order": ["订单", "中标", "合同", "签约", "采购", "framework"],
+    "shareholder": ["减持", "增持", "回购", "质押", "解禁", "控股股东"],
+    "litigation": ["诉讼", "立案", "处罚", "问询", "违规", "调查"],
+    "mna": ["并购", "收购", "资产重组", "要约收购", "分拆", "借壳"]
+  },
+  "catalyst_window_days": {
+    "earnings": 5,
+    "policy": 3,
+    "order": 2,
+    "shareholder": 3,
+    "litigation": 10,
+    "mna": 5,
+    "other": 1
+  },
+  "high_beta_theme_keywords": [
+    "半导体", "芯片", "光伏", "新能源", "机器人", "军工", "有色", "证券", "券商",
+    "通用设备", "机械", "设备"
+  ],
+  "defensive_theme_keywords": [
+    "白酒", "消费", "电力", "银行", "公用", "医药", "煤炭"
+  ],
+  "macro_thresholds": {
+    "pmi_expand": 50,
+    "cpi_high": 3.0,
+    "cpi_deflation": 0,
+    "lpr_accommodative_max": 3.5,
+    "fx_depreciation": 7.3
+  },
+  "fundamentals_thresholds": {
+    "pe_cheap": 15,
+    "pe_expensive": 50,
+    "pe_quality_max": 25,
+    "roe_strong": 15,
+    "roe_weak": 5,
+    "growth_high": 20,
+    "pb_quality_max": 1.5,
+    "roe_for_pb": 10,
+    "debt_high": 70,
+    "peg_rich": 2.5,
+    "peg_cheap": 1.0
+  },
+  "market_thresholds": {
+    "near_high": 0.8,
+    "near_low": 0.2,
+    "vol_dry": 0.7,
+    "vol_heavy": 1.4,
+    "range_window_short": 20,
+    "range_window_long": 60
+  },
+  "risk_thresholds": {
+    "high_vol": 0.5,
+    "low_vol": 0.2,
+    "severe_dd": 0.3,
+    "limit_up_days": 3,
+    "default_stop": 0.05,
+    "risk_off_stop": 0.03,
+    "event_stop": 0.04
+  }
+}

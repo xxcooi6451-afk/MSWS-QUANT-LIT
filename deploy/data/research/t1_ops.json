@@ -1,0 +1,92 @@
+{
+  "_comment": "T+1 操作单模板。占位符：{role_zh} {tier} {action} {pos_txt} {size_mult} {sweet_lo} {sweet_hi} {hard_pct} {horizon} {kill} {take_profit_pct} {stop_mae_pct} {sample} {last_open_pct}",
+  "headline": "T+1 · {role_zh} · 档位{tier} · 上限{pos_txt} · 止盈+{take_profit_pct}% / 止损{stop_mae_pct}% / 半日转弱清仓",
+  "phases": {
+    "pre": {
+      "title": "收盘后 / 竞价前",
+      "steps": [
+        "确认资格已过：主线档位 {tier}、资金软确认、结构角色={role_zh}；未过则次日不做。",
+        "计划仓位上限 {pos_txt}（合成系数×{size_mult}），动作={action}；reduce/light 日禁止把上限打满。",
+        "备好昨收、今日涨停价、结构池代码；开盘溢价=(开盘-昨收)/昨收。"
+      ],
+      "if_not_tradeable": "当前不可交易：仅观察竞价与板块强弱，不下单。",
+      "if_reduce": "研究缩放/冲突日：实盘仓位压到 ≤5% 试错，禁止加仓接力。"
+    },
+    "auction": {
+      "title": "09:15–09:25 竞价",
+      "steps": [
+        "09:20 后盯虚拟开盘溢价，落入甜区 [{sweet_lo}%, {sweet_hi}%] 才按计划量挂单。",
+        "强开 ({sweet_hi}%, {hard_pct}%]：不追{role_zh}市价；{strong_open_action}",
+        "极端开 >{hard_pct}%：整池撤单，当日不追。",
+        "弱开 <{sweet_lo}%：{weak_open_action}"
+      ],
+      "strong_open_with_pool": "改挂限价回踩（昨收附近或开盘回撤 1～2%）或改做结构池中军≤半仓。",
+      "strong_open_solo": "挂限价等待回踩 1～2%，回踩不到则放弃。",
+      "weak_open_A": "弱开一律放弃（含 A 档）；命中率提升验证 hitrate_lift_v1。",
+      "weak_open_other": "弱开一律放弃，不开仓。"
+    },
+    "open": {
+      "title": "开盘决策",
+      "by_mode": {
+        "sweet": "{sample} 落在甜区：次日同类开盘可按计划量开，委托优先限价贴近开盘，避免扫板。",
+        "strong": "{sample} 属强开：样本日不应市价追；次日复现则回踩/中军替代。",
+        "extreme": "{sample} 属极端开：样本日整池不做，次日复现同样放弃。",
+        "weak_A": "{sample} 属弱开：应按规则放弃（含 A 档，hitrate_lift_v1）。",
+        "weak_other": "{sample} 属弱开：应按规则放弃。",
+        "default_with_sample": "{sample}；次日以实时竞价带为准，不机械照搬样本。",
+        "no_sample": "无最近开盘样本：完全以次日实时竞价带决策。"
+      },
+      "by_role": {
+        "core": "中军开仓条件：龙头未极端高开、自身在甜区或强开回踩；龙头跌停/跌破开盘则中军同步降仓。",
+        "leader": "龙头是定价锚：自身甜区才给满计划仓；强开时宁可空仓等回踩，也不用市价把弹性一次打穿。",
+        "follower": "跟风默认不进主仓；若误入池，仓位按信封下限且优先跟随龙头退出。"
+      }
+    },
+    "intraday": {
+      "title": "盘中盯防",
+      "steps": [
+        "09:30–10:00：核对开盘溢价档位是否与挂单一致；档位变化立即改单/撤单。",
+        "浮盈相对开盘 ≥{take_profit_pct}%（MFE）：分批或一次性兑现，不把止盈改成「再看一看」。",
+        "浮亏相对开盘 ≤{stop_mae_pct}%（MAE）：市价/对手价清仓，禁止摊平。",
+        "半日转弱：开盘正溢价后收盘明显回吐开盘、冲高失败回落至开盘下，或相对板块转弱 → 清仓，不等收盘赌修复。",
+        "10:30 前未触及止盈/止损：保留，但仓位不再加；午后只出不进。"
+      ]
+    },
+    "exit": {
+      "title": "出场优先级",
+      "steps": [
+        "优先级：半日转弱 / MAE≤{stop_mae_pct}% → 立即清仓；MFE≥{take_profit_pct}% → 兑现；否则按 T+1 规则出场（买入当日不可卖）。",
+        "逻辑失效：{kill} → 当日退出（若仍处买入日则挂单到次日开盘优先出）。",
+        "连3∩甜区：优先 T+1 开盘卖；一般甜区：T+1 收盘前了结；续强最多观察到 T+2 收（档位 {tier}，窗≤{horizon}）。",
+        "冲突/偏空缩放日：即使浮盈未到 {take_profit_pct}%，午后转弱也优先降仓到 0。"
+      ]
+    }
+  },
+  "checklist": [
+    "竞价落带？→ 决定开/撤/改单",
+    "开盘后挂好止损与止盈意识价",
+    "半日转弱或 {stop_mae_pct}% → 清",
+    "+{take_profit_pct}% → 兑现",
+    "逻辑失效（{kill}）→ 清"
+  ],
+  "entry_rules": [
+    "【竞价前】收盘确认：连续度档位 + 资金软确认 + 结构角色通过，否则次日不做",
+    "【竞价】甜区开盘溢价 ∈[{sweet_lo}%, {sweet_hi}%] → 按计划仓位限价开",
+    "【竞价】强开 ({sweet_hi}%, {hard_pct}%]：不追{role_zh}市价；限价回踩 1～2% 或结构池中军≤半仓替代",
+    "【竞价】极端开 >{hard_pct}%：整池撤单，当日不追",
+    "【竞价】弱开 <{sweet_lo}%：一律放弃（命中率提升策略 hitrate_lift_v1）",
+    "【盘中】相对开盘浮盈≥{take_profit_pct}% 兑现；浮亏≤{stop_mae_pct}% 清仓；半日转弱清仓；午后只出不进"
+  ],
+  "entry_rules_extra": {
+    "reduce": "【仓位】冲突/研究缩放日：实盘 ≤5% 试错，禁止打满信封",
+    "light": "【仓位】研究偏空缩放日：仓位×0.4，禁止加杠杆追涨",
+    "leader_solo": "【结构】默认只做龙头；强开挡龙头时才考虑中军替代（≤半仓）",
+    "leader_pool": "【结构】池内中军仅作强开替代，不作等权主仓"
+  },
+  "exit_rules": [
+    "T+1：买入当日不可卖；连3∩甜区优先 T+1 开盘卖，一般甜区 T+1 收盘卖，最多 T+2 收（≤{horizon}）",
+    "失效立即退出：{kill}",
+    "出场顺序：半日转弱 / MAE≤{stop_mae_pct}% → 清仓；MFE≥{take_profit_pct}% → 兑现；否则按上条 T+1 节点",
+    "缩放/冲突日：午后转弱优先降到 0，不等待 +{take_profit_pct}% 止盈"
+  ]
+}

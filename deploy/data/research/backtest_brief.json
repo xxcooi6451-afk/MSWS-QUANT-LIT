@@ -1,0 +1,123 @@
+{
+  "_comment": "回测台审计：用「能不能做成可证伪回测」反过来评价多角色研究，并给出研究侧升级项。代码选 key。",
+  "strategy_zh": {
+    "dual_ma": "双均线（趋势代理）",
+    "breakout": "突破确认",
+    "boll_squeeze": "布林收口回归",
+    "": "无执行引擎"
+  },
+  "grade_zh": {
+    "A": "可证伪·可下测",
+    "B": "可测但有缺口",
+    "C": "配置可导出·证据薄弱",
+    "F": "不应用曲线指导仓位"
+  },
+  "readiness_zh": {
+    "ready": "回测就绪",
+    "conditional": "有条件可测",
+    "blocked": "阻塞·先修研究"
+  },
+  "dim_zh": {
+    "hypothesis": "假设可证伪性",
+    "identity_engine": "身份↔引擎对齐",
+    "horizon_scale": "持有窗↔引擎尺度",
+    "envelope": "信封可交易性",
+    "conflict": "角色冲突是否收口",
+    "evidence": "证据质量是否进仓位",
+    "factor_legit": "因子叠层合法性",
+    "t1_gap": "T+1 执行缺口"
+  },
+  "dim_pass": {
+    "hypothesis": "研究给出了可测的 metric / 持有窗 / 停机句，回测问句清晰。",
+    "identity_engine": "身份与引擎同族：测的就是研究在说的那类交易。",
+    "horizon_scale": "持有窗与引擎特征周期同阶，曲线可读作原假设的检验。",
+    "envelope": "仓位上限处在可影响组合的量级，回测结果有迁移价值。",
+    "conflict": "多角色冲突已收口到动作/缩放，回测不会同时服务两套相反叙事。",
+    "evidence": "证据缺口已反映到置信度或缩放，不会用空证据硬出强曲线。",
+    "factor_legit": "无因子叠层或已降级——诚实。",
+    "factor_filter": "因子[{factors_zh}]仅应作过滤层（权重观察级），禁止在研究文案里写成开仓边。",
+    "t1_gap": "持有窗与日频引擎匹配，或已声明需竞价/分钟另测。"
+  },
+  "dim_fail": {
+    "hypothesis_missing_metric": "缺可测 metric：回测只能报净值，回答不了研究到底在赌什么。",
+    "hypothesis_missing_kill": "缺停机/失效句：曲线再好看也不能指导何时放弃原假设。",
+    "hypothesis_missing_horizon": "缺持有窗：样本裁切无锚，事件/主题会被惯性交易污染。",
+    "identity_missing": "研究身份未落地，引擎是猜的——回测在测映射表，不是测研究。",
+    "identity_engine_mismatch": "身份={case_zh} 却落到 {strategy_zh}：测到的成功/失败都不能回写该身份。",
+    "horizon_scale": "持有窗≈{horizon}日，引擎={strategy_zh}（{params_zh}）。隔日剧本被波段尺子量，任何夏普都不可用于调仓。",
+    "envelope_too_small": "上限 {pos_zh}、波动 {vol_zh}：α 对组合接近噪声。研究若仍给偏多建议，说明风险轨没有真正约束结论。",
+    "envelope_veto": "动作=否决：回测通道应关闭。若界面仍诱导「带入回测找参数」，是研究→执行链路的产品错误。",
+    "conflict_open": "仍有未收口冲突：{conflicts_zh}。回测会被迫选边，结果不能代表「综合研究」。",
+    "evidence_gap": "证据缺口={dq_gaps_zh}，但建议偏强/仓位未明显降权——研究在用叙事填空。",
+    "t1_gap": "剧本含 T+1/竞价语义，日频 {strategy_zh} 覆盖不了集合竞价与半日转弱。研究升级方向：隔日溢价/MAE 轨，而不是继续调均线。"
+  },
+  "verdict": {
+    "A": "这张研究单已经具备「可证伪回测」的最低完备性。回测应用来打脸或确认表达，而不是优化参数；若曲线在信封内仍稳定，才有资格回写仓位。",
+    "B": "研究可导出配置，但台账上有缺口。先按升级清单补研究侧，再跑回测；否则你是在用残缺假设生成漂亮噪声。",
+    "C": "配置能生成，但不该被当成证据。当前最大价值是暴露研究缺口（见打分卡），而不是输出绩效数字。",
+    "F": "用回测指导仓位在此刻是错误动作。先修身份/冲突/信封/假设三件套，再谈引擎。"
+  },
+  "upgrade": {
+    "add_metric": {
+      "priority": 1,
+      "owner": "hypothesis",
+      "title": "强制假设三件套",
+      "body": "研究出口必须带 metric（如 next_open_premium / path_pnl / MAE）+ horizon_days + kill。缺一则 backtest_config.analysis.readiness=blocked。"
+    },
+    "horizon_engine_gate": {
+      "priority": 1,
+      "owner": "bridge",
+      "title": "持有窗↔引擎门禁",
+      "body": "horizon≤2 时禁止默认 dual_ma；改为隔日溢价/开盘带规则，或显式标记 proxy=false 并降 readiness。"
+    },
+    "theme_three_legs": {
+      "priority": 2,
+      "owner": "theme+market",
+      "title": "主题案拆三腿验收",
+      "body": "题材资格 / 价格壳 / T+1 竞价单分轨评分；回测只允许测「价格壳」腿，另两腿用验证板与竞价回放，禁止一条净值曲线代表整案。"
+    },
+    "conflict_bind": {
+      "priority": 1,
+      "owner": "manager",
+      "title": "冲突必须落到动作",
+      "body": "tracks 冲突未收口时禁止 executable=true；只允许 watch/veto 或强制 size_mult 上限，并在审计里点名冲突双方。"
+    },
+    "dq_to_scale": {
+      "priority": 2,
+      "owner": "engine",
+      "title": "证据缺口进缩放",
+      "body": "bars/news/fundamentals/macro 非 ok 时自动下调 confidence 与 size_mult，并写入回测审计的 evidence 维；禁止「证据空 + 建议偏多」。"
+    },
+    "factor_filter_only": {
+      "priority": 3,
+      "owner": "bridge",
+      "title": "因子只作过滤声明",
+      "body": "factor_weights 在配置里标注 layer=filter；研究文案禁止把营收增长等写成开仓信号。估值降级时权重必须为空。"
+    },
+    "envelope_floor": {
+      "priority": 2,
+      "owner": "risk",
+      "title": "信封过小则改问题",
+      "body": "max_position_pct 低于阈值时，研究建议改为「观察/风控演练」，回测问题改为缺口/涨停失败率，而不是策略收益。"
+    },
+    "event_sample_cut": {
+      "priority": 2,
+      "owner": "news+bridge",
+      "title": "事件样本按窗口裁切",
+      "body": "事件案回测必须用研究窗口与证伪标题裁样本；无催化日不得混入突破统计。"
+    },
+    "t1_replay_track": {
+      "priority": 2,
+      "owner": "execution",
+      "title": "竞价/半日转弱回放轨",
+      "body": "T+1 剧本升级为可回放检查单：开盘溢价带、半日转弱、浮盈兑现——用分钟或竞价快照验收，日频均线退出主验收。"
+    },
+    "kill_executable": {
+      "priority": 1,
+      "owner": "case",
+      "title": "失效句可执行化",
+      "body": "kill 从自然语言升级为可判定规则（跌破20日均 / 题材退潮标签 / 资金 streak=0），否则回测停机条件无法自动化。"
+    }
+  },
+  "machine_hint": "下列键值仅供「带入回测」；绩效数字在审计未到 A/B 前不要用来改研究结论。"
+}

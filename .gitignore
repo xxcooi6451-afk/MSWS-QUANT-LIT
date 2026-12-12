@@ -140,6 +140,8 @@ home/data/sectors/history/sector_history_all_bk_amt_*.csv
 home/data/
 home/outputs/
 deploy/data/
+!deploy/data/research/
+!deploy/data/research/**
 deploy/*.md
 deploy/sops/
 deploy/pools.json.*

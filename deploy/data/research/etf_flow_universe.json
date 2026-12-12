@@ -1,0 +1,192 @@
+{
+  "_comment": "宽基/指数 + 行业 ETF 领头清单。净申赎按代码计算后按 category 归集。NOT_REAL_INTENT。",
+  "version": "etf_flow_universe_v1.1",
+  "intent_flag": "NOT_REAL_INTENT",
+  "categories": [
+    {
+      "id": "hs300",
+      "name": "沪深300",
+      "kind": "broad",
+      "codes": [
+        {"code": "510300", "name": "沪深300ETF", "exchange": "SH", "priority": 1},
+        {"code": "159919", "name": "沪深300ETF", "exchange": "SZ", "priority": 2},
+        {"code": "510310", "name": "沪深300ETF易方达", "exchange": "SH", "priority": 3}
+      ]
+    },
+    {
+      "id": "csi_a500",
+      "name": "中证A500",
+      "kind": "broad",
+      "codes": [
+        {"code": "512050", "name": "A500ETF", "exchange": "SH", "priority": 1},
+        {"code": "159338", "name": "中证A500ETF", "exchange": "SZ", "priority": 2}
+      ]
+    },
+    {
+      "id": "sz50",
+      "name": "上证50",
+      "kind": "broad",
+      "codes": [
+        {"code": "510050", "name": "上证50ETF", "exchange": "SH", "priority": 1},
+        {"code": "510100", "name": "上证50ETF", "exchange": "SH", "priority": 2}
+      ]
+    },
+    {
+      "id": "csi500",
+      "name": "中证500",
+      "kind": "broad",
+      "codes": [
+        {"code": "510500", "name": "中证500ETF", "exchange": "SH", "priority": 1},
+        {"code": "159922", "name": "中证500ETF", "exchange": "SZ", "priority": 2}
+      ]
+    },
+    {
+      "id": "csi1000",
+      "name": "中证1000",
+      "kind": "broad",
+      "codes": [
+        {"code": "512100", "name": "中证1000ETF", "exchange": "SH", "priority": 1},
+        {"code": "159845", "name": "中证1000ETF", "exchange": "SZ", "priority": 2}
+      ]
+    },
+    {
+      "id": "cyb",
+      "name": "创业板指",
+      "kind": "index",
+      "codes": [
+        {"code": "159915", "name": "创业板ETF", "exchange": "SZ", "priority": 1}
+      ]
+    },
+    {
+      "id": "star50",
+      "name": "科创50",
+      "kind": "index",
+      "codes": [
+        {"code": "588000", "name": "科创50ETF", "exchange": "SH", "priority": 1},
+        {"code": "588080", "name": "科创板50ETF", "exchange": "SH", "priority": 2}
+      ]
+    },
+    {
+      "id": "sz100",
+      "name": "深证100",
+      "kind": "index",
+      "codes": [
+        {"code": "159901", "name": "深证100ETF", "exchange": "SZ", "priority": 1}
+      ]
+    },
+    {
+      "id": "csi800",
+      "name": "中证800",
+      "kind": "index",
+      "codes": [
+        {"code": "515800", "name": "中证800ETF", "exchange": "SH", "priority": 1}
+      ]
+    },
+    {
+      "id": "cyb50",
+      "name": "创业板50",
+      "kind": "index",
+      "codes": [
+        {"code": "159949", "name": "创业板50ETF", "exchange": "SZ", "priority": 1}
+      ]
+    },
+    {
+      "id": "msci_a50",
+      "name": "MSCI中国A50",
+      "kind": "index",
+      "codes": [
+        {"code": "560050", "name": "MSCIA50ETF", "exchange": "SH", "priority": 1}
+      ]
+    },
+    {
+      "id": "semi",
+      "name": "半导体",
+      "kind": "industry",
+      "codes": [
+        {"code": "512480", "name": "半导体ETF", "exchange": "SH", "priority": 1},
+        {"code": "159995", "name": "芯片ETF", "exchange": "SZ", "priority": 2}
+      ]
+    },
+    {
+      "id": "ev",
+      "name": "新能源车",
+      "kind": "industry",
+      "codes": [
+        {"code": "516160", "name": "新能源车ETF", "exchange": "SH", "priority": 1}
+      ]
+    },
+    {
+      "id": "pv",
+      "name": "光伏",
+      "kind": "industry",
+      "codes": [
+        {"code": "515790", "name": "光伏ETF", "exchange": "SH", "priority": 1}
+      ]
+    },
+    {
+      "id": "liquor",
+      "name": "白酒",
+      "kind": "industry",
+      "codes": [
+        {"code": "512690", "name": "酒ETF", "exchange": "SH", "priority": 1}
+      ]
+    },
+    {
+      "id": "pharma",
+      "name": "医药",
+      "kind": "industry",
+      "codes": [
+        {"code": "512010", "name": "医药ETF", "exchange": "SH", "priority": 1},
+        {"code": "159992", "name": "创新药ETF", "exchange": "SZ", "priority": 2}
+      ]
+    },
+    {
+      "id": "broker",
+      "name": "证券",
+      "kind": "industry",
+      "codes": [
+        {"code": "512880", "name": "证券ETF", "exchange": "SH", "priority": 1}
+      ]
+    },
+    {
+      "id": "bank",
+      "name": "银行",
+      "kind": "industry",
+      "codes": [
+        {"code": "512800", "name": "银行ETF", "exchange": "SH", "priority": 1}
+      ]
+    },
+    {
+      "id": "defense",
+      "name": "军工",
+      "kind": "industry",
+      "codes": [
+        {"code": "512660", "name": "军工ETF", "exchange": "SH", "priority": 1}
+      ]
+    },
+    {
+      "id": "consumer",
+      "name": "消费",
+      "kind": "industry",
+      "codes": [
+        {"code": "159928", "name": "消费ETF", "exchange": "SZ", "priority": 1}
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "人工智能",
+      "kind": "industry",
+      "codes": [
+        {"code": "159819", "name": "人工智能ETF", "exchange": "SZ", "priority": 1}
+      ]
+    },
+    {
+      "id": "computer",
+      "name": "计算机",
+      "kind": "industry",
+      "codes": [
+        {"code": "512720", "name": "计算机ETF", "exchange": "SH", "priority": 1}
+      ]
+    }
+  ]
+}

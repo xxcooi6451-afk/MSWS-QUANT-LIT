@@ -1,0 +1,50 @@
+{
+  "_comment": "展示用中文标签；键为内部枚举。",
+  "role": {
+    "leader": "龙头",
+    "core": "中军",
+    "follower": "跟风",
+    "standalone": "独立"
+  },
+  "lifecycle": {
+    "ferment": "发酵",
+    "ignite": "启动",
+    "climax": "高潮",
+    "fade": "退潮",
+    "diverge": "分歧",
+    "reclaim": "反核",
+    "发酵": "发酵",
+    "启动": "启动",
+    "退潮": "退潮",
+    "分歧": "分歧",
+    "反核": "反核"
+  },
+  "case": {
+    "theme_beta": "主题β",
+    "event": "事件驱动",
+    "trend": "趋势",
+    "mean_revert": "均值回归",
+    "risk_off": "风险回避"
+  },
+  "beta": {
+    "high_beta": "高β成长",
+    "defensive": "防御",
+    "balanced": "均衡"
+  },
+  "event": {
+    "earnings": "业绩",
+    "policy": "政策",
+    "order": "订单",
+    "shareholder": "股东行为",
+    "litigation": "诉讼监管",
+    "mna": "并购重组",
+    "other": "杂讯"
+  },
+  "auction_mode": {
+    "sweet": "落在甜区",
+    "strong": "强开",
+    "extreme": "极端开",
+    "weak": "弱开",
+    "no_open": "无开盘样本"
+  }
+}

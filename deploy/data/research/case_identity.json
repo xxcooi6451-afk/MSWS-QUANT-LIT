@@ -1,0 +1,113 @@
+{
+  "_comment": "研究身份：角色权重、默认持有窗、失效模板。",
+  "role_weights": {
+    "theme_beta": {
+      "market": 0.25,
+      "risk": 0.25,
+      "news": 0.20,
+      "fundamentals": 0.15,
+      "macro": 0.15
+    },
+    "event": {
+      "news": 0.35,
+      "risk": 0.25,
+      "market": 0.20,
+      "fundamentals": 0.10,
+      "macro": 0.10
+    },
+    "trend": {
+      "market": 0.35,
+      "risk": 0.25,
+      "fundamentals": 0.15,
+      "news": 0.10,
+      "macro": 0.15
+    },
+    "mean_revert": {
+      "fundamentals": 0.35,
+      "market": 0.20,
+      "risk": 0.20,
+      "news": 0.10,
+      "macro": 0.15
+    },
+    "risk_off": {
+      "risk": 0.40,
+      "market": 0.20,
+      "macro": 0.20,
+      "news": 0.10,
+      "fundamentals": 0.10
+    }
+  },
+  "default_horizon_days": {
+    "theme_beta": 3,
+    "event": 2,
+    "trend": 5,
+    "mean_revert": 10,
+    "risk_off": 1
+  },
+  "kill_templates": {
+    "theme_beta": "主题退潮或跌破题材龙头同日低点；梯队掉队",
+    "event": "催化剂证伪或窗口结束仍无相对收益",
+    "trend": "跌破近 20 日均线且放量",
+    "mean_revert": "基本面证伪（业绩/估值逻辑破裂）或跌破前低",
+    "risk_off": "波动未收敛仍开仓；或宏观风险升级"
+  },
+  "kill_rules": {
+    "theme_beta": [
+      {"id": "lifecycle_fade", "op": "lifecycle_in", "values": ["fade", "diverge", "退潮", "分歧"]},
+      {"id": "fund_streak_zero", "op": "fund_pos_streak_eq", "value": 0},
+      {"id": "below_ma20", "op": "close_lt_ma", "window": 20}
+    ],
+    "event": [
+      {"id": "window_end", "op": "holding_days_gt", "ref": "horizon_days"},
+      {"id": "falsifying_headline", "op": "news_tag_in", "values": ["问询", "下调", "减持落地", "证伪"]},
+      {"id": "no_relative_gain", "op": "path_pnl_le", "value": 0}
+    ],
+    "trend": [
+      {"id": "below_ma20_volume", "op": "close_lt_ma", "window": 20, "volume_gt_ma": true},
+      {"id": "structure_break", "op": "close_lt", "ref": "day_low"}
+    ],
+    "mean_revert": [
+      {"id": "fundamentals_break", "op": "roe_lt", "value": 0.05},
+      {"id": "prior_low_break", "op": "close_lt", "ref": "prior_low"}
+    ],
+    "risk_off": [
+      {"id": "vol_not_cooled", "op": "annual_vol_gt", "value": 0.55},
+      {"id": "macro_risk_up", "op": "macro_stance_eq", "value": "negative"}
+    ]
+  },
+  "acceptance_legs": {
+    "theme_beta": {
+      "theme_eligibility": "verify_board",
+      "price_shell": "backtest",
+      "t1_auction": "auction_replay"
+    },
+    "event": {
+      "catalyst_window": "event_sample_cut",
+      "price_path": "backtest",
+      "falsify_news": "headline_replay"
+    },
+    "default": {
+      "price_path": "backtest"
+    }
+  },
+
+  "questions": {
+    "theme_beta": ["是否吃到主题β？", "相对龙头是否掉队？", "退潮时能否及时降仓？"],
+    "event": ["催化剂是否可验证？", "窗口几天？", "证伪信号是什么？"],
+    "trend": ["趋势是否仍完整？", "量价是否配合？", "失效均线在哪？"],
+    "mean_revert": ["估值是否相对行业偏高估？", "基本面是否支撑反弹？", "前低是否守住？"],
+    "risk_off": ["波动是否允许开仓？", "宏观是否压制风险偏好？", "仓位上限多少？"],
+    "follower_extra": ["跟风股溢价是否透支？", "龙头转弱是否同步？"],
+    "leader_extra": ["龙头高度能否续？", "中军是否跟上？"]
+  },
+  "structure_role_aliases": {
+    "龙头": "leader",
+    "leader": "leader",
+    "龙1": "leader",
+    "中军": "core",
+    "core": "core",
+    "跟风": "follower",
+    "follower": "follower",
+    "standalone": "standalone"
+  }
+}

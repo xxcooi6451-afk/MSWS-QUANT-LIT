@@ -1,0 +1,251 @@
+{
+  "_comment": "研究页前端中文映射；改这里即可，research.js 启动时拉取。",
+  "dim": {
+    "price": "行情",
+    "fundamentals": "基本面",
+    "event": "事件",
+    "macro": "宏观",
+    "theme": "题材",
+    "playbook": "策略"
+  },
+  "source": {
+    "mainline": "主线",
+    "runner_up": "次主线",
+    "handoff": "交接",
+    "persist": "持续"
+  },
+  "analyst_role": {
+    "market": "行情",
+    "fundamentals": "基本面",
+    "news": "新闻",
+    "macro": "宏观",
+    "risk": "风险",
+    "manager": "研究主管"
+  },
+  "tag": {
+    "short_term_uptrend": "短期上涨趋势",
+    "short_term_downtrend": "短期下跌趋势",
+    "near_high": "接近区间高位",
+    "near_low": "接近区间低位",
+    "downward_momentum": "下行动量",
+    "potential_breakdown": "存在破位风险",
+    "missing_bars": "缺少行情数据",
+    "missing_fundamentals": "缺少基本面数据",
+    "missing_news": "缺少新闻数据",
+    "missing_macro": "缺少宏观数据",
+    "missing_data": "缺少数据",
+    "insufficient_history": "历史样本不足",
+    "undervalued_low_pe": "低估（低市盈率）",
+    "overvalued_high_pe": "高估（高市盈率）",
+    "valuation_risk": "估值风险",
+    "valuation_field_anomaly": "估值字段异常",
+    "valuation_unavailable": "估值不可用",
+    "valuation_degraded": "估值降级",
+    "skip_absolute_valuation": "跳过绝对估值",
+    "quality_at_reasonable_pe": "合理市盈率下的质量",
+    "low_pb_with_quality": "低市净率且质量尚可",
+    "fundamentals_downweighted_follower": "跟风股·基本面降权",
+    "strong_profitability": "盈利能力强",
+    "weak_profitability": "盈利能力弱",
+    "earnings_quality_risk": "盈利质量风险",
+    "high_growth": "高增长",
+    "revenue_decline": "营收下滑",
+    "growth_risk": "增长风险",
+    "high_leverage": "高杠杆",
+    "positive_news_sentiment": "新闻偏利好",
+    "negative_news_sentiment": "新闻偏利空",
+    "neutral_news_sentiment": "新闻情绪中性",
+    "manufacturing_expansion": "制造业扩张",
+    "manufacturing_contraction": "制造业收缩",
+    "economic_slowdown": "经济放缓",
+    "inflation_pressure": "通胀压力",
+    "deflation_risk": "通缩风险",
+    "accommodative_monetary_policy": "货币宽松",
+    "currency_depreciation": "汇率贬值压力",
+    "high_volatility": "高波动",
+    "low_volatility": "低波动",
+    "reduce_position": "建议降仓",
+    "severe_drawdown_history": "历史回撤剧烈",
+    "limit_up_gap_risk": "涨停缺口风险",
+    "risk_off_envelope": "风险回避仓位信封",
+    "event_shareholder": "股东行为事件",
+    "event_risk_shareholder": "股东减持风险",
+    "event_earnings": "业绩事件",
+    "event_policy": "政策事件",
+    "event_order": "订单事件",
+    "event_lawsuit": "诉讼事件",
+    "shareholder": "股东",
+    "one_day_tour": "一日游",
+    "fund_continuity": "资金连续性",
+    "fund_soft_align": "资金软确认",
+    "continuity_tier": "连续度档位",
+    "lifecycle": "生命周期",
+    "structure_role": "结构角色",
+    "research_veto": "研究否决"
+  },
+  "metric": {
+    "next_open_premium": "次日开盘溢价",
+    "next_close_premium": "次日收盘溢价",
+    "intraday_high_premium": "盘中最高溢价",
+    "intraday_low_premium": "盘中最低溢价",
+    "max_adverse_excursion": "最大不利偏离(MAE)",
+    "max_favorable_excursion": "最大有利偏离(MFE)",
+    "path_pnl": "路径收益",
+    "promote": "晋级率"
+  },
+  "gate": {
+    "fund_continuity": "资金连续性",
+    "fund_soft_align": "资金软确认",
+    "continuity_tier": "连续度档位",
+    "lifecycle": "生命周期",
+    "structure_role": "结构角色",
+    "one_day_tour": "一日游过滤",
+    "research_veto": "研究否决",
+    "research_scale": "研究缩放",
+    "research_conflict": "研究冲突",
+    "research_stance": "研究立场",
+    "open_gap": "开盘溢价"
+  },
+  "fund_reason": {
+    "fund_unknown": "资金未知",
+    "fund_aligned": "净流入为正",
+    "fund_soft_outflow": "资金轻度流出·降仓",
+    "fund_pos_streak=0": "正流入中断",
+    "fund_pos_streak=1": "正流入仅1日·防追高"
+  },
+  "auction_mode": {
+    "sweet": "落在甜区",
+    "strong": "强开·不追市价",
+    "extreme": "极端开·整池不追",
+    "weak": "弱开",
+    "no_open": "待次日开盘"
+  },
+  "lifecycle": {
+    "ignite": "启动",
+    "ferment": "发酵",
+    "diverge": "分歧",
+    "fade": "退潮",
+    "reclaim": "反核"
+  },
+  "track_name": {
+    "research_risk_off": "研究·风险回避",
+    "research_theme_beta": "研究·主题β",
+    "research_event": "研究·事件",
+    "research_trend": "研究·趋势",
+    "research_mean_revert": "研究·均值回归",
+    "research_month_fund": "研究·月度资金"
+  },
+  "dq_status": {
+    "ok": "可用",
+    "empty": "来源空结果",
+    "source_unavailable": "来源不可用",
+    "stale": "数据过期"
+  },
+  "dq_err": {
+    "akshare_unavailable": "未安装 akshare",
+    "news_fetch_failed": "新闻拉取失败",
+    "fundamentals_fetch_failed": "基本面拉取失败",
+    "macro_fetch_failed": "宏观拉取失败",
+    "observation_expired": "观测时间过期"
+  },
+  "case": {
+    "theme_beta": "主题β",
+    "event": "事件驱动",
+    "trend": "趋势",
+    "mean_revert": "均值回归",
+    "risk_off": "风险回避"
+  },
+  "structure": {
+    "leader": "龙头",
+    "core": "中军",
+    "follower": "跟风",
+    "standalone": "独立"
+  },
+  "track": {
+    "price": "行情轨",
+    "fundamentals": "基本面轨",
+    "event": "事件轨",
+    "macro": "宏观轨"
+  },
+  "stance": {
+    "positive": "偏多",
+    "negative": "偏空",
+    "neutral": "中性",
+    "not_ready": "未就绪",
+    "conflict": "冲突"
+  },
+  "action": {
+    "enter": "可开仓",
+    "reduce": "降仓试错",
+    "veto": "否决不开",
+    "watch": "观望"
+  },
+  "strategy": {
+    "dual_ma": "双均线（趋势代理）",
+    "breakout": "突破确认",
+    "boll_squeeze": "布林收口回归"
+  },
+  "backtest_fit": {
+    "A": "可证伪·可下测",
+    "B": "可测但有缺口",
+    "C": "配置可导出·证据薄弱",
+    "F": "不应用曲线指导仓位"
+  },
+  "backtest_ready": {
+    "ready": "回测就绪",
+    "conditional": "有条件可测",
+    "blocked": "阻塞·先修研究"
+  },
+  "backtest_dim": {
+    "hypothesis": "假设可证伪性",
+    "identity_engine": "身份↔引擎对齐",
+    "horizon_scale": "持有窗↔引擎尺度",
+    "envelope": "信封可交易性",
+    "conflict": "角色冲突是否收口",
+    "evidence": "证据质量是否进仓位",
+    "factor_legit": "因子叠层合法性",
+    "t1_gap": "T+1 执行缺口"
+  },
+  "factor": {
+    "pe_ratio": "市盈率",
+    "roe": "净资产收益率",
+    "revenue_growth": "营收增长"
+  },
+  "bt_question": {
+    "strategy_path_pnl": "策略路径收益",
+    "gap_limit_fail_rate": "缺口/涨停失败率",
+    "next_open_premium": "次日开盘溢价",
+    "path_pnl": "路径收益"
+  },
+  "acceptance_leg": {
+    "theme_eligibility": "题材资格",
+    "price_shell": "价格壳",
+    "t1_auction": "T+1竞价",
+    "catalyst_window": "催化窗口",
+    "price_path": "价格路径",
+    "falsify_news": "证伪标题"
+  },
+  "acceptance_channel": {
+    "verify_board": "验证板",
+    "backtest": "日频回测",
+    "auction_replay": "竞价回放",
+    "event_sample_cut": "事件样本裁切",
+    "headline_replay": "标题回放"
+  },
+  "upgrade_id": {
+    "horizon_engine_gate": "持有窗↔引擎门禁",
+    "conflict_bind": "冲突绑定观望",
+    "envelope_floor": "信封下限",
+    "factor_filter_only": "因子仅过滤",
+    "kill_executable": "失效可执行化",
+    "theme_three_legs": "主题三腿验收",
+    "t1_replay_track": "T+1回放轨",
+    "dq_to_scale": "证据进缩放",
+    "event_sample_cut": "事件样本裁切",
+    "add_metric": "假设三件套"
+  },
+  "primary_acceptance": {
+    "t1_replay": "主验收·T+1回放",
+    "daily_bar": "主验收·日频"
+  }
+}
