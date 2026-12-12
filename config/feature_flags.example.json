@@ -1,0 +1,8 @@
+{
+  "_comment": "Copy to config/feature_flags.json (or point VIBE_FLAGS_FILE here) to switch features without code changes. Environment variables (VIBE_FLAG_<NAME>) take precedence.",
+  "flags": {
+    "decision.risk_veto": true,
+    "mining.auto_propose_seeds": true,
+    "dashboard.realtime_order_stream": true
+  }
+}

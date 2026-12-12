@@ -1,0 +1,42 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vibe-trading-config
+  namespace: vibe-trading
+data:
+  # 核心配置
+  LOG_LEVEL: "INFO"
+  ENVIRONMENT: "production"
+  TIMEZONE: "Asia/Shanghai"
+  
+  # 数据源配置
+  DATA_PROVIDERS: "akshare,tdx,tushare"
+  NEWS_PROVIDERS: "eastmoney,cls,realtime"
+  
+  # 因子挖掘配置
+  GP_POPULATION: "200"
+  GP_GENERATIONS: "50"
+  GP_CV_FOLDS: "5"
+  GP_PURGE_PCT: "0.01"
+  
+  # ML 训练配置
+  ML_MODEL: "lgbm"
+  ML_HORIZON: "5"
+  ML_TRAIN_WINDOW: "252"
+  ML_REBALANCE_FREQ: "W"
+  
+  # 回测/执行配置
+  EXECUTION_TIMING: "next_open"
+  MAX_POSITION_PCT: "0.10"
+  MAX_ORDER_VALUE_PCT: "1.0"
+  SLIPPAGE_RATE: "0.001"
+  FEE_RATE: "0.0003"
+  
+  # 风控配置
+  POSITION_CAP: "0.10"
+  DRAWDOWN_LIMIT: "0.15"
+  CIRCUIT_BREAKER_THRESHOLD: "0.05"
+  
+  # 告警配置
+  ALERT_CHANNELS: "dingtalk,email,pagerduty"
+  ESCALATION_POLICY: "default"

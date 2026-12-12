@@ -1,0 +1,110 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paper-validator
+  namespace: vibe-trading
+  labels:
+    app: paper-validator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: paper-validator
+  template:
+    metadata:
+      labels:
+        app: paper-validator
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+    spec:
+      serviceAccountName: vibe-trading-sa
+      containers:
+      - name: validator
+        image: vibe-trading/paper-validator:v1.0.0
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: vibe-trading-config
+        - secretRef:
+            name: vibe-trading-secrets
+        env:
+        - name: VALIDATION_MODE
+          value: "daily"
+        - name: STRATEGY_ID
+          value: "ml-selection-v1"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "1Gi"
+          limits:
+            cpu: "1000m"
+            memory: "4Gi"
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: vibe-trading-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: paper-validator
+  namespace: vibe-trading
+spec:
+  selector:
+    app: paper-validator
+  ports:
+  - port: 8080
+    targetPort: 8080
+---
+# CronJob for daily validation at 16:30 on weekdays
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: paper-validation-daily
+  namespace: vibe-trading
+spec:
+  schedule: "30 16 * * 1-5"
+  timeZone: "Asia/Shanghai"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 30
+  failedJobsHistoryLimit: 10
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          serviceAccountName: vibe-trading-sa
+          restartPolicy: OnFailure
+          containers:
+          - name: validator
+            image: vibe-trading/paper-validator:v1.0.0
+            imagePullPolicy: Always
+            envFrom:
+            - configMapRef:
+                name: vibe-trading-config
+            - secretRef:
+                name: vibe-trading-secrets
+            env:
+            - name: VALIDATION_MODE
+              value: "daily"
+            - name: STRATEGY_ID
+              value: "ml-selection-v1"
+            resources:
+              requests:
+                cpu: "200m"
+                memory: "1Gi"
+              limits:
+                cpu: "1000m"
+                memory: "4Gi"
+            volumeMounts:
+            - name: data
+              mountPath: /data
+          volumes:
+          - name: data
+            persistentVolumeClaim:
+              claimName: vibe-trading-data

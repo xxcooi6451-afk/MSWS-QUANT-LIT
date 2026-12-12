@@ -1,0 +1,38 @@
+{
+  "id": "peak_migration_markup_confirm",
+  "description": "日线拉升 + CYQ 主峰上移/markup + 尾盘上攻代理；CI 锁 chip_peak_climb / chip_phase_markup",
+  "code": "600519",
+  "expected": {
+    "rule_version": "v21_chip_session_v1",
+    "version": "main_force_behavior_v1.8",
+    "primary_behavior": "拉升",
+    "intent_flag": "NOT_REAL_INTENT",
+    "chip_phase": "markup",
+    "chip_model_status": "ok",
+    "session_flow_status": "ok",
+    "tail_thrust_proxy": true,
+    "adjustment_rules_contains": [
+      "chip_phase_markup",
+      "chip_peak_climb",
+      "session_tail_thrust"
+    ],
+    "tf_behaviors": {
+      "1d": "拉升",
+      "60m": "拉升",
+      "30m": "拉升",
+      "15m": "拉升",
+      "5m": "观望"
+    },
+    "layer_status": {
+      "price_volume": "ok",
+      "capital_flow": "ok",
+      "turnover_chip": "ok",
+      "context": "partial",
+      "trajectory": "ok",
+      "microstructure": "skipped",
+      "chip_dist": "hidden",
+      "chip_model": "ok",
+      "session_flow": "ok"
+    }
+  }
+}

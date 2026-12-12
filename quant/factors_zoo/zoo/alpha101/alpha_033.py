@@ -1,0 +1,44 @@
+"""Kakushadze Alpha #33.
+
+Formula (paper appendix): rank(-1*(1-open/close))
+Source: Kakushadze (2015), "101 Formulaic Alphas", arXiv:1601.00991, eq. 33.
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from quant.factors_zoo.base import (
+    rank,
+    safe_div,
+)
+
+if TYPE_CHECKING:
+    import pandas as pd
+
+ALPHA_ID = "alpha101_033"
+
+__alpha_meta__ = {
+    'id': 'alpha101_033',
+    'nickname': 'Kakushadze Alpha #33',
+    'theme': ['reversal'],
+    'formula_latex': 'rank(-1*(1-open/close))',
+    'columns_required': ['open', 'close'],
+    'extras_required': [],
+    'requires_sector': False,
+    'universe': ['equity_us'],
+    'frequency': ['1D'],
+    'decay_horizon': 5,
+    'min_warmup_bars': 1,
+    'notes': '',
+}
+
+
+def compute(panel: dict) -> pd.DataFrame:
+    """Compute the alpha on the OHLCV+ panel and return a wide DataFrame."""
+    close = panel["close"]
+    open_ = panel["open"]
+
+
+    # Helper aliases (local closures keep the file standalone & purity-safe).
+    return rank(-1.0 * (1.0 - safe_div(open_, close)))

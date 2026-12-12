@@ -1,0 +1,127 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vibe-trading-core
+  namespace: vibe-trading
+  labels:
+    app: vibe-trading-core
+    version: v1.0.0
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: vibe-trading-core
+  template:
+    metadata:
+      labels:
+        app: vibe-trading-core
+        version: v1.0.0
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: vibe-trading-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+      - name: core
+        image: vibe-trading/core:v1.0.0
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+          name: http
+        - containerPort: 9090
+          name: grpc
+        envFrom:
+        - configMapRef:
+            name: vibe-trading-config
+        - secretRef:
+            name: vibe-trading-secrets
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "2Gi"
+          limits:
+            cpu: "2000m"
+            memory: "8Gi"
+        livenessProbe:
+          httpGet:
+            path: /health/live
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health/ready
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 5
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: logs
+          mountPath: /logs
+        - name: config
+          mountPath: /config
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: vibe-trading-data
+      - name: logs
+        emptyDir: {}
+      - name: config
+        configMap:
+          name: vibe-trading-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vibe-trading-core
+  namespace: vibe-trading
+spec:
+  selector:
+    app: vibe-trading-core
+  ports:
+  - name: http
+    port: 8080
+    targetPort: 8080
+  - name: grpc
+    port: 9090
+    targetPort: 9090
+  type: ClusterIP
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: vibe-trading-sa
+  namespace: vibe-trading
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: vibe-trading-role
+  namespace: vibe-trading
+rules:
+- apiGroups: [""]
+  resources: ["pods", "configmaps", "secrets", "persistentvolumeclaims"]
+  verbs: ["get", "list", "watch", "create", "update", "patch"]
+- apiGroups: ["apps"]
+  resources: ["deployments", "replicasets"]
+  verbs: ["get", "list", "watch", "update", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: vibe-trading-rolebinding
+  namespace: vibe-trading
+subjects:
+- kind: ServiceAccount
+  name: vibe-trading-sa
+  namespace: vibe-trading
+roleRef:
+  kind: Role
+  name: vibe-trading-role
+  apiGroup: rbac.authorization.k8s.io

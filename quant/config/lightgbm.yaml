@@ -1,0 +1,41 @@
+# Conservative research defaults. The AutoMining integration remains opt-in.
+research:
+  n_splits: 5
+  horizon_bars: 1
+  purge_bars: 1
+  models: [equal, ridge, lightgbm]
+  model_params:
+    lightgbm:
+      n_estimators: 300
+      n_jobs: -1
+  top_quantile: 0.2
+  min_names: 3
+  one_way_cost_bps: 10
+  random_state: 42
+
+nested_optuna:
+  inner_splits: 3
+  n_trials: 20
+  timeout_seconds: 3600
+  n_estimators: 300
+
+selector:
+  top_k: 20
+  correlation_threshold: 0.9
+  min_periods: 20
+  method: spearman
+
+auto_mining:
+  use_lightgbm_evaluator: false
+  candidate_weight: 0.5
+
+rollout:
+  mode: paper
+  observation_trading_days: 20
+  live_trading: false
+
+backtest:
+  engine: quant.backtest
+  enforce_t1: true
+  costs_included: true
+  price_limit_policy: cn_a_share

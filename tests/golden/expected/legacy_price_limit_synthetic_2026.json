@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "golden_id": "legacy_price_limit_synthetic_2026",
+    "engine_version": "legacy",
+    "execution_semantics": "same_bar_close",
+    "validation_status": "REFERENCE_ONLY",
+    "dataset_id": "price_limit_synthetic_2026",
+    "dataset_sha256": "0d047a835a52ba5fd9535a360cebd590059006c2c910463fb48380ccfec45773",
+    "parameter_hash": "35b687554e384fcf4257e0c6c2da7a8d0eafb6b1267a18dbed6fe7331ca43ab3",
+    "field_sources": {
+      "signals": "native_generator",
+      "trades": "native_engine",
+      "equity_curve": "native_engine",
+      "metrics": "native_engine"
+    },
+    "reconstructed_fields": [],
+    "tolerance": {
+      "exact": [
+        "signals",
+        "trade.date",
+        "trade.side",
+        "trade.shares",
+        "trade.signal_time",
+        "trade.fill_time"
+      ],
+      "abs": 1e-06
+    }
+  },
+  "scenario": {
+    "strategy_type": "ma",
+    "params": {
+      "short": 1,
+      "long": 2
+    },
+    "cash": 100000.0,
+    "fee_rate": 0.0003,
+    "slippage_rate": 0.001,
+    "price_limit_policy": {
+      "enabled": true,
+      "upper_limit_pct": 0.1,
+      "lower_limit_pct": 0.1
+    }
+  },
+  "signals": [
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "trades": [
+    {
+      "date": "2026-09-03",
+      "side": "buy",
+      "price": 9.509,
+      "shares": 10500,
+      "fee": 29.95
+    }
+  ],
+  "equity_curve": [
+    {
+      "date": "2026-09-01",
+      "value": 100000.0
+    },
+    {
+      "date": "2026-09-02",
+      "value": 100000.0
+    },
+    {
+      "date": "2026-09-03",
+      "value": 99870.29507500002
+    },
+    {
+      "date": "2026-09-04",
+      "value": 109845.295075
+    },
+    {
+      "date": "2026-09-05",
+      "value": 110370.29507500002
+    }
+  ],
+  "metrics": {
+    "total_return": 10.37,
+    "annual_return": 12236.37,
+    "max_drawdown": 0.13,
+    "sharpe": 9.4,
+    "win_rate": 50.0,
+    "days": 5,
+    "final_value": 110370.3
+  }
+}

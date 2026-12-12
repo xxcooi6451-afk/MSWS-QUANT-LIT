@@ -1,0 +1,134 @@
+{
+  "datasets": {
+    "sh600519_2018": {
+      "file": "sh600519_2018.csv",
+      "symbol": "sh600519",
+      "range": [
+        "2018-01-01",
+        "2018-12-31"
+      ],
+      "provider": "tencent",
+      "provider_version": "web.ifzq.gtimg.cn fqkline @2026-09-08",
+      "price_type": "qfq",
+      "price_type_semantics": "前复权",
+      "format": "csv",
+      "columns": [
+        "date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "currency": "CNY",
+      "price_unit": "CNY",
+      "volume_unit": "shares",
+      "bar_count": 243,
+      "sha256": "4521db786b44e393080689867df43f8b223d1a560c5525b047ebb7bb6b648d87"
+    },
+    "sh600519_2022_2023": {
+      "file": "sh600519_2022_2023.csv",
+      "symbol": "sh600519",
+      "range": [
+        "2022-01-01",
+        "2023-12-31"
+      ],
+      "provider": "tencent",
+      "provider_version": "web.ifzq.gtimg.cn fqkline @2026-09-29",
+      "price_type": "qfq",
+      "price_type_semantics": "前复权",
+      "format": "csv",
+      "columns": [
+        "date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "currency": "CNY",
+      "price_unit": "CNY",
+      "volume_unit": "shares",
+      "bar_count": 484,
+      "sha256": "47ed9f1ac649d82b5f31a059746a75074636062df1e225365333da0b2c86d9f2"
+    },
+    "sz000001_2022_2023": {
+      "file": "sz000001_2022_2023.csv",
+      "symbol": "sz000001",
+      "range": [
+        "2022-01-01",
+        "2023-12-31"
+      ],
+      "provider": "tencent",
+      "provider_version": "web.ifzq.gtimg.cn fqkline @2026-09-29",
+      "price_type": "qfq",
+      "price_type_semantics": "前复权",
+      "format": "csv",
+      "columns": [
+        "date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "currency": "CNY",
+      "price_unit": "CNY",
+      "volume_unit": "shares",
+      "bar_count": 484,
+      "sha256": "a1543778c7b1a32d7fc3141b00db95057a110ff1ac56ec2a85f046e379829972"
+    },
+    "bj833171_2021": {
+      "file": "bj833171_2021.csv",
+      "symbol": "bj833171",
+      "range": [
+        "2021-01-01",
+        "2021-12-31"
+      ],
+      "provider": "tencent",
+      "provider_version": "proxy.finance.qq.com newfqkline @2026-09-29",
+      "price_type": "raw",
+      "price_type_semantics": "未复权",
+      "format": "csv",
+      "columns": [
+        "date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "currency": "CNY",
+      "price_unit": "CNY",
+      "volume_unit": "shares",
+      "bar_count": 58,
+      "sha256": "1210c9f7fb014aeb62474936d1616fe812f9e5673d3f24b0715c0488befca683"
+    },
+    "price_limit_synthetic_2026": {
+      "file": "price_limit_synthetic_2026.csv",
+      "symbol": "synthetic",
+      "range": [
+        "2026-09-01",
+        "2026-09-05"
+      ],
+      "provider": "synthetic",
+      "provider_version": "round11-price-limit-contract-v1",
+      "price_type": "raw",
+      "price_type_semantics": "未复权",
+      "format": "csv",
+      "columns": [
+        "date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "currency": "CNY",
+      "price_unit": "CNY",
+      "volume_unit": "shares",
+      "bar_count": 5,
+      "sha256": "0d047a835a52ba5fd9535a360cebd590059006c2c910463fb48380ccfec45773"
+    }
+  }
+}

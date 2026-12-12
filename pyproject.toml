@@ -1,0 +1,88 @@
+[project]
+
+name = "vibe-trading"
+version = "0.1.0"
+description = "Quantitative factor research platform"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "akshare==1.19.1",
+    "numpy==2.5.3",
+    "pandas==3.0.6",
+    "scipy==1.18.1",
+    "scikit-learn==1.9.1",
+    "matplotlib==3.11.2",
+    "requests==2.34.2",
+    "openai==1.109.1",
+    "duckdb==1.5.6",
+    "tqdm==4.70.1",
+    "pytz==2026.4",
+    "pyyaml==6.0.3",
+    "weasyprint==70.0",
+    "reportlab==5.0.1",
+    "pypdf==6.21.2",
+    "markdown==3.11",
+    "jinja2==3.1.6",
+    "websockets==17.1",
+    "psutil==7.2.2",
+    "tushare==1.4.29",
+]
+
+[project.optional-dependencies]
+ml = [
+    "lightgbm>=4.5",
+    "xgboost>=2.0",
+    "optuna>=3.0",
+]
+tdx = [
+    "tdxlocal>=0.1.0",
+]
+distributed = [
+    "ray>=2.9",
+]
+dev = [
+    "pytest==9.1.1",
+    "pytest-benchmark==5.3.0",
+    "pytest-cov==7.1.0",
+    "pytest-timeout==2.4.0",
+    "hypothesis==6.169.4",
+    "mypy==2.4.0",
+    "playwright==1.64.0",
+    "pytest-playwright==0.10.0",
+]
+
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W", "C4", "PIE", "TCH", "PERF", "SIM", "RET", "ARG", "PTH", "ERA", "FURB", "LOG", "TRY"]
+ignore = ["TRY003", "TC003", "E501"]
+per-file-ignores = { "tests/*" = ["S101", "S106", "S311"], "scripts/*" = ["S101"] }
+
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+# Indentation is checked by ruff (E111, E112, E113, E114, E115, E116)
+
+[tool.coverage.run]
+source = ["quant"]
+
+# Ratcheting coverage gate.
+# Latest committed-tree measurement (2026-11-20, CI scope = tests/contracts
+# + tests/quant, same command as the CI job) is 72.8%. The full working-tree
+# comparison is 75.2%, but uncommitted changes do not define the CI floor.
+# The gate sits 0.8 points below the committed measurement so minor jitter
+# cannot red-line it while still blocking regressions. The target is 80%: raise
+# ``fail_under`` as coverage improves (see docs/audit/COVERAGE_BASELINE.md
+# for the ramp). ``coverage report`` enforces this value automatically.
+[tool.coverage.report]
+fail_under = 72
+show_missing = true
+precision = 1
+

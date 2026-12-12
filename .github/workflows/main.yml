@@ -1,0 +1,186 @@
+name: Main
+
+# Tier 2 of plan 7.1: everything that must be green before a release.
+# Full unit/contract suite + coverage ratchet + stress + slow/integration +
+# benchmark regression. Absorbs ci.yml (fast/stress) and test.yml
+# (coverage/slow/benchmark) and benchmark.yml (weekly benchmarks).
+on:
+  push:
+    branches: [main, master, develop]
+  schedule:
+    - cron: "0 2 * * 0"  # weekly benchmarks
+  workflow_dispatch:
+
+concurrency:
+  group: main-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.12"
+  UV_VERSION: "0.4.0"
+
+jobs:
+  secret-scan:
+    name: 密钥泄露扫描（增量）
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: 运行 gitleaks
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false
+        with:
+          config: .gitleaks.toml
+
+  full-tests:
+    name: Full Test Suite（非 stress）
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements-lock.txt
+            requirements-ci.txt
+      - name: 安装依赖
+        run: python -m pip install -r requirements-ci.txt
+      - name: 运行非 stress 测试
+        run: python -m pytest -m "not stress" -q --tb=short --junitxml=logs/pytest/nonstress.xml
+      - name: 上传测试报告工件（不阻断 CI）
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pytest-reports
+          path: logs/pytest/
+          retention-days: 14
+      - name: 性能预算报表（perror 级别告警，阻断 CI）
+        run: python -m deploy.perf_budget
+
+  coverage:
+    name: Coverage Ratchet
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install CI requirements
+        run: python -m pip install -q -r requirements-ci.txt
+      - name: Run tests with coverage
+        run: |
+          python -m coverage run -m pytest tests/contracts tests/quant \
+            -q --tb=short \
+            -m "not slow and not network and not stress and not performance and not benchmark"
+      - name: Enforce coverage floor
+        run: python -m coverage report --precision=1
+      - name: Coverage XML
+        if: always()
+        run: python -m coverage xml -o coverage.xml
+      - name: Upload coverage
+        if: always()
+        uses: codecov/codecov-action@b9fd7d16f6d7d1b5d2bec1a2887e65ceed900238
+        with:
+          files: ./coverage.xml
+          fail_ci_if_error: false
+
+  stress:
+    name: 压力测试 + 性能基线对比
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: 安装依赖
+        run: python -m pip install -r requirements-ci.txt
+      - name: 运行压力测试
+        run: python -m pytest tests/stress --benchmark-skip -v
+      - name: 性能基线历史对比（Min 统计退化 >15% 告警，阻断 CI）
+        run: python -m pytest tests/stress/benchmarks --benchmark-compare=benchmarks/baseline.json --benchmark-compare-fail=min:15% --benchmark-storage=benchmarks -q
+
+  slow-tests:
+    name: Slow & Integration Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: astral-sh/setup-uv@e4db8464a088ece1b920f60402e813ea4de65b8f
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+      - name: Set up Python
+        run: uv python install ${{ env.PYTHON_VERSION }}
+      - name: Install dependencies
+        run: uv sync --all-extras --dev
+      - name: Run slow tests
+        run: |
+          uv run pytest tests/contracts \
+            -v --tb=short \
+            -m "slow or network or integration or stress" \
+            --timeout=120
+
+  benchmarks:
+    name: Performance Benchmarks
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@e4db8464a088ece1b920f60402e813ea4de65b8f
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+      - name: Set up Python
+        run: uv python install ${{ env.PYTHON_VERSION }}
+      - name: Install dependencies
+        run: uv sync --all-extras --dev
+      - name: Run benchmarks
+        run: |
+          uv run pytest tests/contracts \
+            -v --tb=short \
+            -m "benchmark" \
+            --benchmark-only \
+            --benchmark-json=benchmark-results.json \
+            --benchmark-min-rounds=20 \
+            --benchmark-warmup=false
+      - name: Upload benchmark results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: benchmark-results
+          path: benchmark-results.json
+          retention-days: 30
+      - name: Run gp_v2 strategy benchmark
+        # A4：同一面板上对比所有已接线的多目标策略；任一策略跑不起来即失败
+        run: |
+          uv run python scripts/run_strategy_benchmark.py \
+            --generations 3 --population 8 \
+            --json strategy-benchmark.json
+      - name: Upload strategy benchmark
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: strategy-benchmark
+          path: strategy-benchmark.json
+          retention-days: 30
+      - name: Compare benchmarks (main)
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+        run: |
+          uv run pytest tests/contracts \
+            -v --tb=short \
+            -m "benchmark" \
+            --benchmark-only \
+            --benchmark-compare \
+            --benchmark-compare-fail=mean:5%

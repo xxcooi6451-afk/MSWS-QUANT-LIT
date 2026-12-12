@@ -1,0 +1,34 @@
+{
+  "id": "conflict_day_dist_vs_scramble",
+  "description": "日线出货 vs 日内抢筹冲突；资金净流出；CI 锁 rule_version 与主结论",
+  "code": "600519",
+  "expected": {
+    "rule_version": "v21_chip_session_v1",
+    "version": "main_force_behavior_v1.8",
+    "primary_behavior": "出货",
+    "intent_flag": "NOT_REAL_INTENT",
+    "conflict_note_contains": "日线偏出货而日内偏抢筹",
+    "conflict_class": "day_dist_intraday_bid",
+    "tf_behaviors": {
+      "1d": "出货",
+      "60m": "出货",
+      "30m": "出货",
+      "15m": "抢筹",
+      "5m": "抢筹"
+    },
+    "adjustment_rules_contains": ["mrs_confirm_dist"],
+    "layer_status": {
+      "price_volume": "ok",
+      "capital_flow": "ok",
+      "turnover_chip": "ok",
+      "context": "ok",
+      "trajectory": "ok",
+      "microstructure": "skipped",
+      "chip_dist": "hidden",
+      "chip_model": "ok",
+      "session_flow": "ok"
+    },
+    "board_rank_pct": 0.15,
+    "micro_status": "skipped"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "dashboard": {
+    "title": "Vibe Trading - Alerting",
+    "tags": ["vibe-trading", "alerting"],
+    "timezone": "Asia/Shanghai",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Alert Rate (last 24h)",
+        "type": "graph",
+        "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+        "targets": [
+          {
+            "expr": "rate(alertmanager_alerts_total[5m])",
+            "legendFormat": "{{severity}}"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Notifications Sent / Failed",
+        "type": "graph",
+        "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+        "targets": [
+          {
+            "expr": "rate(alert_notifications_sent_total[5m])",
+            "legendFormat": "sent - {{channel}}"
+          },
+          {
+            "expr": "rate(alert_notifications_failed_total[5m])",
+            "legendFormat": "failed - {{channel}}"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Active Alerts",
+        "type": "table",
+        "gridPos": {"x": 0, "y": 8, "w": 24, "h": 10},
+        "targets": [
+          {
+            "expr": "alertmanager_alerts{state=\"firing\"}",
+            "format": "table",
+            "legendFormat": "Active Alerts"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "align": "left",
+              "displayMode": "auto"
+            }
+          }
+        }
+      },
+      {
+        "id": 4,
+        "title": "Notification Latency",
+        "type": "graph",
+        "gridPos": {"x": 0, "y": 18, "w": 12, "h": 8},
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, rate(alert_notification_latency_seconds_bucket[5m]))",
+            "legendFormat": "p95"
+          },
+          {
+            "expr": "histogram_quantile(0.50, rate(alert_notification_latency_seconds_bucket[5m]))",
+            "legendFormat": "p50"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Escalation Rate",
+        "type": "graph",
+        "gridPos": {"x": 12, "y": 18, "w": 12, "h": 8},
+        "targets": [
+          {
+            "expr": "rate(alert_escalations_total[5m])",
+            "legendFormat": "Level {{level}}"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Silencer Active",
+        "type": "stat",
+        "gridPos": {"x": 0, "y": 26, "w": 6, "h": 4},
+        "targets": [
+          {
+            "expr": "count(alert_silencer_active)",
+            "legendFormat": "Active Silencers"
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "On-call Schedule",
+        "type": "table",
+        "gridPos": {"x": 6, "y": 26, "w": 18, "h": 8},
+        "targets": [
+          {
+            "expr": "oncall_schedule_current",
+            "format": "table",
+            "legendFormat": "On-call"
+          }
+        ]
+      }
+    ],
+    "time": {
+      "from": "now-6h",
+      "to": "now"
+    },
+    "refresh": "30s"
+  }
+}

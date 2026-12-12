@@ -1,0 +1,40 @@
+"""GTJA Alpha 177 (国泰君安 191 短周期交易型 alpha 因子, 2014).
+
+Formula (verbatim from the report):
+    ((20-HIGHDAY(HIGH,20))/20)*100
+
+Notes:
+"""
+from __future__ import annotations
+
+from quant.factors_zoo.base import (
+    ts_argmax,
+)
+
+ALPHA_ID = "gtja191_177"
+
+__alpha_meta__ = {
+    'id': 'gtja191_177',
+    'theme': ['momentum'],
+    'formula_latex': '((20-highday(h,20))/20)*100',
+    'columns_required': ['close', 'high'],
+    'extras_required': [],
+    'universe': ['equity_cn'],
+    'frequency': ['1d'],
+    'decay_horizon': 20,
+    'min_warmup_bars': 20,
+    'notes': '',
+}
+
+
+def compute(panel):
+    """Compute gtja191_177.
+
+    Args:
+        panel: dict[str, pd.DataFrame] with at least the required columns.
+
+    Returns:
+        pd.DataFrame with index = panel["close"].index, columns = panel["close"].columns.
+    """
+    h = panel["high"]
+    return (20.0 - ts_argmax(h, 20)) / 20.0 * 100.0

@@ -1,0 +1,153 @@
+{
+  "items": [
+    {
+      "id": "macd_zero_template",
+      "name": "MACD 零轴战法",
+      "type": "macd_zero",
+      "params": {
+        "fast_period": 12,
+        "slow_period": 26,
+        "signal_period": 9,
+        "zero_cross": true
+      },
+      "desc": "MACD 快线穿越零轴时买入/卖出，趋势明确时表现好",
+      "created": 1793440862
+    },
+    {
+      "id": "breakout_template",
+      "name": "N 日新高突破",
+      "type": "breakout",
+      "params": {
+        "lookback_high": 20,
+        "lookback_low": 10,
+        "volume_mult": 1.5
+      },
+      "desc": "收盘价突破 N 日最高点买入，跌破 M 日最低点止损",
+      "created": 1793440862
+    },
+    {
+      "id": "boll_squeeze_template",
+      "name": "布林带均值回归",
+      "type": "boll_squeeze",
+      "params": {
+        "period": 20,
+        "k": 2.0,
+        "squeeze_lookback": 20
+      },
+      "desc": "布林带收口后，价格触及下轨买入/上轨卖出",
+      "created": 1793440862
+    },
+    {
+      "id": "stop_loss_template",
+      "name": "固定止损/跟踪止损",
+      "type": "stop_loss",
+      "params": {
+        "fixed_stop_pct": 0.05,
+        "trailing_stop_pct": 0.1,
+        "max_drawdown_pct": 0.2
+      },
+      "desc": "固定比例止损 + 跟踪止损 + 最大回撤熔断",
+      "created": 1793440862
+    },
+    {
+      "id": "turtle_template",
+      "name": "海龟交易法则",
+      "type": "turtle",
+      "params": {
+        "entry_period": 20,
+        "exit_period": 10,
+        "atr_period": 20
+      },
+      "desc": "唐奇安通道突破入场，ATR 止损，经典趋势跟踪",
+      "created": 1793440862
+    },
+    {
+      "id": "atr_breakout_template",
+      "name": "ATR 突破",
+      "type": "atr_breakout",
+      "params": {"atr_period": 14, "k": 1.5},
+      "desc": "收盘价突破开盘价 ± N 倍 ATR 时入场",
+      "created": 1794918000
+    },
+    {
+      "id": "rsi_reversal_template",
+      "name": "RSI 均值回归",
+      "type": "rsi_reversal",
+      "params": {"period": 14, "lower": 40, "upper": 60},
+      "desc": "低 RSI 买入、高 RSI 卖出的均值回归",
+      "created": 1794918000
+    },
+    {
+      "id": "atr_stop_template",
+      "name": "ATR 止损",
+      "type": "atr_stop",
+      "params": {"atr_period": 14, "multiplier": 2.0},
+      "desc": "风控层：以 ATR 倍数止损（建议装配 overlay）",
+      "created": 1794918000
+    },
+    {
+      "id": "donchian_trend_template",
+      "name": "唐奇安双通道",
+      "type": "donchian_trend",
+      "params": {"entry_period": 20, "exit_period": 10},
+      "desc": "入场 N 日高点突破，离场 M 日低点跌破",
+      "created": 1794918000
+    },
+    {
+      "id": "ema_ribbon_template",
+      "name": "EMA 色带",
+      "type": "ema_ribbon",
+      "params": {"fast": 8, "mid": 21, "slow": 55},
+      "desc": "多 EMA 多头排列开仓，破坏或跌破慢线平仓",
+      "created": 1794918000
+    },
+    {
+      "id": "supertrend_template",
+      "name": "超级趋势",
+      "type": "supertrend",
+      "params": {"atr_period": 10, "multiplier": 3.0},
+      "desc": "ATR 通道翻转跟踪",
+      "created": 1794918000
+    },
+    {
+      "id": "zscore_revert_template",
+      "name": "Z-Score 回归",
+      "type": "zscore_revert",
+      "params": {"period": 20, "entry_z": 2.0, "exit_z": 0.5},
+      "desc": "价格相对均线 z-score 超阈回归",
+      "created": 1794918000
+    },
+    {
+      "id": "keltner_revert_template",
+      "name": "肯特纳回归",
+      "type": "keltner_revert",
+      "params": {"period": 20, "multiplier": 1.5},
+      "desc": "触及肯特纳通道外轨后向中轨回归",
+      "created": 1794918000
+    },
+    {
+      "id": "volume_climax_fade_template",
+      "name": "放量高潮反转",
+      "type": "volume_climax_fade",
+      "params": {"lookback": 20, "volume_mult": 2.0},
+      "desc": "异常放量后的短期反转",
+      "created": 1794918000
+    },
+    {
+      "id": "chandelier_exit_template",
+      "name": "吊灯止损",
+      "type": "chandelier_exit",
+      "params": {"atr_period": 22, "multiplier": 3.0, "lookback": 22},
+      "desc": "最高价减去 N 倍 ATR 的跟踪止损",
+      "created": 1794918000
+    },
+    {
+      "id": "regime_filter_template",
+      "name": "Regime 过滤",
+      "type": "regime_filter",
+      "params": {"vol_lookback": 20, "vol_ceiling": 0.03, "trend_period": 50},
+      "desc": "高波动压制开仓的 regime 过滤器",
+      "created": 1794918000
+    }
+  ]
+}

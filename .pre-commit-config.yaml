@@ -1,0 +1,18 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.4.0
+    hooks:
+      - id: ruff
+        args: [--fix, --exit-non-zero-on-fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: pytest-fast
+        name: pytest-fast (contracts only)
+        entry: python -m pytest tests/contracts -q --tb=short -x
+        language: system
+        types: [python]
+        pass_filenames: false
+        always_run: true
+

@@ -1,0 +1,38 @@
+"""GTJA Alpha 126 (国泰君安 191 短周期交易型 alpha 因子, 2014).
+
+Formula (verbatim from the report):
+    (CLOSE+HIGH+LOW)/3
+
+Notes:
+"""
+from __future__ import annotations
+
+ALPHA_ID = "gtja191_126"
+
+__alpha_meta__ = {
+    'id': 'gtja191_126',
+    'theme': ['reversal'],
+    'formula_latex': '(c+h+l)/3',
+    'columns_required': ['close', 'high', 'low'],
+    'extras_required': [],
+    'universe': ['equity_cn'],
+    'frequency': ['1d'],
+    'decay_horizon': 1,
+    'min_warmup_bars': 1,
+    'notes': '',
+}
+
+
+def compute(panel):
+    """Compute gtja191_126.
+
+    Args:
+        panel: dict[str, pd.DataFrame] with at least the required columns.
+
+    Returns:
+        pd.DataFrame with index = panel["close"].index, columns = panel["close"].columns.
+    """
+    c = panel["close"]
+    h = panel["high"]
+    l = panel["low"]
+    return (c + h + l) / 3.0

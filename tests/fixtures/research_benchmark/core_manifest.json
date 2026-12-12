@@ -1,0 +1,137 @@
+{
+  "schema_version": "research_benchmark_manifest_v1",
+  "benchmark_id": "core-2026-11-25-v1",
+  "code_version": "research_benchmark_v1",
+  "seed": 20261125,
+  "alpha": 0.05,
+  "max_tests": 20,
+  "n_periods": 192,
+  "dataset_fingerprint": "2c463376e46806e46c624557a6f0afd260ae5e89648fbe19e4a09514257a48b0",
+  "signal_scenarios": [
+    {
+      "name": "linear_weak",
+      "kind": "linear",
+      "strength": 0.25,
+      "expected_sign": 1,
+      "cost_rate": 0.0005
+    },
+    {
+      "name": "linear_strong",
+      "kind": "linear",
+      "strength": 0.55,
+      "expected_sign": 1,
+      "cost_rate": 0.0005
+    },
+    {
+      "name": "nonlinear_monotonic",
+      "kind": "nonlinear",
+      "strength": 0.5,
+      "expected_sign": 1,
+      "cost_rate": 0.0005
+    },
+    {
+      "name": "interaction",
+      "kind": "interaction",
+      "strength": 0.55,
+      "expected_sign": 1,
+      "cost_rate": 0.0005
+    },
+    {
+      "name": "redundant_linear",
+      "kind": "redundant",
+      "strength": 0.55,
+      "expected_sign": 1,
+      "cost_rate": 0.0005
+    },
+    {
+      "name": "regime_dependent",
+      "kind": "regime",
+      "strength": 0.6,
+      "expected_sign": 1,
+      "cost_rate": 0.0005
+    },
+    {
+      "name": "decaying_signal",
+      "kind": "decay",
+      "strength": 0.7,
+      "expected_sign": 1,
+      "cost_rate": 0.0005
+    },
+    {
+      "name": "cost_sensitive",
+      "kind": "cost_sensitive",
+      "strength": 0.35,
+      "expected_sign": 1,
+      "cost_rate": 0.004
+    }
+  ],
+  "deduplication": {
+    "unique_expressions": 12,
+    "spellings_per_expression": 4
+  },
+  "pit_decision_times": [
+    "2024-01-03T09:30:00+08:00",
+    "2024-01-04T09:30:00+08:00"
+  ],
+  "pit_records": [
+    {
+      "event_id": "earnings-1",
+      "version": 1,
+      "published_at": "2024-01-02T17:00:00+08:00",
+      "available_at": "2024-01-02T17:05:00+08:00",
+      "processing_lag_seconds": 60,
+      "value": 1.0,
+      "expected_selected_at": [
+        "2024-01-03T09:30:00+08:00"
+      ]
+    },
+    {
+      "event_id": "earnings-1",
+      "version": 2,
+      "published_at": "2024-01-02T18:00:00+08:00",
+      "available_at": "2024-01-03T10:00:00+08:00",
+      "processing_lag_seconds": 60,
+      "value": 2.0,
+      "expected_selected_at": [
+        "2024-01-04T09:30:00+08:00"
+      ]
+    },
+    {
+      "event_id": "earnings-1",
+      "version": 2,
+      "published_at": "2024-01-02T18:00:00+08:00",
+      "available_at": "2024-01-03T11:00:00+08:00",
+      "processing_lag_seconds": 60,
+      "value": 2.0,
+      "expected_selected_at": []
+    },
+    {
+      "event_id": "future-policy",
+      "version": 1,
+      "published_at": "2024-01-03T12:00:00+08:00",
+      "available_at": "2024-01-03T12:00:00+08:00",
+      "processing_lag_seconds": 60,
+      "value": 100.0,
+      "expected_selected_at": [
+        "2024-01-04T09:30:00+08:00"
+      ]
+    },
+    {
+      "event_id": "missing-time",
+      "version": 1,
+      "published_at": "2024-01-02T12:00:00+08:00",
+      "available_at": null,
+      "processing_lag_seconds": 60,
+      "value": 50.0,
+      "expected_selected_at": []
+    }
+  ],
+  "search_baseline": {
+    "n_dates": 72,
+    "n_assets": 12,
+    "population_size": 6,
+    "gp_generations": 2,
+    "max_depth": 3,
+    "turnover_penalty": 0.05
+  }
+}

@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- HIGH-5: Content-Security-Policy: 禁止内联脚本/eval，限制连接目标和框架 -->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<!-- X-Frame-Options: 防止被嵌入 iframe（点击劫持） -->
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta name="format-detection" content="telephone=no">
+<title>阿祖 · Vibe Trading</title>
+<link rel="stylesheet" href="/common.css?v=20261211handoff1">
+<script src="/js/theme_boot.js"></script>
+</head>
+<body>
+<div id="layout">
+  <!-- L-3: 整个 layout 包在 app-main 内，登出时整体隐藏 -->
+  <div id="app-main">
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="logo">Vibe Trading</div>
+      <div class="ver">v0.1.14 · 阿祖</div>
+    </div>
+    <nav id="nav" class="tf-nav-scroll">
+      <div class="nav-group" data-nav-group="intel">
+        <button type="button" class="nav-group-toggle" aria-expanded="true">智能 <span class="chev">▾</span></button>
+        <div class="nav-group-items">
+          <a class="nav-btn active" data-view="chat"><span class="nav-ico">AI</span>聊天 · 阿祖</a>
+          <a class="nav-btn" data-view="research"><span class="nav-ico">研</span>多角色研究</a>
+          <a class="nav-btn" data-view="valuation"><span class="nav-ico">估</span>估值工作台</a>
+        </div>
+      </div>
+      <div class="nav-group" data-nav-group="research">
+        <button type="button" class="nav-group-toggle" aria-expanded="true">研究 <span class="chev">▾</span></button>
+        <div class="nav-group-items">
+          <a class="nav-btn" data-view="backtest"><span class="nav-ico">回</span>回测分析</a>
+          <a class="nav-btn" data-view="strategy"><span class="nav-ico">策</span>策略管理</a>
+          <a class="nav-btn" data-view="factors"><span class="nav-ico">因</span>因子库</a>
+          <a class="nav-btn" data-view="factor_templates"><span class="nav-ico">模</span>因子模板</a>
+          <a class="nav-btn" data-view="extended_metrics"><span class="nav-ico">指</span>扩展指标</a>
+          <a class="nav-btn" data-view="tear_sheet"><span class="nav-ico">TS</span>Tear Sheet</a>
+          <a class="nav-btn" data-view="attribution"><span class="nav-ico">归</span>归因分析</a>
+        </div>
+      </div>
+      <div class="nav-group" data-nav-group="market">
+        <button type="button" class="nav-group-toggle" aria-expanded="true">市场 <span class="chev">▾</span></button>
+        <div class="nav-group-items">
+          <a class="nav-btn" data-view="stock_analysis"><span class="nav-ico">股</span>个股分析</a>
+          <a class="nav-btn" data-view="radar"><span class="nav-ico">资</span>资金雷达</a>
+          <a class="nav-btn" data-view="capital_flow"><span class="nav-ico">流</span>资金流向</a>
+          <a class="nav-btn" data-view="hotspot"><span class="nav-ico">热</span>热点板块</a>
+          <a class="nav-btn" data-view="theme_v2"><span class="nav-ico">题</span>题材雷达</a>
+          <a class="nav-btn" data-view="theme_radar"><span class="nav-ico">L</span>题材 Legacy</a>
+          <a class="nav-btn" data-view="pool"><span class="nav-ico">池</span>股票池</a>
+          <a class="nav-btn" data-view="portfolio"><span class="nav-ico">仓</span>投资组合</a>
+          <a class="nav-btn" data-view="paper"><span class="nav-ico">盘</span>模拟盘</a>
+        </div>
+      </div>
+      <div class="nav-group" data-nav-group="system">
+        <button type="button" class="nav-group-toggle" aria-expanded="true">系统 <span class="chev">▾</span></button>
+        <div class="nav-group-items">
+          <a class="nav-btn" data-view="settings"><span class="nav-ico">设</span>设置</a>
+          <a class="nav-btn" data-view="monitor"><span class="nav-ico">监</span>系统监控</a>
+          <a class="nav-btn" data-view="audit"><span class="nav-ico">审</span>审计日志</a>
+          <a class="nav-btn" href="/views/api.html"><span class="nav-ico">API</span>API 控制台</a>
+          <a class="nav-btn" href="/views/compare.html"><span class="nav-ico">比</span>对比分析</a>
+        </div>
+      </div>
+    </nav>
+    <div class="side-foot" id="health">正在检测服务…</div>
+    <div class="side-foot">
+      <div class="hint" style="margin-bottom:4px">数据源</div>
+      <div id="data-sources"><span class="hint">检测中…</span></div>
+    </div>
+    <div class="sidebar-tools">
+      <button type="button" class="theme-toggle" id="btn-theme" title="切换亮/暗主题" aria-label="切换主题">
+        <span class="ico-moon">☾</span>
+        <span class="ico-sun">☀</span>
+      </button>
+      <button class="btn" id="btn-logout" style="flex:1" title="清除 cookie + localStorage 并重认证">登出</button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- 聊天页 -->
+    <section id="view-chat" class="view active">
+      <header class="topbar"><h1>💬 阿祖</h1>
+        <div class="actions">
+          <select id="chat-sessions"></select>
+          <button class="btn" id="btn-new-chat">＋ 新会话</button>
+          <button class="btn" id="btn-archive">📁 历史归档</button>
+        </div>
+      </header>
+      <div class="modal hidden" id="arch-modal">
+        <div class="modal-box">
+          <div class="modal-head"><span>📁 聊天归档（按日期存档在本地）</span>
+            <input id="arch-search" placeholder="搜索历史对话…" style="flex:1;max-width:260px">
+            <select id="arch-scope" title="搜索范围">
+              <option value="all">全部内容</option>
+              <option value="title">仅会话标题</option>
+            </select>
+            <button class="btn" id="arch-search-btn">🔍 搜索</button>
+            <button class="btn" id="arch-close">✕</button></div>
+          <div class="modal-body arch-body">
+            <div class="arch-days" id="arch-days"></div>
+            <div class="arch-view" id="arch-view"><div class="label" style="color:var(--muted)">← 点左侧日期查看当天的对话存档，或用上方搜索关键词</div></div>
+          </div>
+        </div>
+      </div>
+      <div id="chat-box" class="chat-box"></div>
+      <div class="chat-input">
+        <textarea id="chat-text" rows="2" placeholder="问问阿祖，例如：帮我分析下 600519 最近走势…"></textarea>
+        <button class="btn primary" id="btn-send">发送 ⏎</button>
+      </div>
+    </section>
+
+    <!-- 审计日志页 -->
+    <section id="view-audit" class="view">
+      <header class="topbar"><h1>🛡 审计日志</h1>
+        <button class="btn" id="audit-refresh">🔄 刷新</button>
+      </header>
+      <div class="panel">
+        <div class="cards" id="audit-stats"></div>
+      </div>
+      <div class="panel">
+        <h3>最近事件</h3>
+        <div class="table-wrap"><table id="audit-events-table"></table></div>
+      </div>
+      <div class="panel">
+        <h3>失败事件</h3>
+        <div class="table-wrap"><table id="audit-failures-table"></table></div>
+      </div>
+    </section>
+
+    <!-- 因子库页 -->
+    <section id="view-factors" class="view">
+      <header class="topbar"><h1>📊 因子库</h1>
+        <select id="factor-category" class="input" aria-label="因子分类" style="max-width:200px">
+          <option value="all">全部分类</option>
+          <option value="qlib158">Qlib158</option>
+          <option value="alpha101">Alpha101</option>
+          <option value="gtja191">GTJA191</option>
+          <option value="academic">Academic</option>
+          <option value="generated">自动生成</option>
+          <option value="mined">挖掘因子</option>
+        </select>
+      </header>
+      <div class="panel form-panel">
+        <div class="form-grid">
+          <label>标的<input id="factor-mine-symbols" value="600519,000001,300750"></label>
+          <label>行情源<select id="factor-mine-data-source" title="测试期默认通达信本地 vipdoc；完成后可切腾讯">
+            <option value="tdx" selected>通达信本地 (测试)</option>
+            <option value="tencent">腾讯行情</option>
+          </select></label>
+          <label>挖掘引擎<select id="factor-mine-engine">
+            <option value="legacy">经典引擎</option>
+            <option value="gp_v2">GP v2.0</option>
+            <option value="research">自主研究</option>
+          </select></label>
+          <label>历史天数<input type="number" id="factor-mine-days" value="365" min="120" max="750"></label>
+          <label>预测天数<input type="number" id="factor-mine-forward" value="5" min="1" max="20"></label>
+          <label>保存数量<input type="number" id="factor-mine-max" value="10" min="1" max="20"></label>
+          <label>ICIR 阈值<input type="number" id="factor-mine-icir" value="0.15" min="0.05" max="1" step="0.05"></label>
+          <label>相关性上限<input type="number" id="factor-mine-corr" value="0.7" min="0.1" max="1" step="0.05"></label>
+          <label>窗口步长<input type="number" id="factor-mine-step" value="10" min="1" max="20"></label>
+          <label>每模板上限<input type="number" id="factor-mine-template-limit" value="3" min="1" max="10"></label>
+          <label>GP 种群<input type="number" id="factor-mine-population" value="100" min="20" max="500" data-nightly-max="100"></label>
+          <label>GP 代数<input type="number" id="factor-mine-generations" value="30" min="5" max="200" data-nightly-max="30"></label>
+          <label>并行 worker<input type="number" id="factor-mine-jobs" value="2" min="1" max="16" data-nightly-max="4"></label>
+        </div>
+        <div id="factor-mine-research-fields" class="hidden">
+          <div class="form-grid">
+            <label>快照 ID<input id="factor-mine-snapshot" autocomplete="off"></label>
+            <label>快照截止日期<input type="date" id="factor-mine-as-of"></label>
+            <label>股票池版本<input id="factor-mine-universe" autocomplete="off"></label>
+            <label>最终保留集比例<input type="number" id="factor-mine-holdout" value="0.2" min="0" max="0.49" step="0.05"></label>
+            <label>研究方法<select id="factor-mine-methods" multiple size="4">
+              <option value="gp" selected>GP</option>
+              <option value="bayes">Bayes</option>
+              <option value="mcts">MCTS</option>
+              <option value="greedy">Greedy</option>
+            </select></label>
+          </div>
+        </div>
+        <label class="block">自定义 DSL 表达式（每行一条，最多 20 条）<textarea id="factor-mine-dsl" rows="3" placeholder="ts_rank(close, 20)
+ts_returns(close, 10)"></textarea></label>
+        <div class="form-actions">
+          <label><input type="checkbox" id="factor-mine-templates"> 启用内置模板因子</label>
+          <label id="factor-mine-nightly-row" class="hidden"><input type="checkbox" id="factor-mine-nightly"> 夜间预算</label>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" id="factor-mine-run">自动挖掘</button>
+          <span id="factor-mine-status" class="hint" role="status" aria-live="polite"></span>
+        </div>
+        <div id="factor-mine-progress" style="display:none;margin-top:12px">
+          <div role="progressbar" aria-label="挖掘任务进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:8px;background:var(--bg2);border-radius:4px;overflow:hidden">
+            <div id="factor-mine-progress-fill" style="height:100%;width:0%;background:var(--primary)"></div>
+          </div>
+          <span id="factor-mine-progress-text" class="hint">0%</span>
+          <div id="factor-mine-stage" class="hint" role="status" aria-live="polite"></div>
+          <div id="factor-mine-budget" class="hint"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>自主研究候选</h3>
+        <div class="form-actions">
+          <label>Run ID<input id="factor-research-run-id" autocomplete="off"></label>
+          <button type="button" class="btn" id="factor-research-load">查询</button>
+          <span id="factor-research-status" class="hint" role="status" aria-live="polite"></span>
+        </div>
+        <div class="table-wrap"><table id="factor-research-candidates">
+          <tbody><tr><td class="hint">暂无研究候选</td></tr></tbody>
+        </table></div>
+        <div id="factor-research-detail" class="hidden" style="margin-top:16px">
+          <h4>候选证据</h4>
+          <dl class="factor-detail-grid">
+            <dt>候选</dt><dd id="factor-research-expression" class="research-evidence"></dd>
+            <dt>血缘</dt><dd id="factor-research-lineage" class="research-evidence"></dd>
+            <dt>数据快照</dt><dd id="factor-research-snapshot" class="research-evidence"></dd>
+            <dt>试验族</dt><dd id="factor-research-trials" class="research-evidence"></dd>
+            <dt>样本外</dt><dd id="factor-research-oos" class="research-evidence"></dd>
+            <dt>求值成本</dt><dd id="factor-research-cost" class="research-evidence"></dd>
+            <dt>关系</dt><dd id="factor-research-relations" class="research-evidence"></dd>
+            <dt>生命周期</dt><dd id="factor-research-lifecycle" class="research-evidence"></dd>
+          </dl>
+          <div class="form-actions">
+            <button type="button" class="btn primary" id="factor-research-promote">晋级模拟</button>
+            <span id="factor-research-promote-status" class="hint" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="cards" id="factor-stats"></div>
+      </div>
+      <div class="panel">
+        <h3 style="display:flex;align-items:center;justify-content:space-between">
+          <span>生成因子排行</span>
+          <label class="hint">排序
+            <select id="factor-lb-sort">
+              <option value="composite_score">综合分</option>
+              <option value="icir">验证 ICIR</option>
+              <option value="turnover">换手率</option>
+              <option value="stability_score">稳定性</option>
+              <option value="crowding_score">拥挤度</option>
+            </select>
+          </label>
+        </h3>
+        <div class="table-wrap"><table id="factor-leaderboard-table"></table></div>
+      </div>
+      <div class="panel">
+        <h3>高相关与冗余因子</h3>
+        <div class="table-wrap"><table id="factor-correlation-table"></table></div>
+      </div>
+      <div class="panel">
+        <h3>因子列表</h3>
+        <div class="table-wrap"><table id="factor-table"></table></div>
+      </div>
+    </section>
+
+    <div class="modal hidden" id="factor-detail-modal" role="dialog" aria-modal="true" aria-labelledby="factor-detail-title">
+      <div class="modal-box">
+        <div class="modal-head">
+          <span id="factor-detail-title">因子详情</span>
+          <button class="btn" id="factor-detail-close" aria-label="关闭因子详情">关闭</button>
+        </div>
+        <div class="modal-body">
+          <dl class="factor-detail-grid">
+            <dt>分类</dt><dd id="factor-detail-category"></dd>
+            <dt>公式</dt><dd id="factor-detail-formula"></dd>
+            <dt>综合分</dt><dd id="factor-detail-score"></dd>
+            <dt>ICIR</dt><dd id="factor-detail-icir"></dd>
+            <dt>评级</dt><dd id="factor-detail-rating"></dd>
+            <dt>有效性</dt><dd id="factor-detail-effectiveness"></dd>
+          </dl>
+          <pre class="factor-detail-code"><code id="factor-detail-code"></code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- 归因分析页 -->
+    <section id="view-attribution" class="view">
+      <header class="topbar"><h1>📈 归因分析</h1></header>
+      <div class="panel form-panel">
+        <div class="form-grid">
+          <label>Run ID<input id="att-run-id" placeholder="BT-20250101-0001"></label>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" id="att-run">▶ 运行归因分析</button>
+          <span id="att-status" class="hint"></span>
+        </div>
+      </div>
+      <div id="att-result" class="hidden">
+        <div class="cards" id="att-factor-cards"></div>
+        <div class="panel"><h3>因子贡献</h3><div class="table-wrap"><table id="att-factor-table"></table></div></div>
+      </div>
+    </section>
+
+    <!-- 模拟盘页 -->
+    <section id="view-paper" class="view">
+      <header class="topbar"><h1>💰 模拟盘</h1>
+        <button class="btn" id="paper-refresh">🔄 刷新</button>
+      </header>
+      <div class="panel">
+        <div class="cards" id="paper-stats"></div>
+      </div>
+      <div class="panel">
+        <h3>当前持仓</h3>
+        <div class="table-wrap"><table id="paper-positions"></table></div>
+      </div>
+      <div class="panel">
+        <h3>资产历史</h3>
+        <div class="table-wrap"><table id="paper-history"></table></div>
+      </div>
+    </section>
+
+    <!-- 系统监控页 -->
+    <section id="view-monitor" class="view">
+      <header class="topbar"><h1>🖥 系统监控</h1>
+        <button class="btn" id="monitor-refresh">🔄 刷新</button>
+      </header>
+      <div class="panel">
+        <h3>系统健康</h3>
+        <div class="cards" id="monitor-health-cards"></div>
+      </div>
+      <div class="panel">
+        <h3>数据源状态</h3>
+        <div class="table-wrap"><table id="monitor-providers"></table></div>
+      </div>
+      <div class="panel">
+        <h3>请求指标</h3>
+        <div class="cards" id="monitor-metrics"></div>
+      </div>
+      <div class="panel">
+        <h3>数据快照健康</h3>
+        <div class="table-wrap"><table id="monitor-snapshot"></table></div>
+      </div>
+      <div class="panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <h3 style="margin:0">题材雷达 V2 运维</h3>
+          <button type="button" class="btn" id="monitor-theme-alert-dry" title="dry_run + force，不外发">预览告警</button>
+        </div>
+        <div class="cards" id="monitor-theme-cards" style="margin-top:12px"></div>
+        <h4 style="margin:16px 0 8px;font-size:13px">告警历史</h4>
+        <div class="table-wrap"><table id="monitor-theme-alerts"></table></div>
+      </div>
+    </section>
+
+    <!-- 企业量化估值研究工作台 V2.0：结论优先 · 分层依据 · 全程可追溯 -->
+    <section id="view-valuation" class="view">
+      <div class="val-workbench" id="val-workbench">
+        <aside class="val-subnav" aria-label="估值工作空间导航">
+          <div class="val-subnav-head">
+            <div class="val-subnav-kicker">工作空间</div>
+            <div class="val-subnav-title">研究工作台 V2.0</div>
+          </div>
+          <nav class="val-subnav-list" id="val-subnav">
+            <button type="button" class="val-nav-btn active" data-val-pane="overview">估值总览</button>
+            <button type="button" class="val-nav-btn" data-val-pane="data">数据质量中心</button>
+            <button type="button" class="val-nav-btn" data-val-pane="profit">利润标准化中心</button>
+            <button type="button" class="val-nav-btn" data-val-pane="forecast">盈利预测中心</button>
+            <button type="button" class="val-nav-btn" data-val-pane="models">估值模型中心</button>
+            <button type="button" class="val-nav-btn" data-val-pane="reverse">反向估值中心</button>
+            <button type="button" class="val-nav-btn" data-val-pane="risk">风险审查中心</button>
+            <button type="button" class="val-nav-btn" data-val-pane="report">研究报告中心</button>
+            <button type="button" class="val-nav-btn" data-val-pane="history">历史复现中心</button>
+          </nav>
+          <div class="val-subnav-foot hint">一屏看结论 · 分层看依据 · 全程可追溯</div>
+        </aside>
+
+        <div class="val-main">
+          <header class="val-topbar">
+            <div class="val-topbar-titles">
+              <h1>企业估值分析</h1>
+              <p class="hint">公司研究 / 估值决策 / 模型验证 · 研究输出，非买卖建议</p>
+            </div>
+            <div class="val-topbar-actions">
+              <label class="val-field">
+                <span>证券代码</span>
+                <input type="text" id="val-symbol" class="input" placeholder="如 600519" autocomplete="off">
+              </label>
+              <label class="val-field">
+                <span>估值日期</span>
+                <input type="date" id="val-date" class="input" title="行情时点">
+              </label>
+              <label class="val-field">
+                <span>数据截止日</span>
+                <input type="date" id="val-cutoff" class="input" title="基本面数据截止时点">
+              </label>
+              <label class="val-field">
+                <span>企业类型</span>
+                <select id="val-company-type" class="input" title="可覆盖规则初筛">
+                  <option value="">规则初筛</option>
+            <option value="稳定成熟型">稳定成熟型</option>
+            <option value="成长制造型">成长制造型</option>
+            <option value="强周期型">强周期型</option>
+            <option value="重资产型">重资产型</option>
+            <option value="高分红型">高分红型</option>
+            <option value="研发亏损型">研发亏损型</option>
+            <option value="多业务集团型">多业务集团型</option>
+          </select>
+              </label>
+              <label class="val-field">
+                <span>对照历史</span>
+                <select id="val-compare-prev" class="input" title="可选：对照上次 run 挂载 C12-3 失效监控">
+                  <option value="">不对照</option>
+                </select>
+              </label>
+              <button type="button" class="btn primary" id="val-run">开始分析</button>
+              <button type="button" class="btn" id="val-assist-toggle" title="折叠辅助栏">辅助</button>
+        </div>
+          </header>
+
+          <p class="hint val-status-line" id="val-status" role="status">输入证券代码后开始分析；历史仅只读回放。代理模型仅参考，自动运行审核态恒为草稿。</p>
+          <div class="val-alert hidden" id="val-alert" role="alert" hidden></div>
+
+          <div class="val-overview" id="val-overview">
+            <article class="val-kpi" data-kpi="range">
+              <div class="val-kpi-label">合理估值区间</div>
+              <div class="val-kpi-value" id="val-kpi-range">待计算</div>
+              <div class="val-kpi-sub" id="val-kpi-range-sub">悲观 / 中性 / 乐观</div>
+            </article>
+            <article class="val-kpi" data-kpi="data">
+              <div class="val-kpi-label">当前数据状态</div>
+              <div class="val-kpi-value" id="val-kpi-data">待校验</div>
+              <div class="val-kpi-sub" id="val-kpi-data-sub">完整性 · 时点 · 口径</div>
+            </article>
+            <article class="val-kpi" data-kpi="p4">
+              <div class="val-kpi-label">标准化利润</div>
+              <div class="val-kpi-value" id="val-kpi-p4">待计算</div>
+              <div class="val-kpi-sub" id="val-kpi-p4-sub">真实盈利能力</div>
+            </article>
+            <article class="val-kpi" data-kpi="risk">
+              <div class="val-kpi-label">风险审查</div>
+              <div class="val-kpi-value" id="val-kpi-risk">待检查</div>
+              <div class="val-kpi-sub" id="val-kpi-risk-sub">硬性否决 / 复核 / 提示</div>
+            </article>
+      </div>
+
+          <div class="val-identity" id="val-identity">
+            <div class="val-identity-main">
+              <span class="val-identity-code" id="val-id-code">—</span>
+              <span class="val-identity-name" id="val-id-name">尚未选择公司</span>
+              <span class="val-pill" id="val-id-type">类型待定</span>
+              <span class="val-pill muted" id="val-id-admit">准入 —</span>
+              <span class="val-pill muted" id="val-id-primary">主模型 —</span>
+              <span class="val-pill muted" id="val-id-compute">未运行</span>
+              <span class="val-pill muted" id="val-id-review">审核 —</span>
+            </div>
+            <div class="val-identity-meta hint" id="val-id-meta">运行编号 / 参数版本将在此显示</div>
+          </div>
+
+          <ol class="val-flow" id="val-flow" aria-label="估值分析流程">
+            <li><button type="button" class="val-flow-step active" data-val-pane="data"><span class="n">1</span><span class="t">数据</span></button></li>
+            <li><button type="button" class="val-flow-step" data-val-pane="profit"><span class="n">2</span><span class="t">利润</span></button></li>
+            <li><button type="button" class="val-flow-step" data-val-pane="forecast"><span class="n">3</span><span class="t">预测</span></button></li>
+            <li><button type="button" class="val-flow-step" data-val-pane="models"><span class="n">4</span><span class="t">估值</span></button></li>
+            <li><button type="button" class="val-flow-step" data-val-pane="risk"><span class="n">5</span><span class="t">风险</span></button></li>
+            <li><button type="button" class="val-flow-step" data-val-pane="report"><span class="n">6</span><span class="t">报告</span></button></li>
+          </ol>
+
+          <div class="val-body">
+            <div class="val-workspace">
+              <section class="val-pane active" data-val-pane="overview" id="val-pane-overview">
+                <div class="val-core-stack" id="val-core-stack">
+                  <!-- A. 公司基本信息 -->
+                  <div class="panel val-panel val-core-block" data-core="A">
+                    <div class="val-core-head">
+                      <h3>A. 公司基本信息</h3>
+                      <span class="hint">身份 · 类型 · 市值 · 时点</span>
+                    </div>
+                    <div id="val-core-company" class="hint">运行后展示公司画像与市值口径。</div>
+                  </div>
+
+                  <!-- B. 核心估值结果 -->
+                  <div class="panel val-panel val-core-block" data-core="B">
+                    <div class="val-core-head">
+                      <h3>B. 核心估值结果</h3>
+                      <div class="val-range-head-meta">
+                        <span class="hint" id="val-range-unit-hint">刻度：亿元市值</span>
+                        <div class="val-unit-toggle" role="group" aria-label="估值区间单位">
+                          <button type="button" class="val-unit-btn active" data-range-unit="yi">亿元</button>
+                          <button type="button" class="val-unit-btn" data-range-unit="ps">每股</button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="val-range-metrics" id="val-range-metrics">
+                      <div class="val-metric"><div class="label">悲观</div><div class="value mono" id="val-m-bear">—</div></div>
+                      <div class="val-metric"><div class="label">中性 / 中枢</div><div class="value mono" id="val-m-base">—</div></div>
+                      <div class="val-metric"><div class="label">乐观</div><div class="value mono" id="val-m-bull">—</div></div>
+                      <div class="val-metric"><div class="label" id="val-m-mkt-label">当前市值</div><div class="value mono" id="val-m-mkt">—</div></div>
+                      <div class="val-metric"><div class="label">相对中枢偏离</div><div class="value" id="val-m-dev">—</div></div>
+                    </div>
+                    <div class="val-range-chart" id="val-range-chart" aria-label="横向估值区间图">
+                      <div class="val-range-empty hint" id="val-range-empty">运行后绘制悲观—中性—乐观区间与市场价格位置。</div>
+                      <div class="val-range-plot hidden" id="val-range-plot">
+                        <div class="val-range-track">
+                          <div class="val-range-band" id="val-range-band"></div>
+                          <div class="val-range-tick bear" id="val-tick-bear"><span>悲观</span></div>
+                          <div class="val-range-tick mid" id="val-tick-mid"><span>中枢</span></div>
+                          <div class="val-range-tick bull" id="val-tick-bull"><span>乐观</span></div>
+                          <div class="val-range-tick mkt" id="val-tick-mkt"><span>市价</span></div>
+                        </div>
+                        <div class="val-range-axis hint" id="val-range-axis"></div>
+                      </div>
+                    </div>
+                    <div id="val-summary" class="val-summary-block hint" style="margin-top:10px">尚未运行</div>
+                    <div id="val-meta" class="hint val-meta-block"></div>
+                    <div class="val-quick-grid" id="val-quick-grid" hidden>
+                      <div class="val-quick"><div class="label">主模型中性</div><div class="value mono" id="val-quick-primary">—</div></div>
+                      <div class="val-quick"><div class="label">当前总市值</div><div class="value mono" id="val-quick-mkt">—</div></div>
+                      <div class="val-quick"><div class="label">预期差</div><div class="value" id="val-quick-gap">—</div></div>
+                      <div class="val-quick"><div class="label">正式结论允许</div><div class="value" id="val-quick-formal">—</div></div>
+                    </div>
+                  </div>
+
+                  <!-- C. 企业盈利能力 -->
+                  <div class="panel val-panel val-core-block" data-core="C">
+                    <div class="val-core-head">
+                      <h3>C. 企业盈利能力</h3>
+                      <span class="hint">利润口径链路 · 点击查看计算过程</span>
+                    </div>
+                    <div class="val-profit-cards" id="val-profit-cards"></div>
+                    <div class="val-profit-drill hidden" id="val-profit-drill" hidden>
+                      <div class="val-profit-drill-head">
+                        <strong id="val-profit-drill-title">利润口径</strong>
+                        <button type="button" class="btn" id="val-profit-drill-close">收起</button>
+                      </div>
+                      <div id="val-profit-drill-body" class="hint"></div>
+                    </div>
+                  </div>
+
+                  <!-- D. 模型结果概览 -->
+                  <div class="panel val-panel val-core-block" data-core="D">
+                    <div class="val-core-head">
+                      <h3>D. 模型结果概览</h3>
+                      <span class="hint">适用性 · 成败 · 相对主估值差异</span>
+                    </div>
+                    <div class="table-wrap">
+                      <table id="val-overview-models" aria-label="模型结果概览">
+                        <thead>
+                          <tr>
+                            <th>模型</th>
+                            <th>适用</th>
+                            <th>计算</th>
+                            <th>估值结果</th>
+                            <th>相对主估值</th>
+                            <th>原因 / 说明</th>
+                          </tr>
+                        </thead>
+                        <tbody></tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <!-- E. 风险与质量提醒 -->
+                  <div class="panel val-panel val-core-block" data-core="E">
+                    <div class="val-core-head">
+                      <h3>E. 风险与质量提醒</h3>
+                      <span class="hint">分类列示 · 不做综合评分</span>
+                    </div>
+                    <div class="val-risk-grid" id="val-risk-grid">
+                      <div class="val-risk-col">
+                        <div class="val-risk-col-title">数据硬性阻断</div>
+                        <ul id="val-risk-hard" class="val-risk-list"><li class="hint">—</li></ul>
+                      </div>
+                      <div class="val-risk-col">
+                        <div class="val-risk-col-title">需人工复核</div>
+                        <ul id="val-risk-review" class="val-risk-list"><li class="hint">—</li></ul>
+                      </div>
+                      <div class="val-risk-col">
+                        <div class="val-risk-col-title">财务质量风险</div>
+                        <ul id="val-risk-quality" class="val-risk-list"><li class="hint">—</li></ul>
+                      </div>
+                      <div class="val-risk-col">
+                        <div class="val-risk-col-title">经营 / 行业风险</div>
+                        <ul id="val-risk-ops" class="val-risk-list"><li class="hint">—</li></ul>
+                      </div>
+                      <div class="val-risk-col val-risk-col-wide">
+                        <div class="val-risk-col-title">估值假设失效条件</div>
+                        <ul id="val-risk-fail" class="val-risk-list"><li class="hint">—</li></ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="val-pane" data-val-pane="data" id="val-pane-data">
+                <div class="panel val-panel">
+                  <div class="val-core-head">
+                    <h3>数据质量中心</h3>
+                    <span class="hint">先判断数据能不能信，再看模型算没算出来</span>
+                  </div>
+                  <div class="val-admit-split" id="val-admit-split">
+                    <article class="val-admit-card" id="val-admit-data">
+                      <div class="label">数据准入状态</div>
+                      <div class="value" id="val-admit-data-status">待校验</div>
+                      <div class="sub hint" id="val-admit-data-sub">通过 / 待复核 / 阻断</div>
+                    </article>
+                    <article class="val-admit-card muted" id="val-admit-compute">
+                      <div class="label">估值计算状态（独立）</div>
+                      <div class="value" id="val-admit-compute-status">未运行</div>
+                      <div class="sub hint" id="val-admit-compute-sub">计算成功 ≠ 数据可靠</div>
+                    </article>
+                  </div>
+                  <p class="hint val-admit-note" id="val-admit-note">
+                    数据完整性与估值计算状态必须分开解读：模型跑通不代表数据完全可信，也不能据此给出正式结论。
+                  </p>
+                  <div id="val-data-body" class="hint" style="margin-top:12px">运行后展示完整率、时点完整性、勾稽、口径、源与异常。</div>
+                </div>
+              </section>
+
+              <section class="val-pane" data-val-pane="profit" id="val-pane-profit">
+                <div class="panel val-panel">
+                  <div class="val-core-head">
+                    <h3>利润标准化中心</h3>
+                    <span class="hint">核心竞争力：多口径利润并列保留，不以报表利润直接估值</span>
+                  </div>
+                  <div class="val-profit-hero" id="val-profit-hero">
+                    <div class="val-profit-hero-main">
+                      <div class="label">标准化利润（主估值基础）</div>
+                      <div class="value mono" id="val-profit-hero-p4">待计算</div>
+                      <div class="sub hint" id="val-profit-hero-sub">真实可持续盈利能力，禁止单季度×4</div>
+                    </div>
+                    <div class="val-profit-hero-side hint" id="val-profit-hero-side">
+                      报告利润/扣非/调整后利润口径全程保留，互不覆盖。
+                    </div>
+                  </div>
+                  <div class="val-profit-chain" id="val-profit-chain" aria-label="利润口径链路"></div>
+                  <div class="val-profit-drill hidden" id="val-profit-center-drill" hidden>
+                    <div class="val-profit-drill-head">
+                      <strong id="val-profit-center-drill-title">利润口径</strong>
+                      <button type="button" class="btn" id="val-profit-center-drill-close">收起</button>
+                    </div>
+                    <div id="val-profit-center-drill-body" class="hint"></div>
+                  </div>
+        <div class="table-wrap" style="margin-top:12px">
+                    <table id="val-profit-table" aria-label="利润标准化">
+                      <thead><tr><th>口径</th><th>金额</th><th>相对上层</th><th>说明</th></tr></thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                  <div class="val-profit-sections" id="val-profit-sections">
+                    <div class="val-profit-sec">
+                      <h4 class="val-subhead">调整台账（仅已确认项计入调整后利润）</h4>
+                      <div id="val-profit-adjustments" class="hint">运行后展示。</div>
+                    </div>
+                    <div class="val-profit-sec">
+                      <h4 class="val-subhead">标准化利润依据（年报样本）</h4>
+                      <div id="val-profit-history" class="hint">运行后展示。</div>
+                    </div>
+                  </div>
+                  <p class="hint" id="val-profit-note" style="margin-top:10px"></p>
+                </div>
+              </section>
+
+              <section class="val-pane" data-val-pane="forecast" id="val-pane-forecast">
+                <div class="panel val-panel">
+                  <div class="val-core-head">
+                    <h3>盈利预测中心</h3>
+                    <span class="hint">以标准化利润为锚 · 三情景并列 · 假设可追溯</span>
+                  </div>
+                  <div class="val-fc-hero" id="val-fc-hero">
+                    <div class="val-metric"><div class="label">展望期</div><div class="value" id="val-fc-horizon">—</div></div>
+                    <div class="val-metric"><div class="label">锚定利润</div><div class="value mono" id="val-fc-anchor">—</div></div>
+                    <div class="val-metric"><div class="label">预测状态</div><div class="value" id="val-fc-status">—</div></div>
+                    <div class="val-metric"><div class="label">情景跨度</div><div class="value mono" id="val-fc-span">—</div></div>
+                  </div>
+                  <div class="val-fc-cards" id="val-fc-cards"></div>
+                  <div class="table-wrap" style="margin-top:12px">
+                    <table id="val-forecast-table" aria-label="盈利预测">
+                      <thead><tr><th>情景</th><th>净利润</th><th>相对锚点</th><th>关键假设</th></tr></thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                  <p class="hint" id="val-forecast-note" style="margin-top:10px"></p>
+                </div>
+              </section>
+
+              <section class="val-pane" data-val-pane="models" id="val-pane-models">
+                <div class="panel val-panel">
+                  <div class="val-core-head">
+                    <h3>估值模型中心</h3>
+                    <span class="hint">正式 / 待校准 / 代理参考 / 不适用 · 禁止简单平均</span>
+                  </div>
+                  <div class="val-model-hero" id="val-model-hero">
+                    <div class="val-metric"><div class="label">主模型</div><div class="value" id="val-model-primary">—</div></div>
+                    <div class="val-metric"><div class="label">主估值（中性）</div><div class="value mono" id="val-model-primary-eq">—</div></div>
+                    <div class="val-metric"><div class="label">正式结论允许</div><div class="value" id="val-model-formal">—</div></div>
+                    <div class="val-metric"><div class="label">交叉验证数</div><div class="value" id="val-model-cross-n">—</div></div>
+                  </div>
+                  <div class="table-wrap">
+          <table id="val-models-table" aria-label="估值模型结果">
+                      <thead><tr><th>模型</th><th>层级</th><th>状态</th><th>适用性</th><th>股权价值</th><th>相对主估值</th><th>说明</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+                  <div id="val-pe-scenarios" class="val-scenario-block"></div>
+                  <div id="val-model-notes" class="hint" style="margin-top:10px"></div>
+      </div>
+              </section>
+
+              <section class="val-pane" data-val-pane="reverse" id="val-pane-reverse">
+                <div class="panel val-panel">
+                  <div class="val-core-head">
+                    <h3>反向估值中心</h3>
+                    <span class="hint">市场价格隐含了什么预期</span>
+        </div>
+                  <div class="val-rev-hero" id="val-rev-hero">
+                    <div class="val-metric"><div class="label">预期差</div><div class="value" id="val-rev-gap">—</div></div>
+                    <div class="val-metric"><div class="label">隐含利润</div><div class="value mono" id="val-rev-implied">—</div></div>
+                    <div class="val-metric"><div class="label">隐含三年复合增速</div><div class="value mono" id="val-rev-cagr">—</div></div>
+                    <div class="val-metric"><div class="label">相对标准化利润</div><div class="value mono" id="val-rev-vs-p4">—</div></div>
+      </div>
+                  <div id="val-reverse-body" class="hint">运行后展示隐含利润、复合增速与预期差。</div>
+                </div>
+              </section>
+
+              <section class="val-pane" data-val-pane="risk" id="val-pane-risk">
+                <div class="panel val-panel">
+                  <div class="val-core-head">
+                    <h3>风险审查中心</h3>
+                    <span class="hint">分类列示 · 硬停不可被优点抵消</span>
+                  </div>
+                  <div class="val-risk-hero" id="val-risk-hero">
+                    <div class="val-metric"><div class="label">硬性阻断</div><div class="value" id="val-risk-h-hard">—</div></div>
+                    <div class="val-metric"><div class="label">人工复核</div><div class="value" id="val-risk-h-review">—</div></div>
+                    <div class="val-metric"><div class="label">正式结论</div><div class="value" id="val-risk-h-formal">—</div></div>
+                    <div class="val-metric"><div class="label">风险条目</div><div class="value" id="val-risk-h-count">—</div></div>
+                  </div>
+                  <div id="val-risk-body" class="hint">硬性否决、复核项与提示将在此列出。</div>
+                </div>
+              </section>
+
+              <section class="val-pane" data-val-pane="report" id="val-pane-report">
+                <div class="panel val-panel">
+                  <div class="val-core-head">
+                    <h3>研究报告中心</h3>
+                    <span class="hint">结论可复核 · 版本可追溯 · 非买卖建议</span>
+                  </div>
+                  <div class="val-report-hero" id="val-report-hero">
+                    <div class="val-metric"><div class="label">运行编号</div><div class="value mono" id="val-rpt-run">—</div></div>
+                    <div class="val-metric"><div class="label">计算 / 审核</div><div class="value" id="val-rpt-status">—</div></div>
+                    <div class="val-metric"><div class="label">正式结论</div><div class="value" id="val-rpt-formal">—</div></div>
+                    <div class="val-metric"><div class="label">数据准入</div><div class="value" id="val-rpt-admit">—</div></div>
+                  </div>
+                  <div class="val-sop-banner hint" id="val-sop-banner">
+                    操作规范：时点不完整不得出正式结论；代理模型仅参考；自动运行恒为草稿，已核准仅人工审核。
+                  </div>
+                  <div class="val-exec-qa" id="val-exec-qa">
+                    <h4 class="val-subhead">执行摘要必答题</h4>
+                    <ol class="val-exec-qa-list hint" id="val-exec-qa-list">
+                      <li>运行后显示执行摘要问答（可占位，不可省略）。</li>
+                    </ol>
+                  </div>
+                  <div class="val-approve-bar" id="val-approve-bar">
+                    <label class="val-field">
+                      <span>审核角色</span>
+                      <select id="val-approve-role" class="input">
+                        <option value="researcher">研究员（不可核准）</option>
+                        <option value="reviewer">审核员</option>
+                        <option value="admin">管理员</option>
+                      </select>
+                    </label>
+                    <label class="val-field">
+                      <span>审核人</span>
+                      <input id="val-approve-actor" class="input" type="text" placeholder="姓名/工号" autocomplete="off">
+                    </label>
+                    <button type="button" class="btn primary" id="val-approve-btn">置为已核准</button>
+                    <span class="hint" id="val-approve-hint">须清单全部通过且角色为审核员/管理员</span>
+                  </div>
+                  <div class="val-report-meta" id="val-report-meta"></div>
+                  <div class="val-report-check" id="val-report-check"></div>
+                  <div class="val-panel-head" style="margin-top:12px">
+                    <h3 style="margin:0;font-size:14px">报告正文</h3>
+                    <div class="val-report-actions">
+                      <button type="button" class="btn" id="val-copy-md">复制报告文稿</button>
+                      <button type="button" class="btn" id="val-download-md">导出文稿</button>
+                    </div>
+                  </div>
+                  <pre id="val-report" class="research-evidence val-report-pre">—</pre>
+                </div>
+              </section>
+
+              <section class="val-pane" data-val-pane="history" id="val-pane-history">
+                <div class="panel val-panel">
+                  <div class="val-core-head">
+                    <h3>历史复现中心</h3>
+                    <span class="hint">相同截止日 + 参数哈希 → 应得到一致结果</span>
+                  </div>
+                  <div class="val-hist-hero" id="val-hist-hero">
+                    <div class="val-metric"><div class="label">历史条数</div><div class="value" id="val-hist-n">0</div></div>
+                    <div class="val-metric"><div class="label">当前运行</div><div class="value mono" id="val-hist-current">—</div></div>
+                    <div class="val-metric"><div class="label">参数 / 输入指纹</div><div class="value mono" id="val-hist-hash">—</div></div>
+                    <div class="val-metric"><div class="label">复现要点</div><div class="value" id="val-hist-tip">只读回放</div></div>
+                  </div>
+                  <div class="val-panel-head">
+                    <h3 style="margin:0;font-size:14px">运行历史</h3>
+                    <button type="button" class="btn" id="val-refresh-runs">刷新历史</button>
+                  </div>
+                  <p class="hint" id="val-hist-note" style="margin:0 0 10px">
+                    打开历史仅为只读回放，不会改写计算快照。复现条件：同一股票、数据截止日、模型版本、参数指纹与输入指纹。
+                  </p>
+                  <div class="val-compare-bar" id="val-compare-bar">
+                    <label class="val-field">
+                      <span>对比甲</span>
+                      <select id="val-compare-a" class="input"></select>
+                    </label>
+                    <label class="val-field">
+                      <span>对比乙</span>
+                      <select id="val-compare-b" class="input"></select>
+                    </label>
+                    <button type="button" class="btn primary" id="val-compare-run">对比差异</button>
+                    <button type="button" class="btn" id="val-scan-fingerprint" title="扫描同股、估值日、参数指纹下结果不一致的运行">扫描同指纹差异</button>
+                  </div>
+                  <p class="hint" style="margin:0 0 10px">对比会拉取字段指纹差异，并调用 <code>/api/valuation/compare</code> 展示 C12-3 失效监控（权益/预测/质量漂移）。</p>
+                  <div id="val-hist-scan" class="val-hist-scan hint">可扫描历史中“复现条件相同但结果不一致”的运行对。</div>
+        <div class="table-wrap">
+          <table id="val-runs-table" aria-label="估值运行历史">
+                      <thead>
+                        <tr>
+                          <th>时间</th>
+                          <th>代码</th>
+                          <th>截止日</th>
+                          <th>估值日</th>
+                          <th>标准化利润</th>
+                          <th>计算</th>
+                          <th>审核</th>
+                          <th>参数指纹</th>
+                          <th>输入指纹</th>
+                          <th>代码版本</th>
+                          <th>运行编号</th>
+                          <th></th>
+                        </tr>
+                      </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+                  <div id="val-hist-compare" class="val-hist-compare hint">选择两次运行后点击“对比差异”，查看同股关键字段是否一致。</div>
+                  <div id="val-hist-replay" class="val-hist-replay hint">选择“打开”后，此处显示该次运行的复现指纹。</div>
+                  <div class="val-panel-head" style="margin-top:18px">
+                    <h3 style="margin:0;font-size:14px">参数变更单</h3>
+                    <button type="button" class="btn" id="val-refresh-changes">刷新变更</button>
+                  </div>
+                  <p class="hint" style="margin:0 0 10px">
+                    只读列表；审批/驳回走审核角色闸。未审批不可晋级生产参数。
+                  </p>
+                  <div class="table-wrap">
+                    <table id="val-param-changes-table" aria-label="参数变更单">
+                      <thead>
+                        <tr>
+                          <th>变更单</th>
+                          <th>版本</th>
+                          <th>状态</th>
+                          <th>作者</th>
+                          <th>审批人</th>
+                          <th>生效日</th>
+                          <th>差异摘要</th>
+                          <th></th>
+                        </tr>
+                      </thead>
+            <tbody></tbody>
+          </table>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <aside class="val-assist" id="val-assist" aria-label="关键结论与运行状态">
+              <div class="val-assist-card">
+                <div class="val-assist-label">关键结论</div>
+                <div id="val-assist-conclusion" class="val-assist-body">运行后显示区间、主模型与预期差。</div>
+              </div>
+              <div class="val-assist-card">
+                <div class="val-assist-label">风险提示</div>
+                <div id="val-assist-risks" class="val-assist-body">暂无</div>
+              </div>
+              <div class="val-assist-card">
+                <div class="val-assist-label">运行状态</div>
+                <div id="val-assist-run" class="val-assist-body hint">等待开始分析</div>
+              </div>
+              <div class="val-assist-card">
+                <div class="val-assist-label">版本可追溯</div>
+                <div id="val-assist-versions" class="val-assist-body hint">模型 / 参数哈希</div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 个股分析（行为优先） -->
+    <section id="view-stock_analysis" class="view">
+      <header class="topbar">
+        <h1>个股分析</h1>
+        <p class="hint" style="margin:0">多周期主力行为 · 资金/换手/语境/轨迹 · 推断≠买卖建议</p>
+      </header>
+      <div class="panel" id="stock-analysis-panel">
+        <div class="research-daily-head">
+          <h3 style="margin:0">行为结论</h3>
+          <div class="research-daily-actions">
+            <span class="hint" id="stock-analysis-meta">输入代码加载</span>
+          </div>
+        </div>
+        <p class="hint" style="margin:8px 0 10px">
+          基于本地 StockDB 多周期价量 + 资金/换手/题材语境；intent_flag 恒为 NOT_REAL_INTENT。
+        </p>
+        <div class="research-input" style="flex-wrap:wrap;gap:8px;align-items:center">
+          <input type="text" id="stock-analysis-code" placeholder="股票代码（如 600519）"
+                 class="input" autocomplete="off" maxlength="6">
+          <label class="hint" style="display:inline-flex;align-items:center;gap:4px;margin:0">
+            <input type="checkbox" id="stock-analysis-micro"> 加载微观
+          </label>
+          <button type="button" class="btn primary" id="stock-analysis-load">分析</button>
+          <button type="button" class="btn" id="stock-analysis-to-dossier">打开八维档案</button>
+        </div>
+        <div id="stock-analysis-body"><p class="hint">尚未分析</p></div>
+      </div>
+    </section>
+
+    <!-- 多角色研究作战台 -->
+    <section id="view-research" class="view">
+      <header class="topbar">
+        <h1>多角色研究</h1>
+        <p class="hint" style="margin:0">统一个股档案 · 主线日更评分 · 多角色深挖 · 候选≠买入</p>
+      </header>
+      <div class="panel" id="stock-dossier-panel">
+        <div class="research-daily-head">
+          <h3 style="margin:0">统一个股研究档案</h3>
+          <div class="research-daily-actions">
+            <span class="hint" id="stock-dossier-meta">输入代码加载八维档案</span>
+          </div>
+        </div>
+        <p class="hint" style="margin:8px 0 10px">
+          聚合题材基座 / 财务 Provider / 估值 run / 技术因子 / 流水线命中；研究状态为队列分类，不等于买入。
+        </p>
+        <div class="research-input">
+          <input type="text" id="stock-dossier-code" placeholder="股票代码（如 600519）"
+                 class="input" autocomplete="off" maxlength="6">
+          <button type="button" class="btn primary" id="stock-dossier-load">加载档案</button>
+          <button type="button" class="btn" id="stock-dossier-to-analysis">个股分析</button>
+          <button type="button" class="btn" id="stock-dossier-to-research">继续多角色深挖</button>
+        </div>
+        <div id="stock-dossier-body"><p class="hint">尚未加载</p></div>
+      </div>
+      <div class="panel" id="research-daily-panel">
+        <div class="research-daily-head">
+          <h3 style="margin:0">今日主线批研评分板</h3>
+          <div class="research-daily-actions">
+            <span class="hint" id="research-daily-meta">加载中…</span>
+            <button type="button" class="btn" id="research-daily-rerun">立即重跑</button>
+          </div>
+        </div>
+        <p class="hint" id="research-daily-summary" style="margin:8px 0 10px">
+          候选=主线/交接龙头+中军+池 · 排序=可交易→连≥3→题材/策略 · 六维悬停可见 · 点行看深报 · 研究≠买卖
+        </p>
+        <div class="table-wrap">
+          <table id="research-daily-table" aria-label="今日主线批研六维评分"></table>
+        </div>
+        <div id="research-daily-deep" class="research-daily-deep" style="margin-top:12px;display:none"></div>
+        <div id="research-daily-msg" class="hint" style="margin-top:8px"></div>
+      </div>
+      <div class="panel">
+        <div class="research-input">
+          <input type="text" id="research-symbol" placeholder="输入股票代码（如 600519）单独深挖"
+                 class="input" autocomplete="off">
+          <button id="research-run" class="btn primary">开始研究</button>
+        </div>
+        <div id="research-ctx-banner" class="research-ctx-banner"></div>
+        <div id="research-result">
+          <p class="hint">上方评分板自动日更；需要单票深挖时在此输入代码，或从题材雷达「研」跳入</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 回测页 -->
+    <section id="view-backtest" class="view">
+      <header class="topbar"><h1>📊 回测分析</h1>
+        <div style="display:flex;align-items:center;gap:8px">
+          <label style="font-size:12px;color:var(--muted);white-space:nowrap">基于回测记录</label>
+          <select id="bt-dash-run" style="max-width:300px"></select>
+          <button class="btn" id="bt-dashboard">📈 生成统一看板</button>
+        </div>
+      </header>
+      <div class="panel form-panel">
+        <div class="form-grid">
+          <label>引擎<select id="bt-engine">
+            <option value="next_open">单标的（next_open）</option>
+            <option value="portfolio">组合（portfolio）</option>
+            <option value="assembled">装配策略（assembled）</option>
+          </select></label>
+          <label>数据源<select id="bt-ds" title="默认本地 StockDB；通达信/腾讯为备用">
+            <option value="stockdb" selected>stockdb（本地库·推荐）</option>
+            <option value="tdx">tdx（通达信本地）</option>
+            <option value="tencent">tencent（在线）</option>
+            <option value="feed">feed</option>
+            <option value="">跟随设置</option>
+          </select></label>
+          <label>股票代码/名称<input id="bt-code" placeholder="600519 / 茅台"></label>
+          <label>策略<select id="bt-strategy"></select></label>
+          <label>开始日期<input type="date" id="bt-start" value="2024-01-01"></label>
+          <label>结束日期<input type="date" id="bt-end"></label>
+          <label>初始资金<input type="number" id="bt-cash" value="1000000"></label>
+          <label>费率(%)<input type="number" id="bt-fee" value="0.03" step="0.01"></label>
+          <label>滑点(%)<input type="number" id="bt-slip" value="0.1" step="0.01"></label>
+        </div>
+        <div class="form-actions" style="flex-wrap:wrap;gap:8px;margin-top:10px">
+          <span class="hint" style="margin-right:4px">快捷区间</span>
+          <button type="button" class="btn" data-bt-range="1m">近1月</button>
+          <button type="button" class="btn" data-bt-range="3m">近3月</button>
+          <button type="button" class="btn" data-bt-range="6m">近6月</button>
+          <button type="button" class="btn" data-bt-range="1y">近1年</button>
+          <button type="button" class="btn" data-bt-range="3y">近3年</button>
+          <button type="button" class="btn" data-bt-range="ytd">今年以来</button>
+          <button type="button" class="btn" id="bt-probe-range">探测可用区间</button>
+          <span id="bt-range-hint" class="hint"></span>
+        </div>
+        <div class="form-grid hidden" id="bt-portfolio-extra" style="margin-top:12px">
+          <label>组合标的（逗号分隔）<input id="bt-codes" placeholder="600519,000001,300750"></label>
+          <label>组合模式<select id="bt-portfolio-mode">
+            <option value="equal_weight">等权</option>
+            <option value="alpha_screen">因子选股（alpha_screen）</option>
+            <option value="ml_selection">ML 选股（ml_selection）</option>
+          </select></label>
+          <label>UMP 裁判<select id="bt-ump"><option value="">不启用</option></select></label>
+          <label>已装配策略<select id="bt-assembled"><option value="">不使用</option></select></label>
+        </div>
+        <div class="form-grid hidden" id="bt-ml-extra" style="margin-top:12px">
+          <label>ML 因子 ID（逗号分隔）<input id="bt-ml-factor-ids" required autocomplete="off" placeholder="mom_20,vol_20,rsi_14"></label>
+          <label>模型<select id="bt-ml-model">
+            <option value="ridge">Ridge</option>
+            <option value="gbm">Gradient Boosting</option>
+            <option value="random_forest">Random Forest</option>
+          </select></label>
+          <label>预测周期（交易日）<input type="number" id="bt-ml-horizon" value="5" min="1" max="60"></label>
+          <label>训练窗口（交易日）<input type="number" id="bt-ml-train-window" value="252" min="20" max="5000"></label>
+          <label>隔离窗口（交易日）<input type="number" id="bt-ml-purge" value="5" min="0" max="252"></label>
+          <label>最少训练样本<input type="number" id="bt-ml-min-samples" value="200" min="10" max="100000"></label>
+          <label>调仓频率<select id="bt-ml-rebalance">
+            <option value="D">每日</option>
+            <option value="W">每周</option>
+            <option value="M" selected>每月</option>
+            <option value="Q">每季</option>
+          </select></label>
+          <label>持仓数量 TopN<input type="number" id="bt-ml-topn" value="5" min="1" max="100"></label>
+          <label>单标的最大权重<input type="number" id="bt-ml-max-weight" value="0.2" min="0.01" max="1" step="0.01"></label>
+          <label>权重方式<select id="bt-ml-weighting">
+            <option value="equal">等权</option>
+            <option value="risk_parity">风险平价</option>
+            <option value="min_variance">最小方差</option>
+          </select></label>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" id="bt-run">▶ 运行回测</button>
+          <span id="bt-status" class="hint"></span>
+        </div>
+      </div>
+      <div id="bt-result" class="hidden">
+        <div class="cards" id="bt-metrics"></div>
+        <div class="panel"><h3>净值曲线 vs 基准</h3><canvas id="bt-chart" height="260"></canvas></div>
+        <div class="panel"><h3>交易明细</h3><div class="table-wrap"><table id="bt-trades"></table></div></div>
+        <div class="panel hidden" id="bt-execution-events-panel">
+          <h3>拒单与撤单</h3>
+          <p id="bt-execution-events-summary" class="hint" style="margin-bottom:10px"></p>
+          <div class="table-wrap"><table id="bt-execution-events"></table></div>
+        </div>
+        <div class="panel hidden" id="bt-factor-panel">
+          <h3>因子贡献</h3>
+          <div class="table-wrap"><table id="bt-factor-attribution"></table></div>
+        </div>
+        <div class="panel hidden" id="bt-ml-panel">
+          <h3>ML 训练与调仓</h3>
+          <p id="bt-ml-summary" class="hint" style="margin-bottom:10px"></p>
+          <div class="table-wrap"><table id="bt-ml-diagnostics"></table></div>
+        </div>
+        <div class="panel hidden" id="bt-ump-panel">
+          <h3>裁判影响</h3>
+          <div class="table-wrap"><table id="bt-ump-impact"></table></div>
+        </div>
+        <!-- W3.7 Brinson 业绩归因面板 -->
+        <div class="panel hidden" id="bt-attribution">
+          <h3 style="display:flex;align-items:center;justify-content:space-between">
+            <span>📊 业绩归因（Brinson-Fachler 三因子）</span>
+            <button class="btn" id="att-refresh">🔄 重新计算</button>
+          </h3>
+          <div id="att-loading" class="hint">⏳ 计算归因…</div>
+          <div id="att-error" class="hint down hidden"></div>
+          <div id="att-content" class="hidden">
+            <div class="cards" id="att-cards"></div>
+            <div class="cols-2">
+              <div>
+                <h4 style="color:var(--muted);font-size:13px;margin-bottom:8px">三因子占比（绝对值）</h4>
+                <canvas id="att-pie" height="220"></canvas>
+              </div>
+              <div id="att-trend-wrap">
+                <h4 style="color:var(--muted);font-size:13px;margin-bottom:8px">每日三因子趋势（%）</h4>
+                <canvas id="att-trend" height="220"></canvas>
+              </div>
+            </div>
+            <h4 style="color:var(--muted);font-size:13px;margin:12px 0 8px">行业贡献汇总</h4>
+            <div class="table-wrap"><table id="att-sector"></table></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel"><h3>历史回测记录</h3><div class="table-wrap"><table id="bt-history"></table></div></div>
+
+      <!-- Walk-Forward 分析面板 -->
+      <div class="panel" id="wf-panel" style="margin-top:16px">
+        <h3>🚶 Walk-Forward 滚动验证</h3>
+        <div class="form-grid">
+          <label>训练期(月)<input type="number" id="wf-train" value="24" min="1"></label>
+          <label>测试期(月)<input type="number" id="wf-test" value="6" min="1"></label>
+          <label>步长(月)<input type="number" id="wf-step" value="3" min="1"></label>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" id="wf-run">▶ 运行 Walk-Forward</button>
+          <span id="wf-status" class="hint"></span>
+        </div>
+        <div id="wf-result" class="hidden">
+          <div class="cards" id="wf-metrics"></div>
+          <div class="table-wrap"><table id="wf-folds"></table></div>
+        </div>
+      </div>
+
+      <!-- 版本管理面板 -->
+      <div class="panel" id="version-panel" style="margin-top:16px">
+        <h3>📋 版本管理</h3>
+        <div class="form-actions">
+          <button class="btn" id="version-load">🔄 加载版本列表</button>
+        </div>
+        <div class="table-wrap"><table id="version-table"></table></div>
+      </div>
+    </section>
+
+    <!-- 策略页 -->
+    <section id="view-strategy" class="view">
+      <header class="topbar"><h1>📈 策略管理</h1>
+        <div class="actions" id="st-top-actions">
+          <button class="btn primary" id="st-new">＋ 新建策略</button>
+          <button class="btn primary hidden" id="cp-new">＋ 新建转换策略</button>
+        </div>
+      </header>
+      <div class="cf-tabs" id="st-tabs" style="margin:0 0 12px">
+        <button type="button" class="cf-tab active" data-st-tab="legacy">信号策略</button>
+        <button type="button" class="cf-tab" data-st-tab="conversion">转换策略池</button>
+      </div>
+
+      <div id="st-legacy-pane">
+      <div class="panel" id="st-ai-panel">
+        <h3>🤖 用大白话生成策略</h3>
+        <p class="hint" style="color:var(--muted,#8b93a7);font-size:13px;margin:6px 0">支持大白话，也支持直接粘贴通达信选股/副图公式，例如：<code>CROSS(MA(C,5),MA(C,20))</code> 或 <code>DIF:=EMA(C,12)-EMA(C,26); DEA:=EMA(DIF,9)</code></p>
+        <div style="display:flex;gap:8px">
+          <input id="st-ai-input" style="flex:1" placeholder="写一句话描述你的策略…">
+          <button class="btn primary" id="st-ai-parse">✨ 解析为策略</button>
+        </div>
+        <div id="st-ai-preview" class="hidden" style="margin-top:10px"></div>
+      </div>
+      <div id="st-editor" class="panel hidden">
+        <div class="form-grid">
+          <label>名称<input id="st-name" placeholder="我的双均线"></label>
+          <label>类型
+            <select id="st-type">
+              <option value="ma_cross">双均线 MA Cross（legacy）</option>
+              <option value="dual_ma">双均线（纯函数）</option>
+              <option value="macd">MACD（legacy）</option>
+              <option value="macd_zero">MACD 零轴战法</option>
+              <option value="kdj">KDJ 随机指标</option>
+              <option value="rsi">RSI 超买超卖</option>
+              <option value="boll">布林带 BOLL（legacy）</option>
+              <option value="boll_squeeze">布林带收口</option>
+              <option value="breakout">N 日新高突破</option>
+              <option value="turtle">海龟交易法则</option>
+            </select>
+          </label>
+          <label class="p-ma_cross">短线周期<input type="number" id="st-short" value="5"></label>
+          <label class="p-ma_cross">长线周期<input type="number" id="st-long" value="20"></label>
+          <label class="p-macd hidden">快线<input type="number" id="st-fast" value="12"></label>
+          <label class="p-macd hidden">慢线<input type="number" id="st-slow" value="26"></label>
+          <label class="p-macd hidden">信号线<input type="number" id="st-sig" value="9"></label>
+          <label class="p-kdj hidden">周期 N<input type="number" id="st-kdj-n" value="9"></label>
+          <label class="p-kdj hidden">M1<input type="number" id="st-kdj-m1" value="3"></label>
+          <label class="p-kdj hidden">M2<input type="number" id="st-kdj-m2" value="3"></label>
+          <label class="p-rsi hidden">周期 N<input type="number" id="st-rsi-n" value="14"></label>
+          <label class="p-rsi hidden">超卖线(买)<input type="number" id="st-rsi-low" value="30"></label>
+          <label class="p-rsi hidden">超买线(卖)<input type="number" id="st-rsi-high" value="70"></label>
+          <label class="p-boll hidden">周期 N<input type="number" id="st-boll-n" value="20"></label>
+          <label class="p-boll hidden">倍数 K<input type="number" id="st-boll-k" value="2" step="0.5"></label>
+          <!-- W2-W2: dual_ma 参数 -->
+          <label class="p-dual_ma hidden">短期均线<input type="number" id="st-dual-short" value="5"></label>
+          <label class="p-dual_ma hidden">长期均线<input type="number" id="st-dual-long" value="20"></label>
+          <!-- W2-W2: macd_zero 参数 -->
+          <label class="p-macd_zero hidden">快线<input type="number" id="st-mz-fast" value="12"></label>
+          <label class="p-macd_zero hidden">慢线<input type="number" id="st-mz-slow" value="26"></label>
+          <label class="p-macd_zero hidden">信号线<input type="number" id="st-mz-sig" value="9"></label>
+          <!-- W2-W2: breakout 参数 -->
+          <label class="p-breakout hidden">新高窗口<input type="number" id="st-bo-high" value="20"></label>
+          <label class="p-breakout hidden">止损窗口<input type="number" id="st-bo-low" value="10"></label>
+          <label class="p-breakout hidden">放量倍数<input type="number" id="st-bo-vol" value="1.5" step="0.1"></label>
+          <!-- W2-W2: turtle 参数 -->
+          <label class="p-turtle hidden">入场窗口<input type="number" id="st-tu-entry" value="20"></label>
+          <label class="p-turtle hidden">离场窗口<input type="number" id="st-tu-exit" value="10"></label>
+          <label class="p-turtle hidden">ATR 周期<input type="number" id="st-tu-atr" value="14"></label>
+          <!-- W2-W2: boll_squeeze 参数 -->
+          <label class="p-boll_squeeze hidden">均线周期<input type="number" id="st-bs-period" value="20"></label>
+          <label class="p-boll_squeeze hidden">K 倍数<input type="number" id="st-bs-k" value="2.0" step="0.1"></label>
+          <label class="p-boll_squeeze hidden">收口窗口<input type="number" id="st-bs-lb" value="60"></label>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" id="st-save">💾 保存</button>
+          <button class="btn" id="st-cancel">取消</button>
+        </div>
+      </div>
+      <div class="cards" id="st-list"></div>
+      </div>
+
+      <div id="st-conversion-pane" class="hidden">
+        <div class="panel">
+          <h3>转换策略池</h3>
+          <p class="hint">仅 A 股个股：轮动 / 主线交接 / 仓位转换候选。只接受 00/30/60/68 代码；状态 draft → active → paused / archived。</p>
+          <div class="form-grid" id="cp-editor">
+            <label>名称<input id="cp-name" placeholder="主线交接·龙头转换"></label>
+            <label>风格
+              <select id="cp-style">
+                <option value="rotation">轮动</option>
+                <option value="handoff">交接</option>
+                <option value="trend">趋势</option>
+                <option value="event">事件</option>
+                <option value="mean_reversion">均值回归</option>
+                <option value="custom">自定义</option>
+              </select>
+            </label>
+            <label>状态
+              <select id="cp-status">
+                <option value="draft">draft</option>
+                <option value="active">active</option>
+                <option value="paused">paused</option>
+                <option value="archived">archived</option>
+              </select>
+            </label>
+            <label>A股代码（逗号分隔）<input id="cp-symbols" placeholder="600519,000001,300750"></label>
+            <label>关联信号策略 id<input id="cp-linked-strategy" placeholder="可选：信号策略 id"></label>
+            <label>关联装配名<input id="cp-linked-assembled" placeholder="可选：装配策略名"></label>
+            <label style="grid-column:1/-1">说明<textarea id="cp-desc" rows="2" placeholder="转换触发条件、仓位规则（A股）…"></textarea></label>
+          </div>
+          <div class="form-actions">
+            <button class="btn primary" id="cp-save">💾 保存到转换池</button>
+            <button class="btn" id="cp-reset">清空表单</button>
+            <span class="hint" id="cp-meta"></span>
+          </div>
+        </div>
+        <div class="cards" id="cp-list"></div>
+      </div>
+    </section>
+
+    <!-- 资金雷达页（V2.0） -->
+    <section id="view-radar" class="view">
+      <header class="topbar"><h1>📡 主力资金雷达 · V2.0</h1>
+        <div class="actions">
+          <span class="hint" id="radar-date">数据加载中…</span>
+          <button class="btn" id="radar-refresh" title="强制重拉板块资金并重载发掘榜">🔄 更新数据</button>
+        </div>
+      </header>
+
+      <!-- 0. 资金发掘榜（引擎解释 × 题材交叉） -->
+      <div class="panel">
+        <h3>🔭 资金发掘榜</h3>
+        <p class="hint" id="radar-discover-hint" style="margin-bottom:10px">
+          MRS/主力流入排序 · 五级行为解释 · 题材热度/日切交接交叉 · 可跳转研究
+        </p>
+        <div class="table-wrap"><table id="radar-discover-table" aria-label="资金发掘榜"></table></div>
+      </div>
+
+      <!-- 1. 当日板块资金雷达表单 -->
+      <div class="panel form-panel">
+        <h3>🎯 当日板块资金雷达</h3>
+        <div class="form-grid">
+          <label>板块类型
+            <select id="radar-tab">
+              <option value="industry">行业板块</option>
+              <option value="concept">概念板块</option>
+              <option value="all">全部</option>
+            </select>
+          </label>
+          <label>排序方式
+            <select id="radar-sort">
+              <option value="mrs">MRS（主散强度）</option>
+              <option value="main_inflow">主力净流入</option>
+              <option value="pct">涨跌幅</option>
+            </select>
+          </label>
+          <label>显示 Top N
+            <select id="radar-topn">
+              <option value="10">Top 10</option>
+              <option value="20" selected>Top 20</option>
+              <option value="50">Top 50</option>
+            </select>
+          </label>
+          <label>搜索板块
+            <input id="radar-board-search" placeholder="输入板块名称或代码…">
+          </label>
+        </div>
+        <div class="hint" style="margin-top:10px">⚠️ MRS = (主力净流入 − 散户净流入) / 成交额 × 100，是<b style="color:var(--red)">二次衍生指标</b>，不代表主力真实交易意图，仅反映资金流向相对优势</div>
+      </div>
+
+      <!-- 2. 累计资金曲线 -->
+      <div class="panel">
+        <h3>📈 累计资金曲线（多板块）</h3>
+        <div class="form-grid" style="margin-bottom:12px">
+          <label>开始日期<input type="date" id="radar-start"></label>
+          <label>结束日期<input type="date" id="radar-end"></label>
+          <label>曲线指标
+            <select id="radar-metric">
+              <option value="cum_main_flow">主力净流入累计</option>
+              <option value="cum_main_retail_diff" selected>主散资金差累计</option>
+              <option value="cum_mrs">累计 MRS 均值</option>
+            </select>
+          </label>
+          <label style="align-self:end">
+            <button class="btn primary" id="radar-load-cumulative">📊 加载累计曲线</button>
+          </label>
+        </div>
+        <div id="radar-board-picker" class="board-picker">
+          <p class="hint">👆 加载曲线后，在下方勾选要显示的板块（最多 8 条）</p>
+        </div>
+        <canvas id="radar-cumulative-chart" height="300" style="margin-top:16px;background:var(--bg2);border-radius:8px"></canvas>
+        <div id="radar-cumulative-tooltip" class="chart-tooltip hidden"></div>
+        <div id="radar-chart-legend" class="chart-legend"></div>
+      </div>
+
+      <!-- 3. 当日板块详情卡片 -->
+      <div class="panel">
+        <h3>📊 当日板块详情（点击板块查看详情）</h3>
+        <div id="radar-cards" class="radar-card-grid"></div>
+      </div>
+    </section>
+
+    <!-- 资金流向：宽基/指数 ETF 净申赎 + 北上/南下 -->
+    <section id="view-capital_flow" class="view">
+      <header class="topbar"><h1>资金流向 · ETF / 南北向</h1>
+        <div class="actions">
+          <span class="hint" id="cf-meta">未加载</span>
+          <label class="hint">窗口
+            <select id="cf-window">
+              <option value="1y" selected>近1年</option>
+              <option value="3m">近3月</option>
+              <option value="1m">近1月</option>
+              <option value="1w">近1周</option>
+            </select>
+          </label>
+          <button class="btn" id="cf-refresh" title="拉取份额与沪深港通并重算">刷新资金</button>
+          <button class="btn" id="cf-backfill-year" title="按日回填沪市份额约一年并重算净申赎柱图（数分钟）">回填一年份额</button>
+          <button class="btn" id="cf-stockdb-sync" title="同步 StockDB 一年 ETF 日K并核对在线">同步StockDB年K</button>
+        </div>
+      </header>
+
+      <div class="panel">
+        <p class="hint" id="cf-note" style="margin-bottom:10px">
+          主口径：ETF 净申赎（份额×净值）；副口径：场内主力净流入。北上=沪+深股通；南下=港股通沪+深。研究投影，NOT_REAL_INTENT。
+        </p>
+        <div id="cf-kpi" class="cf-kpi-grid"></div>
+        <div id="cf-gaps" class="hint" style="margin-top:8px"></div>
+        <div id="cf-stockdb-banner" class="hint" style="margin-top:8px"></div>
+      </div>
+
+      <div class="panel">
+        <div class="cf-tabs" id="cf-tabs" role="tablist">
+          <button type="button" class="btn cf-tab active" data-tab="etf">宽基ETF</button>
+          <button type="button" class="btn cf-tab" data-tab="category">按指数归集</button>
+          <button type="button" class="btn cf-tab" data-tab="north">北上资金</button>
+          <button type="button" class="btn cf-tab" data-tab="south">南下资金</button>
+          <button type="button" class="btn cf-tab" data-tab="stockdb">StockDB一年核对</button>
+          <button type="button" class="btn cf-tab" data-tab="notes">口径说明</button>
+        </div>
+        <h3 id="cf-chart-title" style="margin:12px 0 0;font-size:14px">宽基 / 指数</h3>
+        <canvas id="cf-chart" width="800" height="300" style="margin-top:8px;width:100%;height:300px;background:var(--bg2);border-radius:8px"></canvas>
+        <div id="cf-chart-hint" class="hint" style="margin-top:6px"></div>
+        <div id="cf-industry-block">
+          <h3 style="margin:18px 0 0;font-size:14px">行业 ETF</h3>
+          <canvas id="cf-chart-industry" width="800" height="300" style="margin-top:8px;width:100%;height:300px;background:var(--bg2);border-radius:8px"></canvas>
+          <div id="cf-chart-industry-hint" class="hint" style="margin-top:6px"></div>
+        </div>
+      </div>
+
+      <div class="panel" id="cf-table-panel">
+        <h3 id="cf-table-title">宽基 / 指数排行</h3>
+        <div class="table-wrap"><table id="cf-table" aria-label="宽基资金流向表"></table></div>
+        <div id="cf-industry-table-wrap" style="margin-top:18px">
+          <h3 id="cf-table-industry-title">行业 ETF 排行</h3>
+          <div class="table-wrap"><table id="cf-table-industry" aria-label="行业资金流向表"></table></div>
+        </div>
+      </div>
+
+      <div class="panel hidden" id="cf-notes-panel">
+        <h3>口径说明</h3>
+        <ul class="hint" style="line-height:1.7;padding-left:1.2em">
+          <li>ETF 净申赎（主）≈ (今日份额 − 昨份额) × 当日单位净值；宽基/指数与行业分图分表归集。</li>
+          <li>行业池见 etf_flow_universe（半导体/新能源车/光伏/白酒/医药/证券/银行/军工/消费/AI/计算机）。</li>
+          <li>主力净流入（副）= 二级市场买卖，不等于申购赎回。</li>
+          <li>份额单日异动 &gt;30% 且与净值反向 → 当日净申赎置 0（折算护栏）。</li>
+          <li>北上 = 沪股通 + 深股通；南下 = 港股通沪 + 港股通深；表内可分列。</li>
+          <li>东财沪深港通「当日成交净买额」约 2024-08 后常为空；缺口不填假 0，见上方 source_gap。</li>
+          <li>方法借鉴开源：national-team-etf-flow / A-Share-ETF-Flow（公式与标的思路，未整仓引入）。</li>
+          <li>StockDB一年日K落盘于 home/data/etf_stockdb，页内「StockDB一年核对」展示与新浪在线审核；ETF 资金流表常空属缺口。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 投资组合页 -->
+    <section id="view-portfolio" class="view">
+      <header class="topbar"><h1>💼 投资组合</h1>
+        <button class="btn primary" id="pf-refresh">🔄 刷新行情</button>
+      </header>
+      <div class="cards" id="pf-summary"></div>
+      <div class="panel form-panel">
+        <h3>添加持仓</h3>
+        <div class="form-grid">
+          <label>代码<input id="pf-code" placeholder="600519"></label>
+          <label>名称（可选）<input id="pf-name" placeholder="贵州茅台"></label>
+          <label>股数<input type="number" id="pf-shares" placeholder="100"></label>
+          <label>成本价<input type="number" id="pf-cost" placeholder="1400" step="0.01"></label>
+        </div>
+        <div class="form-actions"><button class="btn primary" id="pf-add">➕ 添加</button></div>
+      </div>
+      <div class="panel"><h3>持仓明细</h3><div class="table-wrap"><table id="pf-table"></table></div></div>
+      <div class="cols-2">
+        <div class="panel"><h3>持仓分布</h3><canvas id="pf-pie" height="220"></canvas></div>
+        <div class="panel"><h3>总资产曲线</h3><canvas id="pf-curve" height="220"></canvas></div>
+      </div>
+    </section>
+
+    <!-- 设置页 -->
+    <section id="view-settings" class="view">
+      <header class="topbar"><h1>⚙️ 设置</h1></header>
+      <div class="panel form-panel">
+        <h3>模型设置</h3>
+        <div class="form-grid">
+          <label>模型<input id="set-model" placeholder="kimi-k3"></label>
+          <label>Base URL<input id="set-base" placeholder="https://api.tuoji.top/v1"></label>
+          <label>快模型（Agent 路由/闲聊，可空）<input id="set-fast-model" placeholder="留空用主模型"></label>
+          <label>深模型（多角色分析，可空）<input id="set-deep-model" placeholder="留空用主模型"></label>
+          <label>API Key<input type="password" id="set-key" placeholder="sk-…"></label>
+          <label>Temperature<input type="number" id="set-temp" step="0.1" min="0" max="2" value="0.7"></label>
+        </div>
+        <p id="set-key-hint" class="hint" style="margin:6px 0 10px">密钥不落盘；进程重启后需重填，或设置环境变量 OPENAI_API_KEY。</p>
+        <label class="block">系统提示词<textarea id="set-prompt" rows="3"></textarea></label>
+        <h3 style="margin-top:14px">数据源（可选专业行情源）</h3>
+        <div class="form-grid">
+          <label>回测主数据源
+            <select id="set-ds">
+              <option value="stockdb" selected>stockdb（本地库·推荐）</option>
+              <option value="tencent">tencent（联网）</option>
+              <option value="tdx">tdx（通达信本地 vipdoc，不复权）</option>
+              <option value="feed">feed（多源）</option>
+            </select>
+          </label>
+          <label>数据源 URL<input id="set-ds-url" placeholder="留空使用腾讯行情"></label>
+          <label>数据源 API Key<input id="set-ds-key" placeholder="可选"></label>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" id="set-save">💾 保存设置</button>
+          <button class="btn" id="set-llm-ping">🔌 测试大模型</button>
+          <span id="set-msg" class="hint"></span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>⚠️ 近期失败任务 <button class="btn" id="fail-refresh" style="float:right">🔄 刷新</button></h3>
+        <div class="table-wrap"><table id="fail-table">
+          <thead><tr><th>时间</th><th>方法</th><th>接口</th><th>状态</th><th>耗时(ms)</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <div class="hint" id="fail-empty" style="margin-top:6px"></div>
+      </div>
+    </section>
+
+    <!-- N形热点板块（N-Pattern Hotspot） -->
+    <section id="view-hotspot" class="view">
+      <header class="topbar">
+        <h1>🔥 热点板块 · N形突破</h1>
+        <div class="actions">
+          <span class="hint" id="hotspot-date">数据加载中…</span>
+          <button class="btn" id="hotspot-refresh">🔄 重新分析</button>
+          <button class="btn primary" id="hotspot-open-report">📊 查看完整报告</button>
+        </div>
+      </header>
+
+      <!-- 摘要卡片 -->
+      <div class="cards" id="hotspot-summary-cards"></div>
+
+      <!-- Tab 切换 -->
+      <div class="tab-bar" style="display:flex;gap:4px;padding:12px 0">
+        <button class="btn active" data-hotspot-tab="rare">⭐ 稀缺领头羊</button>
+        <button class="btn" data-hotspot-tab="hotspots">🏆 热点行业</button>
+        <button class="btn" data-hotspot-tab="concepts">💰 概念资金</button>
+      </div>
+
+      <!-- 稀缺领头羊 -->
+      <div id="hotspot-tab-rare" class="hotspot-tab">
+        <div class="panel">
+          <h3>⭐ 热点板块 + N形突破 + 低重合 + 高流入</h3>
+          <p class="hint" style="color:var(--muted);font-size:12px;margin-bottom:10px">
+            综合评分 = 突破次数 × 平均突破幅度 × 独特性（1/重合次数）× 资金占比权重
+          </p>
+          <div class="table-wrap"><table id="hotspot-rare-table"></table></div>
+        </div>
+      </div>
+
+      <!-- 热点行业排名 -->
+      <div id="hotspot-tab-hotspots" class="hotspot-tab hidden">
+        <div class="panel">
+          <h3>🏆 板块 N 形突破排名</h3>
+          <p class="hint" style="color:var(--muted);font-size:12px;margin-bottom:10px">
+            按 N 形突破次数 × 平均突破幅度 × 净流入综合排序
+          </p>
+          <div class="table-wrap"><table id="hotspot-hot-table"></table></div>
+        </div>
+      </div>
+
+      <!-- 概念资金领头羊 -->
+      <div id="hotspot-tab-concepts" class="hotspot-tab hidden">
+        <div class="panel">
+          <h3>💰 概念资金领头羊</h3>
+          <p class="hint" style="color:var(--muted);font-size:12px;margin-bottom:10px">
+            按概念净流入排序，展示 Top3 个股
+          </p>
+          <div class="table-wrap"><table id="hotspot-concept-table"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 题材雷达 · 连板天梯 + AI 挖题材 -->
+    <section id="view-theme_radar" class="view">
+      <header class="topbar">
+        <h1>🎯 题材雷达 · 涨停梯度</h1>
+        <div class="actions">
+          <span class="hint" id="theme-date">数据加载中…</span>
+          <button class="btn" id="theme-refresh" title="强制全量更新：天梯+题材标签+涨幅净流入+行业日榜，再对齐热度/交接/流水线">🔄 刷新</button>
+        </div>
+      </header>
+      <div id="theme-asof-banner" class="theme-asof-banner" aria-live="polite">基准日加载中…</div>
+
+      <div class="panel" id="theme-v2-workspace-panel">
+        <h3>题材雷达主工作台已迁至导航「题材雷达」</h3>
+        <p class="hint" style="margin-bottom:10px">本页为 Legacy 兼容长页，保留天梯 / 热度 / 挖题材 / 明日验证等原能力。日常请使用六工作区研究台。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
+          <button type="button" class="btn primary" id="theme-v2-open-workbench">打开题材研究工作台</button>
+          <button type="button" class="btn" id="theme-v2-refresh">加载 V2 摘要</button>
+          <span class="hint" id="theme-v2-status"></span>
+        </div>
+        <div id="theme-v2-tabs" class="theme-v2-tabs" role="tablist" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>
+        <div id="theme-v2-body"><p class="hint">可选：加载 V2 摘要；完整六工作区请点上方按钮。</p></div>
+      </div>
+
+      <div class="cards" id="theme-summary-cards"></div>
+
+      <div class="panel" id="theme-mainline-card-panel">
+        <h3>🎯 今日主线卡</h3>
+        <p class="hint" style="margin-bottom:10px">持续度主线轨结论（非单日最热）· 生命周期 / 龙头 / 一键甘特与验证</p>
+        <div id="theme-mainline-card"><p class="hint">加载中…</p></div>
+      </div>
+
+      <div class="panel" id="theme-pipeline-v2-panel">
+        <h3>⚔️ 连板流水线 V2 · 精英分档</h3>
+        <p class="hint" style="margin-bottom:10px">
+          周期/模式/效应/最高标 · 一进二 Top≤3 · 二进三身份门（龙1/最高标）· 重合题材标签+个股表 · 弱开必砍 · 点击代码填入下方挖题材
+        </p>
+        <div id="theme-pipeline-v2"><p class="hint">加载中…</p></div>
+      </div>
+
+      <div class="cols-2 theme-radar-layout">
+        <div class="panel">
+          <h3>📶 涨停天梯梯度</h3>
+          <p class="hint" style="margin-bottom:10px">通达信本地连板天梯，点击个股可填入下方挖题材</p>
+          <div id="theme-ladder-groups" class="theme-ladder"></div>
+        </div>
+        <div class="panel">
+          <h3>🏷 板块连板天梯</h3>
+          <p class="hint" style="margin-bottom:10px">TDX 云端板块梯度（总高度 / 封板 / 晋级）</p>
+          <div class="table-wrap"><table id="theme-concept-ladder-table"></table></div>
+        </div>
+      </div>
+
+      <div class="panel" id="theme-rotation-stage-panel">
+        <h3>🔄 题材日切交接（承接 / 新进 / 掉出）</h3>
+        <p class="hint" id="theme-rotation-hint" style="margin-bottom:10px">题材表格列出 · 高度=名次×连板 · 点击行定位热度榜</p>
+        <div id="theme-rotation-handoff" class="theme-rot-handoff" aria-live="polite">加载中…</div>
+        <h4 class="theme-subhead">日切进出热力（↑新进 / =留守 / ↓掉出）</h4>
+        <div class="table-wrap theme-rot-heat-wrap">
+          <table id="theme-rotation-flow-table" class="theme-rot-heat" aria-label="日切进出热力"></table>
+        </div>
+        <h4 class="theme-subhead">逐日名次热力（行=名次 · 列=交易日 · 格=题材）</h4>
+        <div class="table-wrap theme-rot-heat-wrap">
+          <table id="theme-rotation-stage-table" class="theme-rot-heat" aria-label="题材交接名次热力"></table>
+        </div>
+      </div>
+
+      <div class="cols-2 theme-radar-layout theme-heat-detail-row">
+        <div class="panel">
+          <h3>🔥 题材热度榜</h3>
+          <p class="hint" style="margin-bottom:10px">通达信涨停重合 × 板块天梯 × 本地资金 · 含延续/一日游裁决</p>
+          <div class="table-wrap theme-rank-wrap"><table id="theme-rank-table"></table></div>
+        </div>
+        <div class="panel theme-detail-panel">
+          <h3>📌 题材详情</h3>
+          <div id="theme-detail" class="theme-detail-scroll"><p class="hint">点击左侧题材查看详情</p></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>🌳 题材事件树（涨停原因聚类）</h3>
+        <p class="hint" style="margin-bottom:10px">由 zt_reason / 天梯 theme 聚类；缺原因时显示「原因未入库」</p>
+        <div style="margin-bottom:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <button type="button" class="btn" id="theme-event-verify-run">次日开→收验证</button>
+          <label class="hint" style="display:inline-flex;align-items:center;gap:4px">
+            行情
+            <select id="theme-event-verify-source" style="min-width:7em">
+              <option value="online" selected>在线（腾讯）</option>
+              <option value="auto">自动（本地优先）</option>
+              <option value="local">仅本地 TDX</option>
+            </select>
+          </label>
+          <span class="hint" id="theme-event-verify-msg"></span>
+        </div>
+        <div id="theme-event-verify-summary" class="hint" style="margin-bottom:8px"></div>
+        <div id="theme-event-tree"><p class="hint">加载中…</p></div>
+      </div>
+
+      <div class="cols-2 theme-radar-layout">
+        <div class="panel">
+          <h3>⏱ 持续主线（Top10 连续上榜）</h3>
+          <p class="hint" style="margin-bottom:10px">近窗每日榜 Top10 内，按当前连续天数 / 最长连续排序——找「活得久」的主线，不是单日最热</p>
+          <div style="margin-bottom:8px">
+            <button type="button" class="btn" id="theme-persist-page-open">打开近一月甘特图</button>
+            <span class="hint" id="theme-persist-page-msg" style="margin-left:8px"></span>
+          </div>
+          <div id="theme-persist-summary" class="hint" style="margin-bottom:8px">加载中…</div>
+          <div class="table-wrap"><table id="theme-persist-table"></table></div>
+        </div>
+        <div class="panel theme-detail-panel">
+          <h3>📎 持续度详情</h3>
+          <div id="theme-persist-detail" class="theme-detail-scroll"><p class="hint">点击左侧题材查看上榜轨迹</p></div>
+        </div>
+      </div>
+
+      <div class="cols-2 theme-radar-layout">
+        <div class="panel">
+          <h3>📈 路径共振（涨停×题材 K 线相似投票）</h3>
+          <p class="hint" style="margin-bottom:10px">独立榜；S2 门禁未过前不并入五维总分。点击行查看归属股 sim</p>
+          <div id="theme-path-vote-summary" class="hint" style="margin-bottom:8px">加载中…</div>
+          <div class="table-wrap"><table id="theme-path-vote-table"></table></div>
+        </div>
+        <div class="panel">
+          <h3>📎 路径共振详情</h3>
+          <div id="theme-path-vote-detail"><p class="hint">点击左侧题材查看路径票与归属涨停股</p></div>
+        </div>
+      </div>
+
+      <div class="panel form-panel">
+        <h3>🤖 自动挖掘公司题材（TDX 基座 + 外部 AI 研判）</h3>
+        <p class="hint" style="margin-bottom:10px">先读通达信个股↔概念库，再调用设置页 deep 模型做专业题材提炼 · 挖完后自动细化 L1/L2/L3 并做 TDX×AI×市场涨停重合锁定</p>
+        <div class="form-grid">
+          <label>股票代码
+            <input id="theme-mine-code" placeholder="000521" maxlength="6">
+          </label>
+          <label style="align-self:end">
+            <button class="btn" id="theme-mine-load">📘 仅加载 TDX 基座</button>
+          </label>
+          <label style="align-self:end">
+            <button class="btn primary" id="theme-mine-run">✨ AI 挖掘题材</button>
+          </label>
+          <label style="align-self:end"><span class="hint" id="theme-mine-msg"></span></label>
+        </div>
+        <div id="theme-mine-base" style="margin-top:12px"></div>
+        <div id="theme-mine-ai" style="margin-top:12px"></div>
+      </div>
+
+      <div class="panel">
+        <h3>✅ 明日验证</h3>
+        <p class="hint" style="margin-bottom:10px">分列：类型（题材/个股）· 对象 · 验证口径；题材晋级才标一进二→验二进三，个股研究单独成行</p>
+        <div class="form-grid">
+          <label style="align-self:end">
+            <button class="btn" id="theme-verify-run">▶ 对账待验证</button>
+          </label>
+          <label style="align-self:end">
+            <button class="btn" id="theme-verify-export">导出命中池/样本</button>
+          </label>
+          <label style="align-self:end">
+            <button class="btn" id="theme-verify-to-pool">导出并入股票池</button>
+          </label>
+          <label style="align-self:end">
+            <button class="btn" id="theme-verify-refresh">刷新统计</button>
+          </label>
+          <label style="align-self:end"><span class="hint" id="theme-verify-msg"></span></label>
+        </div>
+        <div id="theme-verify-stats" style="margin-top:10px"></div>
+        <div id="theme-verify-process" class="theme-verify-process hint" style="margin-top:10px"></div>
+        <div class="table-wrap" style="margin-top:10px"><table id="theme-verify-table"></table></div>
+        <div id="theme-verify-detail" class="theme-verify-detail" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <!-- 题材雷达 V3 · 六工作区研究台（主入口；Legacy 保留兼容） -->
+    <section id="view-theme_v2" class="view">
+      <div class="trv3-shell">
+        <aside class="trv3-rail" aria-label="题材工作台导航">
+          <div class="trv3-brand">
+            <p class="trv3-kicker">THEME RADAR</p>
+            <h1 class="trv3-brand-title">题材研究工作台</h1>
+            <p class="trv3-brand-sub">候选 ≠ 买入</p>
+          </div>
+          <nav class="trv3-nav" id="trv2-rail" aria-label="六工作区"></nav>
+          <div class="trv3-rail-foot">
+            <button type="button" class="trv3-foot-btn" id="trv3-goto-monitor">数据监控</button>
+            <button type="button" class="trv3-foot-btn" id="trv3-goto-audit">系统运行日志</button>
+            <button type="button" class="trv3-foot-btn" id="trv3-goto-settings">规则与参数</button>
+            <button type="button" class="trv3-foot-btn" id="trv2-to-legacy">Legacy 历史页</button>
+          </div>
+        </aside>
+        <div class="trv3-main">
+          <header class="trv3-topbar">
+            <div class="trv3-topbar-left">
+              <h2 class="trv3-page-title" id="trv2-stage-title">市场总览</h2>
+              <span class="trv3-health" id="trv3-health">系统检测中…</span>
+            </div>
+            <div class="trv3-topbar-right">
+              <span class="trv3-asof" id="trv2-asof">基准日未加载</span>
+              <span class="trv3-data-state" id="trv3-data-state">数据状态 · —</span>
+              <span class="hint" id="trv2-status"></span>
+              <button type="button" class="btn trv3-btn" id="trv2-refresh">刷新</button>
+              <button type="button" class="btn trv3-btn ghost" id="trv2-alert-dry">告警预览</button>
+            </div>
+          </header>
+          <div class="trv3-workspace">
+            <main class="trv3-stage">
+              <div class="trv3-stage-body" id="trv2-body">
+                <p class="hint">进入本页后自动加载；也可点「刷新」。</p>
+              </div>
+            </main>
+            <aside class="trv3-drawer" id="trv3-drawer" hidden aria-label="详情抽屉">
+              <header class="trv3-drawer-head">
+                <div>
+                  <p class="trv3-drawer-kicker" id="trv3-drawer-kicker">详情</p>
+                  <h3 id="trv3-drawer-title">—</h3>
+                </div>
+                <button type="button" class="trv3-drawer-close" id="trv3-drawer-close" aria-label="关闭">×</button>
+              </header>
+              <div class="trv3-drawer-body" id="trv3-drawer-body"></div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 股票池工作台（对齐估值工作台信息架构） -->
+    <section id="view-pool" class="view">
+      <div class="pool-workbench" id="pool-workbench">
+        <aside class="pool-subnav" aria-label="股票池工作空间">
+          <div class="pool-subnav-head">
+            <div class="pool-subnav-kicker">工作空间</div>
+            <div class="pool-subnav-title">股票池工作台</div>
+          </div>
+          <nav class="pool-subnav-list" id="pool-subnav">
+            <button type="button" class="pool-nav-btn active" data-pool-ws="theme">题材日池</button>
+            <button type="button" class="pool-nav-btn" data-pool-ws="lianban">连板日池</button>
+            <button type="button" class="pool-nav-btn" data-pool-ws="cross">交叉分析</button>
+            <button type="button" class="pool-nav-btn" data-pool-ws="backtest">回测池</button>
+            <button type="button" class="pool-nav-btn" data-pool-ws="predict">预测池</button>
+          </nav>
+          <div class="pool-subnav-foot hint">题材≠连板 · 交叉落到个股 · 研究投影</div>
+        </aside>
+
+        <div class="pool-main">
+          <header class="pool-topbar">
+            <div class="pool-topbar-titles">
+              <h1 id="pool-ws-title">题材日池</h1>
+              <p class="hint" id="pool-ws-blurb">按日投影：定位 / 周期 / 情绪 · 与连板名单分开</p>
+            </div>
+            <div class="pool-topbar-actions">
+              <button type="button" class="btn primary" id="pool-sync-theme">强制日更题材日池</button>
+              <button type="button" class="btn primary hidden" id="pool-sync-monitor">日更形态监控</button>
+              <button type="button" class="btn hidden" id="pool-calib-monitor">参数校准</button>
+              <button type="button" class="btn hidden" id="pool-paper-monitor">T+1纸面</button>
+              <button type="button" class="btn primary hidden" id="pool-sync-lianban">同步连板日池</button>
+              <button type="button" class="btn primary hidden" id="pool-sync-obs">日更观测池</button>
+              <button type="button" class="btn primary hidden" id="pool-sync-cross">刷新交叉评分</button>
+              <button type="button" class="btn primary hidden" id="pool-refresh-member-stats">日更进入涨跌</button>
+              <button type="button" class="btn" id="pool-new-backtest">新建回测池</button>
+              <button type="button" class="btn" id="pool-new-predict">新建预测池</button>
+              <button type="button" class="btn" id="pool-reload">刷新</button>
+            </div>
+          </header>
+
+          <div class="pool-datebar" id="pool-datebar">
+            <label class="pool-datebar-label" for="pool-asof">交易日</label>
+            <button type="button" class="btn pool-date-nav" id="pool-asof-prev" title="上一交易日">‹</button>
+            <select id="pool-asof" class="input pool-asof-select" aria-label="选择交易日"></select>
+            <button type="button" class="btn pool-date-nav" id="pool-asof-next" title="下一交易日">›</button>
+            <span class="pool-pill" id="pool-mode-pill">题材日池</span>
+            <span class="hint" id="pool-datebar-hint">选日即加载该日题材投影与板块天梯</span>
+          </div>
+
+          <p class="hint pool-status-line" id="pool-status" role="status">选择工作空间；题材日池与连板日池请分开使用。</p>
+
+          <div class="pool-overview" id="pool-overview" data-overview="theme">
+            <article class="pool-kpi" data-lane="waiting">
+              <div class="pool-kpi-label">等待池</div>
+              <div class="pool-kpi-value" id="pool-kpi-waiting">—</div>
+              <div class="pool-kpi-sub">阶段 ±band 内</div>
+            </article>
+            <article class="pool-kpi" data-lane="confirmed">
+              <div class="pool-kpi-label">确认主线</div>
+              <div class="pool-kpi-value" id="pool-kpi-confirmed">—</div>
+              <div class="pool-kpi-sub">板数 / 突破确认</div>
+            </article>
+            <article class="pool-kpi" data-lane="watch">
+              <div class="pool-kpi-label">观察</div>
+              <div class="pool-kpi-value" id="pool-kpi-watch">—</div>
+              <div class="pool-kpi-sub">断板未退潮</div>
+            </article>
+            <article class="pool-kpi" data-lane="da_mian">
+              <div class="pool-kpi-label">分歧大面</div>
+              <div class="pool-kpi-value" id="pool-kpi-da_mian">—</div>
+              <div class="pool-kpi-sub">大阴非跌停</div>
+            </article>
+            <article class="pool-kpi" data-lane="fade">
+              <div class="pool-kpi-label">退潮</div>
+              <div class="pool-kpi-value" id="pool-kpi-fade">—</div>
+              <div class="pool-kpi-sub">跌停 / 计分死亡</div>
+            </article>
+          </div>
+
+          <div class="pool-overview hidden" id="pool-overview-monitor" data-overview="monitor">
+            <article class="pool-kpi" data-mon-kpi="hits">
+              <div class="pool-kpi-label">命中</div>
+              <div class="pool-kpi-value" id="pool-mon-kpi-hits">—</div>
+              <div class="pool-kpi-sub">宇宙内形态命中</div>
+            </article>
+            <article class="pool-kpi" data-mon-kpi="triggered">
+              <div class="pool-kpi-label">触发</div>
+              <div class="pool-kpi-value" id="pool-mon-kpi-triggered">—</div>
+              <div class="pool-kpi-sub">突破阶段</div>
+            </article>
+            <article class="pool-kpi" data-mon-kpi="n_setup">
+              <div class="pool-kpi-label">N形成</div>
+              <div class="pool-kpi-value" id="pool-mon-kpi-n_setup">—</div>
+              <div class="pool-kpi-sub">主桶 n_setup</div>
+            </article>
+            <article class="pool-kpi" data-mon-kpi="duck_break">
+              <div class="pool-kpi-label">鸭突破</div>
+              <div class="pool-kpi-value" id="pool-mon-kpi-duck_break">—</div>
+              <div class="pool-kpi-sub">主桶 duck_break</div>
+            </article>
+            <article class="pool-kpi" data-mon-kpi="weak">
+              <div class="pool-kpi-label">弱观察</div>
+              <div class="pool-kpi-value" id="pool-mon-kpi-weak">—</div>
+              <div class="pool-kpi-sub">证据不足降级</div>
+            </article>
+          </div>
+
+          <div class="pool-overview hidden" id="pool-overview-lianban" data-overview="lianban">
+            <article class="pool-kpi" data-lb-kpi="zt">
+              <div class="pool-kpi-label">当日涨停</div>
+              <div class="pool-kpi-value" id="pool-lb-kpi-zt">—</div>
+              <div class="pool-kpi-sub">天梯名单只数</div>
+            </article>
+            <article class="pool-kpi" data-lb-kpi="max">
+              <div class="pool-kpi-label">最高板</div>
+              <div class="pool-kpi-value" id="pool-lb-kpi-max">—</div>
+              <div class="pool-kpi-sub">连板高度</div>
+            </article>
+            <article class="pool-kpi" data-lb-kpi="ge2">
+              <div class="pool-kpi-label">2板+</div>
+              <div class="pool-kpi-value" id="pool-lb-kpi-ge2">—</div>
+              <div class="pool-kpi-sub">高度过滤</div>
+            </article>
+            <article class="pool-kpi" data-lb-kpi="ge3">
+              <div class="pool-kpi-label">3板+</div>
+              <div class="pool-kpi-value" id="pool-lb-kpi-ge3">—</div>
+              <div class="pool-kpi-sub">高度过滤</div>
+            </article>
+            <article class="pool-kpi" data-lb-kpi="dump">
+              <div class="pool-kpi-label">整跌&lt;0</div>
+              <div class="pool-kpi-value" id="pool-lb-kpi-dump">—</div>
+              <div class="pool-kpi-sub">连板后回撤</div>
+            </article>
+          </div>
+
+          <div class="pool-overview hidden" id="pool-overview-cross" data-overview="cross">
+            <article class="pool-kpi" data-cross-kpi="n">
+              <div class="pool-kpi-label">评分只数</div>
+              <div class="pool-kpi-value" id="pool-cross-kpi-n">—</div>
+              <div class="pool-kpi-sub">连板名单</div>
+            </article>
+            <article class="pool-kpi" data-cross-kpi="a">
+              <div class="pool-kpi-label">A 档</div>
+              <div class="pool-kpi-value" id="pool-cross-kpi-a">—</div>
+              <div class="pool-kpi-sub">观察优先</div>
+            </article>
+            <article class="pool-kpi" data-cross-kpi="b">
+              <div class="pool-kpi-label">B 档</div>
+              <div class="pool-kpi-value" id="pool-cross-kpi-b">—</div>
+              <div class="pool-kpi-sub">确认续航</div>
+            </article>
+            <article class="pool-kpi" data-cross-kpi="pri">
+              <div class="pool-kpi-label">优先桶</div>
+              <div class="pool-kpi-value" id="pool-cross-kpi-pri">—</div>
+              <div class="pool-kpi-sub">无资金减分</div>
+            </article>
+            <article class="pool-kpi" data-cross-kpi="pen">
+              <div class="pool-kpi-label">资金减分</div>
+              <div class="pool-kpi-value" id="pool-cross-kpi-pen">—</div>
+              <div class="pool-kpi-sub">资出 / 回流</div>
+            </article>
+          </div>
+
+          <div class="pool-identity" id="pool-identity">
+            <div class="pool-identity-main">
+              <span class="pool-identity-code" id="pool-id-asof">asof —</span>
+              <span class="pool-pill" id="pool-id-ladder">天梯 —</span>
+              <span class="pool-pill muted" id="pool-id-stocks">票 —</span>
+              <span class="pool-pill muted" id="pool-id-flag">NOT_REAL_INTENT</span>
+            </div>
+            <div class="pool-identity-meta hint" id="pool-theme-cycle">题材周期摘要将在日更后显示</div>
+          </div>
+
+          <div class="pool-body">
+            <div class="pool-tree-pane panel">
+              <div class="pool-pane-head">
+                <h3 id="pool-tree-heading">池结构</h3>
+                <span class="hint" id="pool-tree-hint">点选节点查看成员</span>
+              </div>
+              <div class="pool-axis-tabs" id="pool-axis-tabs" role="tablist" aria-label="题材日池轴">
+                <button type="button" class="pool-axis-btn" data-pool-axis="height">高度</button>
+                <button type="button" class="pool-axis-btn" data-pool-axis="role">角色</button>
+                <button type="button" class="pool-axis-btn active" data-pool-axis="life">情绪</button>
+                <button type="button" class="pool-axis-btn" data-pool-axis="dynamics">变化</button>
+                <button type="button" class="pool-axis-btn" data-pool-axis="monitor">监控</button>
+              </div>
+              <div id="pool-tree-theme" class="pool-tree" data-pool-tree="theme"></div>
+              <div id="pool-tree-lianban" class="pool-tree hidden" data-pool-tree="lianban"></div>
+              <div id="pool-tree-cross" class="pool-tree hidden" data-pool-tree="cross"></div>
+              <div id="pool-tree-backtest" class="pool-tree hidden" data-pool-tree="backtest"></div>
+              <div id="pool-tree-predict" class="pool-tree hidden" data-pool-tree="predict"></div>
+            </div>
+
+            <div class="pool-detail-pane">
+              <div class="panel" id="pool-detail">
+                <div class="hint">左侧选择池节点，或日更题材作战后查看情绪分布</div>
+              </div>
+              <div class="panel hidden" id="pool-editor">
+                <div class="pool-pane-head">
+                  <h3 id="pool-ed-title">池子</h3>
+                  <span class="hint" id="pool-ed-kind-hint"></span>
+                </div>
+                <div class="form-grid" id="pool-ed-basics">
+                  <label class="pool-field" style="grid-column:1/-1"><span>名称</span><input id="pool-ed-name" class="input"></label>
+                  <label class="pool-field" style="grid-column:1/-1"><span>种子成员（仅根池）</span>
+                    <input id="pool-ed-members" class="input" placeholder="600519, 000001"></label>
+                  <label class="pool-field" style="grid-column:1/-1" id="pool-ed-linked-wrap"><span>关联回测池</span>
+                    <select id="pool-ed-linked" class="input"><option value="">（不关联）</option></select></label>
+                </div>
+                <div id="pool-ed-pipeline">
+                  <h4 class="pool-section-title">过滤器管道</h4>
+                  <div id="pool-filters"></div>
+                  <div class="pool-filter-actions">
+                    <button class="btn" data-add-filter="factor">＋ 因子</button>
+                    <button class="btn" data-add-filter="strategy">＋ 策略</button>
+                    <button class="btn" data-add-filter="news">＋ 新闻</button>
+                    <button class="btn" data-add-filter="limit">＋ 截断</button>
+                  </div>
+                  <div class="form-grid" id="pool-ed-btcfg">
+                    <label class="pool-field"><span>回测开始</span><input type="date" id="pool-cfg-start" class="input" value="2023-01-01"></label>
+                    <label class="pool-field"><span>回测结束</span><input type="date" id="pool-cfg-end" class="input"></label>
+                    <label class="pool-field"><span>回测模式</span>
+                      <select id="pool-cfg-mode" class="input">
+                        <option value="equal_weight">等权组合</option>
+                        <option value="alpha_screen">因子选股</option>
+                        <option value="fixed_weight">固定权重</option>
+                      </select></label>
+                    <label class="pool-field"><span>TopN</span><input type="number" id="pool-cfg-topn" class="input" value="5" min="1"></label>
+                    <label class="pool-field" style="grid-column:1/-1"><span>α 组合</span>
+                      <input id="pool-cfg-alphas" class="input" placeholder="roc20, rank60"></label>
+                    <label class="pool-field"><span>策略</span><select id="pool-strategy" class="input"></select></label>
+                  </div>
+                </div>
+                <div class="pool-editor-actions">
+                  <button class="btn primary" id="pool-save">保存</button>
+                  <button class="btn" id="pool-run">解析成员</button>
+                  <button class="btn" id="pool-backtest">回测</button>
+                  <button class="btn" id="pool-optimize">参数寻优</button>
+                  <button class="btn" id="pool-sync">从回测同步</button>
+                  <button class="btn" id="pool-delete">删除</button>
+                </div>
+                <div id="pool-result" class="pool-result"></div>
+              </div>
+              <div class="panel hidden" id="pool-optimize-panel">
+                <h3>参数寻优网格</h3>
+                <div class="form-grid">
+                  <label class="pool-field"><span>类型</span>
+                    <select id="pool-opt-kind" class="input">
+                      <option value="strategy">单股策略参数</option>
+                      <option value="alpha">α 因子组合</option>
+                    </select></label>
+                  <label class="pool-field"><span>指标</span>
+                    <select id="pool-opt-metric" class="input">
+                      <option value="total_return">总收益</option>
+                      <option value="sharpe">夏普</option>
+                      <option value="annual_return">年化</option>
+                      <option value="win_rate">胜率</option>
+                    </select></label>
+                  <label class="pool-field" style="grid-column:1/-1"><span>网格 JSON</span>
+                    <textarea id="pool-opt-grid" class="input" rows="5">{"types":["ma_cross","rsi"],"params_grid":{"short":[5,10],"long":[20,30]}}</textarea></label>
+                </div>
+                <div class="pool-editor-actions">
+                  <button class="btn primary" id="pool-opt-run">开始寻优</button>
+                  <label class="hint"><input type="checkbox" id="pool-opt-apply"> 自动应用最优</label>
+                </div>
+                <div id="pool-opt-result"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  <!-- Tear Sheet added -->
+  <!-- Tear Sheet added -->
+  <!-- Tear Sheet added -->
+    <!-- Tear Sheet 页 -->
+    <section id="view-tear_sheet" class="view">
+      <header class="topbar">
+        <h1>📑 Factor Tear Sheet</h1>
+        <div class="actions">
+          <select id="ts-factor-select">
+            <option value="">选择因子…</option>
+          </select>
+          <button class="btn" id="ts-refresh">🔄 刷新</button>
+        </div>
+      </header>
+      <div id="ts-loading" class="hint" style="text-align:center;padding:40px">请选择因子查看 Tear Sheet</div>
+      <div id="ts-content" class="hidden">
+        <div class="charts-grid">
+          <div class="chart-card"><h3>IC Time Series</h3><canvas id="chart-ic_time_series" width="600" height="300"></canvas></div>
+          <div class="chart-card"><h3>IC Distribution</h3><canvas id="chart-ic_distribution" width="600" height="300"></canvas></div>
+          <div class="chart-card"><h3>IC vs Holding Period</h3><canvas id="chart-ic_vs_period" width="600" height="300"></canvas></div>
+          <div class="chart-card"><h3>Quantile Returns</h3><canvas id="chart-quantile_returns" width="600" height="300"></canvas></div>
+          <div class="chart-card"><h3>Quantile Cumulative</h3><canvas id="chart-quantile_cumulative" width="600" height="300"></canvas></div>
+          <div class="chart-card"><h3>Quantile Turnover</h3><canvas id="chart-quantile_turnover" width="600" height="300"></canvas></div>
+          <div class="chart-card"><h3>Top-Bottom Spread</h3><canvas id="chart-top_bottom_spread" width="600" height="300"></canvas></div>
+          <div class="chart-card"><h3>Factor Autocorrelation</h3><canvas id="chart-autocorrelation" width="600" height="300"></canvas></div>
+          <div class="chart-card"><h3>Rolling IC (252-day)</h3><canvas id="chart-rolling_ic" width="600" height="300"></canvas></div>
+          <div class="chart-card"><h3>Sharpe by Quantile</h3><canvas id="chart-sharpe_by_quantile" width="600" height="300"></canvas></div>
+          <div class="chart-card"><h3>Cost-Adjusted Returns</h3><canvas id="chart-cost_adjusted" width="600" height="300"></canvas></div>
+          <div class="chart-card"><h3>Correlation Heatmap</h3><canvas id="chart-correlation_heatmap" width="600" height="300"></canvas></div>
+          <div class="chart-card"><h3>Summary Statistics</h3><canvas id="chart-summary_table" width="600" height="300"></canvas></div>
+        </div>
+      </div>
+    </section>
+    <!-- 扩展指标页 -->
+    <section id="view-extended_metrics" class="view">
+      <header class="topbar">
+        <h1>📈 扩展因子评价指标</h1>
+        <div class="actions">
+          <select id="em-factor-select" style="max-width:250px">
+            <option value="">选择因子…</option>
+          </select>
+          <select id="em-metrics-type" style="max-width:180px">
+            <option value="all">全部指标</option>
+            <option value="quantile">分位收益</option>
+            <option value="turnover">换手率容量</option>
+            <option value="crowding">拥挤度</option>
+            <option value="stability">稳定性</option>
+            <option value="scorecard">综合评分卡</option>
+          </select>
+          <button class="btn" id="em-refresh">🔄 刷新</button>
+          <button class="btn" id="em-orthogonalize-btn" style="display:none">正交化预览</button>
+        </div>
+      </header>
+      <div id="em-loading" class="hint" style="text-align:center;padding:40px">请选择因子查看扩展指标</div>
+      <div id="em-content" class="hidden">
+        <div class="panel" style="margin-bottom:20px">
+          <h4>分位收益分析</h4>
+          <div id="em-quantile"></div>
+          <div class="charts-grid" style="margin-top:12px">
+            <div class="chart-card"><h4>分位收益分布</h4><canvas id="em-chart-quantile" width="500" height="250"></canvas></div>
+            <div class="chart-card"><h4>IC 分位分布</h4><canvas id="em-chart-ic-decay" width="500" height="250"></canvas></div>
+          </div>
+        </div>
+        <div class="panel" style="margin-bottom:20px">
+          <h4>换手率与容量</h4>
+          <div id="em-turnover"></div>
+          <div class="charts-grid" style="margin-top:12px">
+            <div class="chart-card"><h4>换手率指标</h4><canvas id="em-chart-turnover" width="500" height="250"></canvas></div>
+          </div>
+        </div>
+        <div class="panel" style="margin-bottom:20px">
+          <h4>拥挤度与重叠度</h4>
+          <div id="em-crowding"></div>
+          <div class="charts-grid" style="margin-top:12px">
+            <div class="chart-card"><h4>拥挤度指标</h4><canvas id="em-chart-crowding" width="500" height="250"></canvas></div>
+          </div>
+        </div>
+        <div class="panel" style="margin-bottom:20px">
+          <h4>稳定性与鲁棒性</h4>
+          <div id="em-stability"></div>
+          <div class="charts-grid" style="margin-top:12px">
+            <div class="chart-card"><h4>稳定性指标</h4><canvas id="em-chart-stability" width="500" height="250"></canvas></div>
+          </div>
+        </div>
+        <div class="panel" style="margin-bottom:20px">
+          <h4>综合评分卡</h4>
+          <div id="em-scorecard"></div>
+          <div class="charts-grid" style="margin-top:12px">
+            <div class="chart-card"><h4>评分卡雷达图</h4><canvas id="em-chart-scorecard" width="500" height="250"></canvas></div>
+          </div>
+        </div>
+        <div class="panel" style="margin-bottom:20px">
+          <h4>正交化预览</h4>
+          <div id="em-orthogonalize-preview"></div>
+        </div>
+      </div>
+      <div class="em-sep" aria-hidden="true"></div>
+      <div class="panel">
+        <h3>📊 批量因子评估</h3>
+        <div class="form-grid" style="margin-bottom:12px">
+          <label>分类<select id="em-batch-category"><option value="generated">自动生成</option><option value="all">全部</option></select></label>
+          <label>数量上限<input type="number" id="em-batch-limit" value="20" min="1" max="50"></label>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" id="em-batch-run">▶ 批量评估</button>
+          <span id="em-batch-status" class="hint"></span>
+        </div>
+        <div class="table-wrap" style="margin-top:12px"><table id="em-batch-table"></table></div>
+      </div>
+      <div class="em-sep" aria-hidden="true"></div>
+      <div class="panel">
+        <h3>统一任务列表</h3>
+        <div class="form-actions" style="margin-bottom:12px">
+          <button class="btn" id="em-history-refresh">🔄 刷新</button>
+          <span id="em-history-status" class="hint"></span>
+        </div>
+        <div class="table-wrap"><table id="em-history-table"></table></div>
+      </div>
+      <div class="em-sep" aria-hidden="true"></div>
+      <div class="panel">
+        <h3>🔍 因子诊断报告</h3>
+        <div class="form-grid" style="margin-bottom:12px">
+          <label>选择因子<select id="diag-factor-select"><option value="">选择因子…</option></select></label>
+        </div>
+        <div id="diag-loading" class="hint" style="text-align:center;padding:20px">请选择因子查看诊断报告</div>
+        <div id="diag-content" class="hidden">
+          <div id="diag-result"></div>
+        </div>
+      </div>
+    </section>
+    <!-- Tear Sheet 页 -->
+    <!-- Risk Dashboard 页 -->
+    <!-- Risk Dashboard 页 -->
+    <section id="view-risk_dashboard" class="view">
+      <header class="topbar">
+        <h1>📊 Risk Dashboard</h1>
+        <div class="actions">
+          <select id="rd-portfolio-select">
+            <option value="">选择投资组合…</option>
+          </select>
+          <button class="btn" id="rd-refresh">🔄 刷新</button>
+        </div>
+      </header>
+      <header class="topbar" style="border-top:none;padding-top:0">
+        <div class="actions">
+          <button class="btn" id="rd-stream-start">📡 开始实时流</button>
+          <button class="btn" id="rd-stream-stop" style="display:none">⏹ 停止实时流</button>
+          <span id="rd-stream-status" class="hint" style="margin-left:8px"></span>
+        </div>
+      </header>
+      <div id="rd-loading" class="hint" style="text-align:center;padding:40px">请选择投资组合查看风险仪表盘</div>
+      <div id="rd-content" class="hidden">
+        <div class="risk-cards">
+          <div class="risk-card"><h3>VaR 95%</h3><div id="rd-var95" class="risk-value">-</div></div>
+          <div class="risk-card"><h3>CVaR 95%</h3><div id="rd-cvar95" class="risk-value">-</div></div>
+          <div class="risk-card"><h3>最大回撤</h3><div id="rd-maxdd" class="risk-value">-</div></div>
+          <div class="risk-card"><h3>波动率</h3><div id="rd-vol" class="risk-value">-</div></div>
+        </div>
+        </div>
+        <!-- Circuit Breaker Status -->
+        <div class=\
+panel\ style=\margin-top:16px\>
+          <h3>🔒 熔断器状态</h3>
+          <div id=\
+circuit-breaker-status\ class=\cb-container\></div>
+        </div>
+        <div class=\
+charts-grid\>
+        <div class="charts-grid">
+          <div class="chart-card"><h3>历史 VaR/CVaR</h3><canvas id="chart-var-history" width="600" height="300"></canvas></div>
+          <div class="chart-card"><h3>蒙特卡洛分布</h3><canvas id="chart-mc-dist" width="600" height="300"></canvas></div>
+          <div class="chart-card"><h3>压力测试结果</h3><canvas id="chart-stress" width="600" height="300"></canvas></div>
+          <div class="chart-card"><h3>回撤曲线</h3><canvas id="chart-drawdown" width="600" height="300"></canvas></div>
+        </div>
+      </div>
+    </section>
+    </section>
+
+    <!-- 因子模板编辑器页 -->
+    <section id="view-factor_templates" class="view">
+      <header class="topbar">
+        <h1>因子模板编辑器</h1>
+        <div class="actions">
+          <button class="btn primary" id="factor-template-new">+ 新建模板</button>
+        </div>
+      </header>
+      
+      <div style="display:grid;grid-template-columns:320px 1fr;gap:16px">
+        <!-- 模板列表 -->
+        <div class="panel">
+          <div id="factor-template-list"></div>
+        </div>
+        
+        <!-- 编辑器 -->
+        <div class="panel">
+          <div class="tab-bar">
+            <button class="btn active" data-tab="factor-template-editor">编辑器</button>
+            <button class="btn" data-tab="factor-template-preview">预览</button>
+          </div>
+          
+          <div id="tab-factor-template-editor">
+            <div class="form-grid" style="margin-bottom:12px">
+              <label>名称<input id="factor-template-name" placeholder="我的因子"></label>
+              <label>分类<select id="factor-template-category"><option value="custom">自定义</option><option value="momentum">动量</option><option value="mean_reversion">均值回归</option><option value="volatility">波动率</option><option value="technical">技术指标</option></select></label>
+            </div>
+            <label style="grid-column:1/-1">描述<textarea id="factor-template-desc" rows="2" placeholder="因子描述..."></textarea></label>
+            <label style="grid-column:1/-1">公式<input id="factor-template-formula" placeholder="例如: close / close[N] - 1"></label>
+            <label style="grid-column:1/-1">参数<div id="factor-template-params"></div></label>
+            <label style="grid-column:1/-1">代码<textarea id="factor-template-code" rows="10" placeholder="function compute(panel) { return ... }"></textarea></label>
+            <div class="form-actions">
+              <button class="btn primary" id="factor-template-build">生成因子配置</button>
+              <button class="btn" id="factor-template-test">测试公式</button>
+            </div>
+          </div>
+          
+          <div id="tab-factor-template-preview" class="hidden">
+            <div class="hint">选择模板后显示预览</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+  </div><!-- /app-main L-3 -->
+</div>
+<div id="toast"></div>
+<div id="unlock-overlay" class="modal hidden">
+  <div class="modal-box" style="max-width:480px">
+    <div class="modal-head"><span>🔐 需要 API 访问令牌（Token）</span></div>
+    <div class="modal-body">
+      <p class="hint" style="margin:4px 0 12px;line-height:1.6">
+        当前服务启用了 Bearer 鉴权，所有业务接口需要令牌。<br>
+        本机首次访问会自动注入；若你从其他终端/跨机访问，请从服务端
+        <code>deploy/data/auth_token.txt</code> 复制 Token 粘贴到下方
+        （或由环境变量 <code>VIBE_AUTH_TOKEN</code> 定义）。
+      </p>
+      <input id="unlock-token" type="password" autocomplete="off"
+             placeholder="粘贴 Bearer Token…" style="width:100%">
+      <div id="unlock-msg" class="hint down" style="margin-top:8px"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+        <button class="btn" id="unlock-clear" title="清除已保存的令牌">清除</button>
+        <button class="btn primary" id="unlock-save">保存并解锁</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/js/utils.js"></script>
+<script src="/js/core.js?v=20261128llm4"></script>
+<script src="/js/sse_stream.js"></script>
+<script src="/js/chat.js?v=20261128llm1"></script>
+<script src="/js/backtest.js"></script>
+<script src="/js/attribution.js"></script>
+<script src="/js/data_sources.js"></script>
+<script src="/js/strategy.js?v=cp2"></script>
+<script src="/js/sector.js?v=20261201radarfix1"></script>
+<script src="/js/capital_flow.js?v=20261208cf8"></script>
+<script src="/js/portfolio.js"></script>
+<script src="/js/settings.js?v=20261128llm4"></script>
+<script src="/js/hotspot.js"></script>
+<script src="/js/theme_radar.js?v=20261202persist10"></script>
+<script src="/js/theme_radar_v2.js?v=20261211handoff1"></script>
+<script src="/js/pool.js?v=20261211obs5"></script>
+<script src="/js/research.js?v=20261205mfbeh4"></script>
+<script src="/js/stock_analysis.js?v=20261206narr1"></script>
+<script src="/js/valuation.js?v=20261204valwb21"></script>
+<script src="/js/audit.js"></script>
+<script src="/js/wf.js"></script>
+<script src="/js/factors.js"></script>
+<script src="/js/factor_mining.js"></script>
+<script src="/js/paper.js"></script>
+<script src="/js/monitor.js"></script>
+<script src="/js/toast.js"></script>
+<script src="/js/export.js"></script>
+<script src="/js/chart_enhance.js"></script>
+<script src="/js/search.js"></script>
+    <script src="/js/tear_sheet.js"></script>
+    <script src="/js/risk_dashboard.js"></script>
+    <script src="/js/extended_metrics.js"></script>
+    <script src="/js/factor_templates.js"></script>
+    <script src="/js/ortho_functions.js"></script>
+<!-- 原"解锁/登出"内联脚本已移除：CSP script-src 'self' 会整块拦截内联脚本，
+     导致登出按钮与 Enter 提交实际失效；相关绑定已统一迁移至 js/core.js -->
+
+</body>
+</html>

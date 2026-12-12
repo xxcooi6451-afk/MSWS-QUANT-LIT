@@ -1,0 +1,350 @@
+{
+  "golden_id": "GOLDEN-SH600519-2018-MA20-60",
+  "dataset_id": "sh600519_2018",
+  "dataset_file": "dataset/sh600519_2018.csv",
+  "dataset_checksum": "4521db786b44e393080689867df43f8b223d1a560c5525b047ebb7bb6b648d87",
+  "dataset_sha256": "4521db786b44e393080689867df43f8b223d1a560c5525b047ebb7bb6b648d87",
+  "datasets": {
+    "sh600519_2018": {
+      "file": "sh600519_2018.csv",
+      "symbol": "sh600519",
+      "range": [
+        "2018-01-01",
+        "2018-12-31"
+      ],
+      "provider": "tencent",
+      "provider_version": "web.ifzq.gtimg.cn fqkline @2026-09-08",
+      "price_type": "qfq",
+      "price_type_semantics": "前复权",
+      "format": "csv",
+      "columns": [
+        "date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "currency": "CNY",
+      "price_unit": "CNY",
+      "volume_unit": "shares",
+      "bar_count": 243,
+      "sha256": "4521db786b44e393080689867df43f8b223d1a560c5525b047ebb7bb6b648d87"
+    },
+    "sh600519_2022_2023": {
+      "file": "sh600519_2022_2023.csv",
+      "symbol": "sh600519",
+      "range": [
+        "2022-01-01",
+        "2023-12-31"
+      ],
+      "provider": "tencent",
+      "provider_version": "web.ifzq.gtimg.cn fqkline @2026-09-29",
+      "price_type": "qfq",
+      "price_type_semantics": "前复权",
+      "format": "csv",
+      "columns": [
+        "date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "currency": "CNY",
+      "price_unit": "CNY",
+      "volume_unit": "shares",
+      "bar_count": 484,
+      "sha256": "47ed9f1ac649d82b5f31a059746a75074636062df1e225365333da0b2c86d9f2"
+    },
+    "sz000001_2022_2023": {
+      "file": "sz000001_2022_2023.csv",
+      "symbol": "sz000001",
+      "range": [
+        "2022-01-01",
+        "2023-12-31"
+      ],
+      "provider": "tencent",
+      "provider_version": "web.ifzq.gtimg.cn fqkline @2026-09-29",
+      "price_type": "qfq",
+      "price_type_semantics": "前复权",
+      "format": "csv",
+      "columns": [
+        "date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "currency": "CNY",
+      "price_unit": "CNY",
+      "volume_unit": "shares",
+      "bar_count": 484,
+      "sha256": "a1543778c7b1a32d7fc3141b00db95057a110ff1ac56ec2a85f046e379829972"
+    },
+    "bj833171_2021": {
+      "file": "bj833171_2021.csv",
+      "symbol": "bj833171",
+      "range": [
+        "2021-01-01",
+        "2021-12-31"
+      ],
+      "provider": "tencent",
+      "provider_version": "proxy.finance.qq.com newfqkline @2026-09-29",
+      "price_type": "raw",
+      "price_type_semantics": "未复权",
+      "format": "csv",
+      "columns": [
+        "date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "currency": "CNY",
+      "price_unit": "CNY",
+      "volume_unit": "shares",
+      "bar_count": 58,
+      "sha256": "1210c9f7fb014aeb62474936d1616fe812f9e5673d3f24b0715c0488befca683"
+    },
+    "price_limit_synthetic_2026": {
+      "file": "price_limit_synthetic_2026.csv",
+      "symbol": "synthetic",
+      "range": [
+        "2026-09-01",
+        "2026-09-05"
+      ],
+      "provider": "synthetic",
+      "provider_version": "round11-price-limit-contract-v1",
+      "price_type": "raw",
+      "price_type_semantics": "未复权",
+      "format": "csv",
+      "columns": [
+        "date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "currency": "CNY",
+      "price_unit": "CNY",
+      "volume_unit": "shares",
+      "bar_count": 5,
+      "sha256": "0d047a835a52ba5fd9535a360cebd590059006c2c910463fb48380ccfec45773"
+    }
+  },
+  "snapshot_id": null,
+  "strategy": {
+    "type": "ma",
+    "params": {
+      "short": 20,
+      "long": 60
+    }
+  },
+  "initial_cash": 100000.0,
+  "fee": 0.0003,
+  "slippage": 0.001,
+  "scenario": {
+    "strategy_type": "ma",
+    "params": {
+      "short": 20,
+      "long": 60
+    },
+    "cash": 100000.0,
+    "fee_rate": 0.0003,
+    "slippage_rate": 0.001
+  },
+  "parameter_hash": "7fbe8740948a6b314abafc83d9f56a1757d2667e4a005d79754ca097350f108a",
+  "python_version": "3.12.13",
+  "engine_version": "dual",
+  "code_commit": "e9a78aa3ce7d9f11730ab4730793aebbe3cfcabd",
+  "execution_semantics": [
+    "same_bar_close",
+    "next_open"
+  ],
+  "timezone": "Asia/Shanghai",
+  "created_at": "2026-09-30T04:04:14+08:00",
+  "generated_at": "2026-09-30T04:04:14+08:00",
+  "golden_files": [
+    "expected/legacy.json",
+    "expected/next_open.json",
+    "expected/legacy_kdj.json",
+    "expected/next_open_kdj.json",
+    "expected/legacy_ma20_60_sh600519_2022_2023.json",
+    "expected/next_open_ma20_60_sh600519_2022_2023.json",
+    "expected/legacy_boll20_sz000001_2022_2023.json",
+    "expected/next_open_boll20_sz000001_2022_2023.json",
+    "expected/legacy_boll10_bj833171_2021.json",
+    "expected/next_open_boll10_bj833171_2021.json",
+    "expected/legacy_price_limit_synthetic_2026.json",
+    "expected/next_open_price_limit_synthetic_2026.json"
+  ],
+  "scenarios": [
+    {
+      "golden_id": "GOLDEN-SH600519-2018-MA20-60",
+      "dataset_id": "sh600519_2018",
+      "strategy": {
+        "type": "ma",
+        "params": {
+          "short": 20,
+          "long": 60
+        }
+      },
+      "scenario": {
+        "strategy_type": "ma",
+        "params": {
+          "short": 20,
+          "long": 60
+        },
+        "cash": 100000.0,
+        "fee_rate": 0.0003,
+        "slippage_rate": 0.001
+      },
+      "parameter_hash": "7fbe8740948a6b314abafc83d9f56a1757d2667e4a005d79754ca097350f108a",
+      "golden_files": [
+        "expected/legacy.json",
+        "expected/next_open.json"
+      ]
+    },
+    {
+      "golden_id": "GOLDEN-SH600519-2018-KDJ-9-3-3",
+      "dataset_id": "sh600519_2018",
+      "strategy": {
+        "type": "kdj",
+        "params": {
+          "n": 9,
+          "m1": 3,
+          "m2": 3
+        }
+      },
+      "scenario": {
+        "strategy_type": "kdj",
+        "params": {
+          "n": 9,
+          "m1": 3,
+          "m2": 3
+        },
+        "cash": 100000.0,
+        "fee_rate": 0.0003,
+        "slippage_rate": 0.001
+      },
+      "parameter_hash": "f7d3cde15921708ceb1e8a3113d7ffc67bbed5f08c2447b14b2f97b418166dc5",
+      "golden_files": [
+        "expected/legacy_kdj.json",
+        "expected/next_open_kdj.json"
+      ]
+    },
+    {
+      "golden_id": "GOLDEN-SH600519-2022-2023-MA20-60",
+      "dataset_id": "sh600519_2022_2023",
+      "strategy": {
+        "type": "ma",
+        "params": {
+          "short": 20,
+          "long": 60
+        }
+      },
+      "scenario": {
+        "strategy_type": "ma",
+        "params": {
+          "short": 20,
+          "long": 60
+        },
+        "cash": 100000.0,
+        "fee_rate": 0.0003,
+        "slippage_rate": 0.001
+      },
+      "parameter_hash": "7fbe8740948a6b314abafc83d9f56a1757d2667e4a005d79754ca097350f108a",
+      "golden_files": [
+        "expected/legacy_ma20_60_sh600519_2022_2023.json",
+        "expected/next_open_ma20_60_sh600519_2022_2023.json"
+      ]
+    },
+    {
+      "golden_id": "GOLDEN-SZ000001-2022-2023-BOLL20",
+      "dataset_id": "sz000001_2022_2023",
+      "strategy": {
+        "type": "boll",
+        "params": {
+          "n": 20,
+          "k": 2.0
+        }
+      },
+      "scenario": {
+        "strategy_type": "boll",
+        "params": {
+          "n": 20,
+          "k": 2.0
+        },
+        "cash": 100000.0,
+        "fee_rate": 0.0003,
+        "slippage_rate": 0.001
+      },
+      "parameter_hash": "b8e290c275704e00eb03709597a59d107261245a9959cecfaa71308258fa5e7d",
+      "golden_files": [
+        "expected/legacy_boll20_sz000001_2022_2023.json",
+        "expected/next_open_boll20_sz000001_2022_2023.json"
+      ]
+    },
+    {
+      "golden_id": "GOLDEN-BJ833171-2021-BOLL10",
+      "dataset_id": "bj833171_2021",
+      "strategy": {
+        "type": "boll",
+        "params": {
+          "n": 10,
+          "k": 2.0
+        }
+      },
+      "scenario": {
+        "strategy_type": "boll",
+        "params": {
+          "n": 10,
+          "k": 2.0
+        },
+        "cash": 100000.0,
+        "fee_rate": 0.0003,
+        "slippage_rate": 0.001
+      },
+      "parameter_hash": "0e0987803ddab86867e2a47f16fef6e4aac272daf9b9dd1b814a436af732b19c",
+      "golden_files": [
+        "expected/legacy_boll10_bj833171_2021.json",
+        "expected/next_open_boll10_bj833171_2021.json"
+      ]
+    },
+    {
+      "golden_id": "GOLDEN-PRICE-LIMIT-SYNTHETIC-2026",
+      "dataset_id": "price_limit_synthetic_2026",
+      "strategy": {
+        "type": "ma",
+        "params": {
+          "short": 1,
+          "long": 2
+        }
+      },
+      "scenario": {
+        "strategy_type": "ma",
+        "params": {
+          "short": 1,
+          "long": 2
+        },
+        "cash": 100000.0,
+        "fee_rate": 0.0003,
+        "slippage_rate": 0.001,
+        "price_limit_policy": {
+          "enabled": true,
+          "upper_limit_pct": 0.1,
+          "lower_limit_pct": 0.1
+        }
+      },
+      "parameter_hash": "35b687554e384fcf4257e0c6c2da7a8d0eafb6b1267a18dbed6fe7331ca43ab3",
+      "golden_files": [
+        "expected/legacy_price_limit_synthetic_2026.json",
+        "expected/next_open_price_limit_synthetic_2026.json"
+      ]
+    }
+  ]
+}
